@@ -302,7 +302,10 @@ export function DepthGalleryPlayground({ source, registryUrl }: { source: string
     <>
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       {/* ---------------------------------------------------------- left -- */}
-      <div className="min-w-0">
+      {/* Sticks at the same offset as the controls, so scrolling the page never
+          slides the tabs/preview under the navbar while the controls stay put.
+          (Taller content, e.g. the Code tab, still scrolls normally.) */}
+      <div className="min-w-0 lg:sticky lg:top-[88px] lg:self-start">
         <div className="mb-4 flex flex-wrap items-end justify-between gap-3 border-b border-neutral-3">
           <UnderlineTabs
             items={[

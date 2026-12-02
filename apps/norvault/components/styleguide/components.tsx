@@ -1,15 +1,11 @@
-import Link from "next/link";
 import { CopyCommand } from "@/components/copy-command";
 import { Icon } from "@/components/icon";
 import { MenuItem } from "@/components/menu-item";
-import { previews } from "@/components/previews";
 import { installCommands } from "@/lib/registry";
-import { animatedComponents } from "@/lib/nav";
-import { components } from "@/lib/registry";
 import { Button, type ButtonProps } from "@/registry/norvault/button/button";
 import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
 import { Tabs } from "@/registry/norvault/tabs/tabs";
-import { Code, Panel, Section, SubHeading, Tag } from "./section";
+import { Code, Panel, Section, SubHeading } from "./section";
 import { FluidDemo } from "./fluid-demo";
 
 const left = <Icon name="ph:planet" />;
@@ -72,7 +68,7 @@ export function ButtonSection() {
     <Section
       id="button"
       group="components"
-      eyebrow="Components"
+      eyebrow="Base components"
       title="Button"
       description="Two colors — Black for light surfaces, White for dark ones — in Fill, Outline and Ghost. States darken through a black overlay, exactly like the Figma component."
     >
@@ -125,7 +121,7 @@ export function MenuItemSection() {
     <Section
       id="menu-item"
       group="components"
-      eyebrow="Components"
+      eyebrow="Base components"
       title="Menu Item"
       description="32px pill for navigation. On hover the label ticks up and the highlight glides between items; the active item is set in Semibold. It powers the sidebar of this page."
     >
@@ -194,7 +190,7 @@ export function TabsSection() {
     <Section
       id="tabs"
       group="components"
-      eyebrow="Components"
+      eyebrow="Base components"
       title="Tabs"
       description="A white pill glides along a soft gray track. Inactive labels sit at 58% and come to full strength on hover or when selected. Arrow keys, Home and End move the selection. It filters the sections at the top of this page."
     >
@@ -211,7 +207,7 @@ export function PillTabsSection() {
     <Section
       id="pill-tabs"
       group="components"
-      eyebrow="Components"
+      eyebrow="Base components"
       title="Pill Tabs"
       description="A solid black pill marks the selection while a faint highlight glides between tabs on hover — the fluid hover from the Motion foundation."
     >
@@ -219,49 +215,6 @@ export function PillTabsSection() {
         <PillTabs items={catalog.slice(0, 5)} defaultValue="all" aria-label="Catalog filter" />
       </Panel>
       <Install name="pill-tabs" tag="PillTabs" />
-    </Section>
-  );
-}
-
-export function Library() {
-  const items = components.filter((c) => animatedComponents.some((a) => a.href === `/components/${c.name}`));
-  return (
-    <Section
-      id="library"
-      group="components"
-      eyebrow="Components"
-      title="Library"
-      description="Animated components, installable with the shadcn CLI. Each page has a live preview, the source and the install command."
-    >
-      <p className="mb-4 text-label text-neutral-7">{items.length} components found</p>
-      <div className="grid gap-5 sm:grid-cols-2 xl:grid-cols-3">
-        {items.map((item) => (
-          <Link
-            key={item.name}
-            href={`/components/${item.name}`}
-            className="group overflow-hidden rounded-lg border border-neutral-3 bg-neutral-0 transition-shadow duration-240 ease-fluid-out hover:shadow-elevation-4"
-          >
-            <div className="relative flex h-44 items-center justify-center overflow-hidden bg-neutral-1 p-6">
-              {previews[item.name]}
-            </div>
-            <div className="flex items-center justify-between gap-3 border-t border-neutral-3 px-4 py-3">
-              <div>
-                <p className="text-body-sm font-semibold text-neutral-10">{item.title}</p>
-                <p className="text-label text-neutral-7">{item.description}</p>
-              </div>
-              <Icon
-                name="ph:arrow-right"
-                size={18}
-                className="text-neutral-7 transition-transform duration-240 ease-fluid-out group-hover:translate-x-0.5 group-hover:text-neutral-10"
-              />
-            </div>
-          </Link>
-        ))}
-      </div>
-      <div className="mt-4 flex gap-2">
-        <Tag>Free</Tag>
-        <Tag>Copy &amp; own the source</Tag>
-      </div>
     </Section>
   );
 }

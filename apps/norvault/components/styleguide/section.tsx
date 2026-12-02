@@ -16,7 +16,7 @@ export function Section({
   children: React.ReactNode;
 }) {
   return (
-    <section id={id} data-group={group} className="scroll-mt-20 border-t border-neutral-3 py-16 first:border-t-0">
+    <section id={id} data-group={group} className="scroll-mt-24 border-t border-neutral-3 py-16 first:border-t-0">
       <header className="mb-8 max-w-2xl">
         {eyebrow && <p className="mb-2 text-label font-medium text-neutral-7">{eyebrow}</p>}
         <h2 className="text-title-6 font-semibold tracking-tight text-neutral-10">{title}</h2>

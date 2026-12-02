@@ -18,6 +18,8 @@ export type MenuItemProps = {
   trailing?: React.ReactNode;
   /** Documentation only: render the hover state statically. */
   forceHover?: boolean;
+  /** Label rolls up to a copy of itself on hover (Figma "Item Ticker"). */
+  ticker?: boolean;
   className?: string;
   onClick?: () => void;
 };
@@ -29,6 +31,7 @@ export function MenuItem({
   active,
   trailing,
   forceHover,
+  ticker = true,
   className,
   onClick,
 }: MenuItemProps) {
@@ -47,7 +50,7 @@ export function MenuItem({
         <span
           className={cn(
             "flex flex-col transition-transform duration-[240ms] ease-fluid-out motion-reduce:transition-none",
-            lit && "-translate-y-1/2",
+            lit && ticker && "-translate-y-1/2",
           )}
         >
           <span className="block h-6 truncate">{label}</span>

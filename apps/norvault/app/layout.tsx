@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
 import { GeistMono } from "geist/font/mono";
 import "@fontsource-variable/manrope";
-import { Sidebar } from "@/components/site/sidebar";
-import { nav } from "@/lib/nav";
+import { Shell } from "@/components/site/shell";
 import { siteUrl } from "@/lib/registry";
 import "./globals.css";
 
@@ -16,8 +15,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
   return (
     <html lang="en" className={GeistMono.variable}>
       <body className="min-h-dvh">
-        <Sidebar nav={nav} />
-        <div className="lg:pl-72">{children}</div>
+        <Shell>{children}</Shell>
       </body>
     </html>
   );

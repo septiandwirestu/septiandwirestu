@@ -41,7 +41,10 @@
           "neutral-4": "#BFBEC4",
           "neutral-10": "#29282D"
         }
-      }
+      },
+      "categories": [
+        "base"
+      ]
     },
     {
       "name": "tabs",
@@ -78,7 +81,10 @@
           "neutral-9": "#3E3C44",
           "neutral-10": "#29282D"
         }
-      }
+      },
+      "categories": [
+        "base"
+      ]
     },
     {
       "name": "pill-tabs",
@@ -115,21 +121,27 @@
           "neutral-9": "#3E3C44",
           "neutral-10": "#29282D"
         }
-      }
+      },
+      "categories": [
+        "base"
+      ]
     },
     {
-      "name": "depth-field",
+      "name": "depth-gallery",
       "type": "registry:component",
-      "title": "Depth Field",
+      "title": "Depth Gallery",
       "description": "A hero where images stream out of a vanishing point and orbit around the headline.",
       "registryDependencies": [
         "utils"
       ],
       "files": [
         {
-          "path": "registry/norvault/depth-field/depth-field.tsx",
+          "path": "registry/norvault/depth-gallery/depth-gallery.tsx",
           "type": "registry:component"
         }
+      ],
+      "categories": [
+        "gallery"
       ]
     },
     {
@@ -148,6 +160,9 @@
           "path": "registry/norvault/shiny-text/shiny-text.tsx",
           "type": "registry:component"
         }
+      ],
+      "categories": [
+        "text-animation"
       ]
     },
     {
@@ -166,6 +181,9 @@
           "path": "registry/norvault/split-text/split-text.tsx",
           "type": "registry:component"
         }
+      ],
+      "categories": [
+        "text-animation"
       ]
     },
     {
@@ -181,6 +199,9 @@
           "path": "registry/norvault/spotlight-card/spotlight-card.tsx",
           "type": "registry:component"
         }
+      ],
+      "categories": [
+        "cards"
       ]
     },
     {
@@ -216,7 +237,10 @@
           "brand": "#29282D",
           "brand-foreground": "#FFFFFF"
         }
-      }
+      },
+      "categories": [
+        "theme"
+      ]
     }
   ]
 }

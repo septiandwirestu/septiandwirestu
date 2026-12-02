@@ -1,7 +1,7 @@
 import { Icon } from "@/components/icon";
 import { sampleImages } from "@/lib/sample-images";
 import { Button } from "@/registry/norvault/button/button";
-import { DepthField } from "@/registry/norvault/depth-field/depth-field";
+import { DepthGallery } from "@/registry/norvault/depth-gallery/depth-gallery";
 import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
 import { Tabs } from "@/registry/norvault/tabs/tabs";
 import { ShinyText } from "@/registry/norvault/shiny-text/shiny-text";
@@ -19,10 +19,10 @@ export const previews: Record<string, React.ReactNode> = {
   ),
   tabs: <Tabs items={demoTabs} aria-label="Demo" />,
   "pill-tabs": <PillTabs items={demoTabs} aria-label="Demo" />,
-  "depth-field": (
-    <DepthField
+  "depth-gallery": (
+    <DepthGallery
       images={sampleImages}
-      title="Depth Field"
+      title="Depth Gallery"
       fontSize="1.5rem"
       height="100%"
       count={20}

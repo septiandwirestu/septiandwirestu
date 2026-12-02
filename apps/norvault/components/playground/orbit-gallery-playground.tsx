@@ -40,6 +40,7 @@ type Settings = {
   ringWidth: number;
   ringHeight: number;
   ringOffset: number;
+  ringOffsetX: number;
   ringRotation: number;
   backScale: number;
   backOpacity: number;
@@ -63,7 +64,7 @@ const defaults: Settings = {
   fontSizePx: 56,
   color: "#29282D",
   background: "inherit",
-  dotPattern: true,
+  dotPattern: false,
   dotColor: "#29282D2E",
   dotGap: 20,
   speed: 4,
@@ -76,6 +77,7 @@ const defaults: Settings = {
   ringWidth: 0.9,
   ringHeight: 0.7,
   ringOffset: 0.02,
+  ringOffsetX: 0,
   ringRotation: 0,
   backScale: 0.45,
   backOpacity: 0.35,
@@ -84,7 +86,7 @@ const defaults: Settings = {
   cardSize: 120,
   cardAspect: "mixed",
   cardRadius: 10,
-  showLabels: true,
+  showLabels: false,
   cardShadow: true,
 };
 
@@ -206,6 +208,7 @@ export function OrbitGalleryPlayground({ source, registryUrl }: { source: string
             <SliderField label="Ring height" value={s.ringHeight} min={0.1} max={1.5} step={0.01} onChange={set("ringHeight")} />
             <SliderField label="Ring rotation" value={s.ringRotation} min={-90} max={90} unit="°" onChange={set("ringRotation")} />
             <SliderField label="Vertical offset" value={s.ringOffset} min={-0.5} max={0.5} step={0.01} onChange={set("ringOffset")} />
+            <SliderField label="Horizontal offset" value={s.ringOffsetX} min={-0.5} max={0.5} step={0.01} onChange={set("ringOffsetX")} />
             <SliderField label="Back scale" value={s.backScale} min={0.1} max={1} step={0.05} onChange={set("backScale")} />
             <SliderField label="Back opacity" value={s.backOpacity} min={0} max={1} step={0.05} onChange={set("backOpacity")} />
             <SliderField label="Depth blur" value={s.depthBlur} min={0} max={6} step={0.1} unit="px" onChange={set("depthBlur")} />
@@ -271,7 +274,7 @@ const properties: PropertyRow[] = [
   { name: "color", type: "string", def: '"#29282D"', description: "Text and label color." },
   { name: "background", type: "string", def: '"inherit"', description: "Background color. Inherits from the parent by default." },
   { name: "height", type: "number | string", def: "640", description: "Section height in px or any CSS length, such as 100svh." },
-  { name: "dotPattern", type: "boolean", def: "true", description: "Dot grid behind the ring." },
+  { name: "dotPattern", type: "boolean", def: "false", description: "Dot grid behind the ring." },
   { name: "dotColor", type: "string", def: '"#29282D2E"', description: "Dot color (alpha supported)." },
   { name: "dotGap", type: "number", def: "20", description: "Dot spacing in px." },
   { name: "count", type: "number", def: "18", description: "Number of cards on the ring, evenly spaced." },
@@ -279,10 +282,11 @@ const properties: PropertyRow[] = [
   { name: "cardAspect", type: '"mixed" | "natural" | "portrait" | "square" | "landscape"', def: '"mixed"', description: "Card shape. Mixed alternates ratios; natural follows each image. Images are cropped to fit." },
   { name: "cardRadius", type: "number", def: "10", description: "Corner radius in px; scales with the card." },
   { name: "cardShadow", type: "boolean", def: "true", description: "Soft drop shadow under each card." },
-  { name: "showLabels", type: "boolean", def: "true", description: "Show captions above cards on the front half of the ring." },
+  { name: "showLabels", type: "boolean", def: "false", description: "Show captions above cards on the front half of the ring." },
   { name: "ringWidth", type: "number", def: "0.9", description: "Ring width as a fraction of the container width. On portrait containers it is measured against 0.9 × the height, so the ring runs past the edges." },
   { name: "ringHeight", type: "number", def: "0.7", description: "Ring height as a fraction of the container height. Lower values flatten the tilt." },
   { name: "ringOffset", type: "number", def: "0.02", description: "Vertical shift of the ring centre, as a fraction of the height. Positive moves it down." },
+  { name: "ringOffsetX", type: "number", def: "0", description: "Horizontal shift of the ring centre, as a fraction of the width. Positive moves it right." },
   { name: "ringRotation", type: "number", def: "0", description: "Turns the ring around its centre in degrees, for a diagonal ring. The front stays the ring's own lower arc." },
   { name: "backScale", type: "number", def: "0.45", description: "Card scale at the back of the ring; the front is 1." },
   { name: "backOpacity", type: "number", def: "0.35", description: "Card opacity at the back of the ring; the front is 1." },

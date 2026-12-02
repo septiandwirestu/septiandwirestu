@@ -19,6 +19,9 @@ Standing rules from the project owner. Follow them for every change; details liv
 - Controls on the right, sticky header with Reset, Properties only in the Code tab,
   Code / Prompt tabs, device widths with tooltips and an editable width.
 - Number fields: editable text, ArrowUp/Down steps (Shift ×10), decimals respected.
+- Rounded scroll areas: put the border, radius and `overflow-hidden` on an outer box
+  and scroll an inner one. Firefox doesn't clip a scroll container's own scrollbar
+  (or `backdrop-blur` children) to its radius, which squares the corners.
 - No flicker: when elements overlap and move, give them a stable, fine-grained
   z-order and check for order flips.
 

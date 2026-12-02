@@ -68,6 +68,8 @@ export type OrbitGalleryProps = {
   ringHeight?: number;
   /** Vertical shift of the ring centre, -0.5–0.5 of the container height. */
   ringOffset?: number;
+  /** Horizontal shift of the ring centre, -0.5–0.5 of the container width. */
+  ringOffsetX?: number;
   /** Turns the ring around its centre, in degrees (e.g. 20 for a diagonal ring). */
   ringRotation?: number;
   /** Scale of cards at the back of the ring (front = 1). */
@@ -122,12 +124,12 @@ export function OrbitGallery(props: OrbitGalleryProps) {
     color = "#29282D",
     background = "inherit",
     height = 640,
-    dotPattern = true,
+    dotPattern = false,
     dotColor = "#29282D2E",
     dotGap = 20,
     count = 18,
     cardRadius = 10,
-    showLabels = true,
+    showLabels = false,
     cardShadow = true,
     className,
     style,
@@ -209,7 +211,7 @@ export function OrbitGallery(props: OrbitGalleryProps) {
       const c = state.current;
       const {
         count = 18, cardSize = 120, cardAspect = "mixed",
-        ringWidth = 0.9, ringHeight = 0.7, ringOffset = 0.02, ringRotation = 0,
+        ringWidth = 0.9, ringHeight = 0.7, ringOffset = 0.02, ringOffsetX = 0, ringRotation = 0,
         backScale = 0.45, backOpacity = 0.35, depthBlur = 1,
         speed = 4, direction = "clockwise", hoverScale = 1.35, hoverSlowdown = 0.9,
         entryDuration = 1.2, entryStagger = 0.05,
@@ -226,7 +228,7 @@ export function OrbitGallery(props: OrbitGalleryProps) {
 
       const k = clamp(c.w / 1200, 0.55, 1.4);
       const size = cardSize * k;
-      const cx = c.w / 2;
+      const cx = c.w / 2 + ringOffsetX * c.w;
       const cy = c.h / 2 + ringOffset * c.h;
       // On portrait containers the ring runs wider than the frame, so the front
       // arc keeps its spacing and the sides drift out of view.
@@ -473,13 +475,9 @@ export function OrbitGallery(props: OrbitGalleryProps) {
             {showLabels && label ? (
               <span
                 data-label=""
-                className="absolute bottom-full left-0 mb-1.5 flex items-center gap-1 text-[11px] leading-none font-medium whitespace-nowrap opacity-0"
+                className="absolute bottom-full left-0 mb-1.5 text-[11px] leading-none font-medium whitespace-nowrap opacity-0"
                 style={{ color, fontFamily }}
               >
-                <svg viewBox="0 0 16 16" className="size-3 shrink-0 opacity-70" fill="none" stroke="currentColor" strokeWidth="1.3">
-                  <rect x="2" y="3" width="12" height="10" rx="2" />
-                  <path d="m2.5 11 3.2-3.2a1 1 0 0 1 1.4 0L11 11.6M9.5 10l1-1a1 1 0 0 1 1.4 0L14 11" />
-                </svg>
                 <span className="opacity-70">{label}</span>
               </span>
             ) : null}

@@ -1,23 +1,12 @@
 import { CopyCommand } from "@/components/copy-command";
 import { Icon } from "@/components/icon";
-import { ButtonSection, Library, MenuItemSection } from "@/components/styleguide/components";
+import { ButtonSection, Library, MenuItemSection, PillTabsSection, TabsSection } from "@/components/styleguide/components";
 import { FilterChips } from "@/components/styleguide/filter-chips";
 import { Colors, Icons, Motion, Typography } from "@/components/styleguide/foundations";
 import { Code, Section } from "@/components/styleguide/section";
-import { Toc } from "@/components/styleguide/toc";
+import { animatedComponents, coreComponents, foundations } from "@/lib/nav";
 import { siteUrl } from "@/lib/registry";
 import { Button } from "@/registry/norvault/button/button";
-
-const toc = [
-  { id: "introduction", title: "Introduction" },
-  { id: "colors", title: "Colors" },
-  { id: "typography", title: "Typography" },
-  { id: "icons", title: "Icons" },
-  { id: "motion", title: "Motion" },
-  { id: "button", title: "Button" },
-  { id: "menu-item", title: "Menu Item" },
-  { id: "library", title: "Library" },
-];
 
 export default function Home() {
   return (
@@ -34,7 +23,9 @@ export default function Home() {
           </p>
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
             <FilterChips />
-            <p className="text-label text-neutral-7">4 foundations · 5 components</p>
+            <p className="text-label text-neutral-7">
+              {foundations.length} foundations · {coreComponents.length + animatedComponents.length} components
+            </p>
           </div>
         </header>
 
@@ -75,14 +66,13 @@ export default function Home() {
         <Motion />
         <ButtonSection />
         <MenuItemSection />
+        <TabsSection />
+        <PillTabsSection />
         <Library />
       </main>
 
-      <aside className="hidden w-56 shrink-0 xl:block">
-        <div className="sticky top-10">
-          <Toc items={toc} />
-        </div>
-      </aside>
+      {/* Reserved right column (kept empty on purpose). */}
+      <div aria-hidden className="hidden w-56 shrink-0 xl:block" />
     </div>
   );
 }

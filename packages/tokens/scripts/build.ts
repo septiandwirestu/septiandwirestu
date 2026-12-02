@@ -74,7 +74,6 @@ const decl = (entries: [string, string][], indent = "  ") =>
 
 const nvPalette: [string, string][] = [
   ...Object.entries(nv.neutral).map(([k, s]) => [`neutral-${k}`, s.value] as [string, string]),
-  ...Object.entries(nv.surface).map(([k, s]) => [`surface-${k}`, s.value] as [string, string]),
   ...Object.entries(nv.semantic).flatMap(([group, steps]) =>
     Object.entries(steps).map(([k, s]) => [`${group}-${k}`, s.value] as [string, string]),
   ),
@@ -137,6 +136,6 @@ writeFileSync(join(dist, "norvault-theme.json"), JSON.stringify(nvTheme, null, 2
 // Raw token data for the styleguide page.
 writeFileSync(
   join(dist, "norvault.json"),
-  JSON.stringify({ neutral: nv.neutral, surface: nv.surface, semantic: nv.semantic, type: nv.type, motion: nv.motion, shadow: nv.shadow }, null, 2) + "\n",
+  JSON.stringify({ neutral: nv.neutral, semantic: nv.semantic, type: nv.type, motion: nv.motion, shadow: nv.shadow }, null, 2) + "\n",
 );
 console.log("@repo/tokens → dist/{tokens,norvault}.css, theme JSON");

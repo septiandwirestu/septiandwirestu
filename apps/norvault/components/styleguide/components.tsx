@@ -7,6 +7,8 @@ import { installCommands } from "@/lib/registry";
 import { animatedComponents } from "@/lib/nav";
 import { components } from "@/lib/registry";
 import { Button, type ButtonProps } from "@/registry/norvault/button/button";
+import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
+import { Tabs } from "@/registry/norvault/tabs/tabs";
 import { Code, Panel, Section, SubHeading, Tag } from "./section";
 import { FluidDemo } from "./fluid-demo";
 
@@ -148,6 +150,79 @@ export function MenuItemSection() {
   );
 }
 
+const catalog = [
+  { value: "all", label: "All" },
+  { value: "logo", label: "Logo" },
+  { value: "background", label: "Background" },
+  { value: "text", label: "Text" },
+  { value: "hero", label: "Hero" },
+  { value: "gallery", label: "Gallery" },
+  { value: "button", label: "Button" },
+  { value: "cursor", label: "Cursor" },
+];
+
+const tabsUsage = (name: string, tag: string) => `import { ${tag} } from "@/components/${name}";
+
+<${tag}
+  items={[
+    { value: "all", label: "All" },
+    { value: "text", label: "Text" },
+    { value: "hero", label: "Hero" },
+  ]}
+  defaultValue="all"
+  onValueChange={(value) => console.log(value)}
+/>`;
+
+function Install({ name, tag }: { name: string; tag: string }) {
+  const { url, namespace } = installCommands(name);
+  return (
+    <>
+      <SubHeading>Install</SubHeading>
+      <div className="space-y-2">
+        <CopyCommand command={url} />
+        <CopyCommand command={namespace} />
+      </div>
+      <div className="mt-4">
+        <Code>{tabsUsage(name, tag)}</Code>
+      </div>
+    </>
+  );
+}
+
+export function TabsSection() {
+  return (
+    <Section
+      id="tabs"
+      group="components"
+      eyebrow="Components"
+      title="Tabs"
+      description="A white pill glides along a soft gray track. Inactive labels sit at 58% and come to full strength on hover or when selected. Arrow keys, Home and End move the selection. It filters the sections at the top of this page."
+    >
+      <Panel tone="white" className="flex justify-center">
+        <Tabs items={catalog} defaultValue="gallery" aria-label="Catalog filter" />
+      </Panel>
+      <Install name="tabs" tag="Tabs" />
+    </Section>
+  );
+}
+
+export function PillTabsSection() {
+  return (
+    <Section
+      id="pill-tabs"
+      group="components"
+      eyebrow="Components"
+      title="Pill Tabs"
+      description="A solid black pill marks the selection while a faint highlight glides between tabs on hover — the fluid hover from the Motion foundation."
+    >
+      <Panel className="flex justify-center">
+        <PillTabs items={catalog.slice(0, 5)} defaultValue="all" aria-label="Catalog filter" />
+      </Panel>
+      <Install name="pill-tabs" tag="PillTabs" />
+    </Section>
+  );
+}
+
 export function Library() {
   const items = components.filter((c) => animatedComponents.some((a) => a.href === `/components/${c.name}`));
   return (
@@ -166,7 +241,7 @@ export function Library() {
             href={`/components/${item.name}`}
             className="group overflow-hidden rounded-lg border border-neutral-3 bg-neutral-0 transition-shadow duration-240 ease-fluid-out hover:shadow-elevation-4"
           >
-            <div className="flex h-44 items-center justify-center overflow-hidden bg-surface-medium p-6">
+            <div className="flex h-44 items-center justify-center overflow-hidden bg-neutral-1 p-6">
               {previews[item.name]}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-neutral-3 px-4 py-3">

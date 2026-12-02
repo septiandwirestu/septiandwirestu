@@ -42,7 +42,7 @@ export function Panel({
   className,
   children,
 }: {
-  tone?: "light" | "dark";
+  tone?: "light" | "white" | "dark";
   className?: string;
   children: React.ReactNode;
 }) {
@@ -50,7 +50,7 @@ export function Panel({
     <div
       className={cn(
         "rounded-lg border p-6 sm:p-8",
-        tone === "light" ? "border-neutral-3 bg-surface-medium" : "border-neutral-10 bg-neutral-10",
+        tone === "light" ? "border-neutral-3 bg-neutral-1" : tone === "white" ? "border-neutral-3 bg-neutral-0" : "border-neutral-10 bg-neutral-10",
         className,
       )}
     >

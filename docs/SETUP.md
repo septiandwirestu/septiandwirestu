@@ -154,3 +154,9 @@ widths, fullscreen, sticky controls). Build it on
 the controls (fields from `components/playground/fields.tsx`), the generated usage and
 prompt, and the properties table. See `orbit-gallery-playground.tsx` for a compact
 example, then register it in the `playgrounds` map of `app/components/[name]/page.tsx`.
+
+Keep the preview at the default 600px height. `PlaygroundLayout` caps it at the room
+beside the sticky controls, so the preview is never cut off and the tabs never slide
+under the navbar on short screens. Check new playgrounds at viewport heights
+700 / 800 / 900 / 1100. The working rules for contributors (and AI agents) are in
+`CLAUDE.md` at the repo root.

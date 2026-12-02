@@ -51,7 +51,7 @@ export default async function ComponentPage({ params }: Props) {
   });
 
   return (
-    <main className={`mx-auto px-5 pt-10 pb-24 sm:px-8 lg:pt-14 ${playground ? "max-w-[1400px]" : "max-w-3xl"}`}>
+    <main className={`mx-auto px-5 pt-10 sm:px-8 lg:pt-14 ${playground ? "max-w-[1400px] pb-6" : "max-w-3xl pb-24"}`}>
       <p className="mb-3 text-label font-medium text-neutral-7">{category}</p>
       <h1 className="text-title-4 font-semibold tracking-tight text-neutral-10">{item.title}</h1>
       <p className="mt-2 text-body-lg text-neutral-8">{item.description}</p>

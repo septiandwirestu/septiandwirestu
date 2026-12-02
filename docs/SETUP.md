@@ -126,7 +126,8 @@ from the design and the build converts it:
 All component demos use the shared set in `apps/norvault/public/samples`
 (`sample-01.webp` … `sample-19.webp`, max 900px, WebP), exported from
 `lib/sample-images.ts` as `sampleImages`. Use it for every new component preview or
-playground instead of adding per-component assets. Make sure you have the rights to
+playground instead of adding per-component assets. `sampleItems` pairs each image
+with a short caption (`sampleLabels`) for components that show labels. Make sure you have the rights to
 publish anything you add here: the site and its previews are public.
 
 ## Site structure
@@ -144,3 +145,12 @@ order live in `apps/norvault/lib/nav.ts` (`gallery`, `cards`, `text-animation`,
 
 Brand logos (which Solar does not have) use `<Icon name="brand:github" />`, taken from
 Simple Icons at build time.
+
+## Playgrounds
+
+A custom component can get a full playground (Preview / Code / Prompt tabs, device
+widths, fullscreen, sticky controls). Build it on
+`components/playground/playground-layout.tsx` — `PlaygroundLayout` takes the preview,
+the controls (fields from `components/playground/fields.tsx`), the generated usage and
+prompt, and the properties table. See `orbit-gallery-playground.tsx` for a compact
+example, then register it in the `playgrounds` map of `app/components/[name]/page.tsx`.

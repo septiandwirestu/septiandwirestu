@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { CopyCommand } from "@/components/copy-command";
 import { DepthGalleryPlayground } from "@/components/playground/depth-gallery-playground";
+import { OrbitGalleryPlayground } from "@/components/playground/orbit-gallery-playground";
 import { previews } from "@/components/previews";
 import { categories } from "@/lib/nav";
 import { components, getComponent, installCommands } from "@/lib/registry";
@@ -13,6 +14,7 @@ type Props = { params: Promise<{ name: string }> };
 /** Components with a full playground (tabs, preview and right-hand controls). */
 const playgrounds: Record<string, (p: { source: string; registryUrl: string }) => React.ReactNode> = {
   "depth-gallery": (p) => <DepthGalleryPlayground {...p} />,
+  "orbit-gallery": (p) => <OrbitGalleryPlayground {...p} />,
 };
 
 export const dynamicParams = false;

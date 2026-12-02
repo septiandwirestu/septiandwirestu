@@ -94,7 +94,7 @@ function entryPulse(t: number, duration: number) {
 export function DepthGallery(props: DepthGalleryProps) {
   const {
     images,
-    title = "Open the\nvault.",
+    title = "Your next idea is\nwaiting in the Vault.",
     subtitle,
     showText = true,
     textAlign = "center",
@@ -294,7 +294,7 @@ export function DepthGallery(props: DepthGalleryProps) {
       {showText && (
         <div className={cn("relative z-10 flex h-full flex-col justify-center gap-4 px-[6cqw]", align)}>
           <h1
-            className="max-w-[16ch] font-semibold tracking-[-0.04em] whitespace-pre-line"
+            className="max-w-[24ch] font-semibold tracking-[-0.04em] whitespace-pre-line"
             style={{ fontFamily, fontSize, lineHeight: 1.02 }}
           >
             {title}

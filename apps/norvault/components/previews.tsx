@@ -1,7 +1,8 @@
 import { Icon } from "@/components/icon";
-import { sampleImages } from "@/lib/sample-images";
+import { sampleImages, sampleItems } from "@/lib/sample-images";
 import { Button } from "@/registry/norvault/button/button";
 import { DepthGallery } from "@/registry/norvault/depth-gallery/depth-gallery";
+import { OrbitGallery } from "@/registry/norvault/orbit-gallery/orbit-gallery";
 import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
 import { Tabs } from "@/registry/norvault/tabs/tabs";
 import { ShinyText } from "@/registry/norvault/shiny-text/shiny-text";
@@ -28,6 +29,21 @@ export const previews: Record<string, React.ReactNode> = {
       count={20}
       imageSize={4.5}
       clearance={0.3}
+      background="transparent"
+      className="absolute inset-0"
+    />
+  ),
+  "orbit-gallery": (
+    <OrbitGallery
+      images={sampleItems}
+      title="Orbit {word}"
+      words={["Gallery", "Vault"]}
+      subtitle=""
+      fontSize="1.5rem"
+      height="100%"
+      count={12}
+      cardSize={70}
+      showLabels={false}
       background="transparent"
       className="absolute inset-0"
     />

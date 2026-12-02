@@ -1,0 +1,21 @@
+{
+  "name": "septiandwirestu",
+  "private": true,
+  "packageManager": "pnpm@10.28.0",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:portfolio": "turbo run dev --filter=portfolio",
+    "dev:norvault": "turbo run dev --filter=norvault",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "registry:build": "turbo run registry:build --filter=norvault",
+    "clean": "turbo run clean && rm -rf node_modules .turbo"
+  },
+  "devDependencies": {
+    "turbo": "^2.11.13",
+    "typescript": "~6.0.3"
+  }
+}

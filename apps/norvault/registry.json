@@ -1,0 +1,115 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "norvault",
+  "homepage": "https://norvault.septiandwirestu.com",
+  "items": [
+    {
+      "name": "shiny-text",
+      "type": "registry:component",
+      "title": "Shiny Text",
+      "description": "Text with a light sheen sweeping across it on a loop.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/shiny-text/shiny-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "split-text",
+      "type": "registry:component",
+      "title": "Split Text",
+      "description": "Reveals text character by character (or word by word) when it scrolls into view.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/split-text/split-text.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-card",
+      "type": "registry:component",
+      "title": "Spotlight Card",
+      "description": "Card with a soft spotlight that follows the pointer.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/spotlight-card/spotlight-card.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "norvault-theme",
+      "type": "registry:theme",
+      "title": "Norvault Theme",
+      "description": "The Norvault color tokens (generated from packages/tokens).",
+      "cssVars": {
+        "theme": {
+          "color-brand": "var(--brand)",
+          "color-brand-foreground": "var(--brand-foreground)"
+        },
+        "light": {
+          "radius": "0.625rem",
+          "background": "oklch(0.985 0.002 250)",
+          "foreground": "oklch(0.18 0.01 260)",
+          "card": "oklch(1 0 0)",
+          "card-foreground": "oklch(0.18 0.01 260)",
+          "popover": "oklch(1 0 0)",
+          "popover-foreground": "oklch(0.18 0.01 260)",
+          "primary": "oklch(0.22 0.012 260)",
+          "primary-foreground": "oklch(0.985 0.002 250)",
+          "secondary": "oklch(0.955 0.004 250)",
+          "secondary-foreground": "oklch(0.22 0.012 260)",
+          "muted": "oklch(0.955 0.004 250)",
+          "muted-foreground": "oklch(0.52 0.014 260)",
+          "accent": "oklch(0.955 0.004 250)",
+          "accent-foreground": "oklch(0.22 0.012 260)",
+          "destructive": "oklch(0.58 0.22 27)",
+          "border": "oklch(0.91 0.005 250)",
+          "input": "oklch(0.91 0.005 250)",
+          "ring": "oklch(0.62 0.15 172)",
+          "brand": "oklch(0.62 0.15 172)",
+          "brand-foreground": "oklch(0.985 0.002 250)"
+        },
+        "dark": {
+          "background": "oklch(0.145 0.006 260)",
+          "foreground": "oklch(0.96 0.004 250)",
+          "card": "oklch(0.18 0.008 260)",
+          "card-foreground": "oklch(0.96 0.004 250)",
+          "popover": "oklch(0.18 0.008 260)",
+          "popover-foreground": "oklch(0.96 0.004 250)",
+          "primary": "oklch(0.96 0.004 250)",
+          "primary-foreground": "oklch(0.18 0.01 260)",
+          "secondary": "oklch(0.24 0.01 260)",
+          "secondary-foreground": "oklch(0.96 0.004 250)",
+          "muted": "oklch(0.24 0.01 260)",
+          "muted-foreground": "oklch(0.68 0.012 260)",
+          "accent": "oklch(0.26 0.01 260)",
+          "accent-foreground": "oklch(0.96 0.004 250)",
+          "destructive": "oklch(0.66 0.2 25)",
+          "border": "oklch(1 0 0 / 10%)",
+          "input": "oklch(1 0 0 / 14%)",
+          "ring": "oklch(0.8 0.14 172)",
+          "brand": "oklch(0.8 0.14 172)",
+          "brand-foreground": "oklch(0.18 0.01 260)"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,24 @@
+node_modules
+.pnpm-store
+
+# build
+.next
+out
+dist
+.turbo
+*.tsbuildinfo
+next-env.d.ts
+
+# generated shadcn registry output
+apps/norvault/public/r
+
+# env
+.env*
+!.env.example
+
+# vercel
+.vercel
+
+# misc
+.DS_Store
+*.log

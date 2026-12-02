@@ -9,7 +9,7 @@ import { MenuItem } from "@/components/menu-item";
 import { useScrollReveal } from "@/components/playground/use-scroll-reveal";
 import { Logo } from "@/components/site/logo";
 import { useActiveSection } from "@/components/site/use-active-section";
-import { areaFor, componentsNav, foundationNav, topNav, type NavSection } from "@/lib/nav";
+import { areaFor, componentsNav, firstComponentHref, foundationNav, topNav, type NavSection } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 const GITHUB = "https://github.com/septiandwirestu/septiandwirestu";
@@ -25,7 +25,7 @@ export function Shell({ children }: { children: React.ReactNode }) {
 
   return (
     <>
-      <Navbar area={area} query={query} onQuery={setQuery} open={open} onToggle={() => setOpen((v) => !v)} />
+      <Navbar area={area} open={open} onToggle={() => setOpen((v) => !v)} />
       <Sidebar
         nav={area === "components" ? componentsNav : foundationNav}
         pathname={pathname}
@@ -55,30 +55,37 @@ function SearchBox({ value, onChange, className }: { value: string; onChange: (v
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
+        onKeyDown={(e) => e.key === "Escape" && onChange("")}
         placeholder="Search"
         className="h-full w-full bg-transparent text-neutral-10 outline-none placeholder:text-neutral-6"
       />
+      {value && (
+        <button
+          type="button"
+          aria-label="Clear search"
+          onClick={() => onChange("")}
+          className="-mr-1.5 inline-flex size-6 shrink-0 items-center justify-center rounded-full text-neutral-7 transition-colors hover:bg-black/5 hover:text-neutral-10"
+        >
+          <Icon name="ph:x" size={14} />
+        </button>
+      )}
     </label>
   );
 }
 
 function Navbar({
   area,
-  query,
-  onQuery,
   open,
   onToggle,
 }: {
   area: ReturnType<typeof areaFor>;
-  query: string;
-  onQuery: (v: string) => void;
   open: boolean;
   onToggle: () => void;
 }) {
   return (
     <header className="sticky top-0 z-30 border-b border-neutral-3 bg-neutral-0/90 backdrop-blur">
       <div className="flex h-16 items-center gap-6 px-4 sm:px-6">
-        <Link href="/" aria-label="NoR Vault home" className="shrink-0 lg:w-[232px]">
+        <Link href={firstComponentHref} aria-label="NoR Vault home" className="shrink-0 lg:w-[232px]">
           <Logo className="h-6 w-auto" />
         </Link>
 
@@ -89,14 +96,13 @@ function Navbar({
         </FluidHoverGroup>
 
         <div className="ml-auto flex items-center gap-2">
-          <SearchBox value={query} onChange={onQuery} className="hidden w-60 lg:flex" />
           <a
             href={GITHUB}
             target="_blank"
             rel="noreferrer"
             className="hidden h-9 items-center gap-1.5 rounded-full border border-neutral-3 px-3.5 text-body-sm font-medium text-neutral-10 transition-colors hover:bg-black/5 sm:inline-flex"
           >
-            GitHub <Icon name="ph:arrow-up-right" size={16} />
+            <Icon name="brand:github" size={16} /> GitHub
           </a>
           <button
             type="button"
@@ -137,7 +143,7 @@ function Sidebar({
     () => nav.flatMap((s) => s.items.map((i) => i.id).filter((id): id is string => !!id)),
     [nav],
   );
-  const activeSection = useActiveSection(pathname === "/" ? sectionIds : []);
+  const activeSection = useActiveSection(pathname === "/foundation" ? sectionIds : []);
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
@@ -147,7 +153,8 @@ function Sidebar({
       .filter((s) => s.items.length > 0);
   }, [nav, query]);
 
-  const isActive = (href: string, id?: string) => (id ? pathname === "/" && activeSection === id : pathname === href);
+  const isActive = (href: string, id?: string) =>
+    id ? pathname === "/foundation" && activeSection === id : pathname === href;
 
   return (
     <aside
@@ -157,7 +164,7 @@ function Sidebar({
         open ? "flex" : "hidden",
       )}
     >
-      <div className="px-4 pt-4 lg:hidden">
+      <div className="px-4 pt-4">
         <FluidHoverGroup className="mb-3 flex gap-1 border-b border-neutral-3 pb-3 md:hidden">
           {topNav.map((item) => (
             <MenuItem key={item.href} label={item.title} href={item.href} value={item.href} active={areaFor(pathname) === item.area} />
@@ -166,7 +173,7 @@ function Sidebar({
         <SearchBox value={query} onChange={onQuery} />
       </div>
 
-      <nav ref={scroller} className="nv-scroll flex-1 overflow-y-auto px-4 pt-5 pb-10" aria-label="Section">
+      <nav ref={scroller} className="nv-scroll flex-1 overflow-y-auto px-4 pt-4 pb-10" aria-label="Section">
         {filtered.map((section) => (
           <div key={section.title} className="mb-6">
             <p className="mb-1 flex items-center justify-between px-3 text-label font-medium text-neutral-7">

@@ -41,7 +41,7 @@ export default async function ComponentPage({ params }: Props) {
       <h1 className="text-title-4 font-semibold tracking-tight text-neutral-10">{item.title}</h1>
       <p className="mt-2 text-body-lg text-neutral-8">{item.description}</p>
 
-      <div className="mt-10 flex min-h-72 items-center justify-center rounded-lg border border-neutral-3 bg-surface-medium p-8">
+      <div className="mt-10 flex min-h-72 items-center justify-center rounded-lg border border-neutral-3 bg-neutral-1 p-8">
         {previews[item.name]}
       </div>
 

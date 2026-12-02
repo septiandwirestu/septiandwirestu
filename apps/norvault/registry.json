@@ -44,6 +44,80 @@
       }
     },
     {
+      "name": "tabs",
+      "type": "registry:component",
+      "title": "Tabs",
+      "description": "A white pill glides along a soft gray track; labels fade to full strength when selected.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/tabs/tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-neutral-0": "var(--neutral-0)",
+          "color-neutral-1": "var(--neutral-1)",
+          "color-neutral-3": "var(--neutral-3)",
+          "color-neutral-9": "var(--neutral-9)",
+          "color-neutral-10": "var(--neutral-10)",
+          "text-body-sm": "0.875rem",
+          "text-body-sm--line-height": "1.5rem",
+          "ease-fluid-out": "cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        "light": {
+          "neutral-0": "#FFFFFF",
+          "neutral-1": "#F2F2F3",
+          "neutral-3": "#D8D7DB",
+          "neutral-9": "#3E3C44",
+          "neutral-10": "#29282D"
+        }
+      }
+    },
+    {
+      "name": "pill-tabs",
+      "type": "registry:component",
+      "title": "Pill Tabs",
+      "description": "A black pill marks the selection while a fluid hover highlight glides between tabs.",
+      "dependencies": [
+        "motion"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/pill-tabs/pill-tabs.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-neutral-0": "var(--neutral-0)",
+          "color-neutral-1": "var(--neutral-1)",
+          "color-neutral-3": "var(--neutral-3)",
+          "color-neutral-9": "var(--neutral-9)",
+          "color-neutral-10": "var(--neutral-10)",
+          "text-body-sm": "0.875rem",
+          "text-body-sm--line-height": "1.5rem",
+          "ease-fluid-out": "cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        "light": {
+          "neutral-0": "#FFFFFF",
+          "neutral-1": "#F2F2F3",
+          "neutral-3": "#D8D7DB",
+          "neutral-9": "#3E3C44",
+          "neutral-10": "#29282D"
+        }
+      }
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",
@@ -114,9 +188,9 @@
           "popover-foreground": "#29282D",
           "primary": "#29282D",
           "primary-foreground": "#FFFFFF",
-          "secondary": "#F8F7F5",
+          "secondary": "#F2F2F3",
           "secondary-foreground": "#29282D",
-          "muted": "#F8F7F5",
+          "muted": "#F2F2F3",
           "muted-foreground": "#727077",
           "accent": "rgb(0 0 0 / 5%)",
           "accent-foreground": "#29282D",

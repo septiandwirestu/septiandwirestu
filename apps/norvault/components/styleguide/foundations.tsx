@@ -1,4 +1,4 @@
-import { motion as motionTokens, neutral, semantic, shadow, surface, type } from "@repo/tokens/norvault";
+import { motion as motionTokens, neutral, semantic, shadow, type } from "@repo/tokens/norvault";
 import { Icon, type IconName } from "@/components/icon";
 import { coverage, resolved } from "@/lib/icons/generated";
 import { Panel, Section, SubHeading, Tag } from "./section";
@@ -25,13 +25,6 @@ export function Colors() {
       <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 xl:grid-cols-6">
         {Object.entries(neutral).map(([k, s]) => (
           <Swatch key={k} name={s.name} value={s.value} derived={s.derived} />
-        ))}
-      </div>
-
-      <SubHeading>Surface</SubHeading>
-      <div className="grid grid-cols-2 gap-x-4 gap-y-6 sm:grid-cols-4 xl:grid-cols-6">
-        {Object.entries(surface).map(([k, s]) => (
-          <Swatch key={k} name={s.name} value={s.value} />
         ))}
       </div>
 
@@ -169,7 +162,7 @@ export function Icons() {
 
       <div className="overflow-hidden rounded-lg border border-neutral-3">
         <table className="w-full text-left text-body-sm">
-          <thead className="bg-surface-medium text-label text-neutral-7">
+          <thead className="bg-neutral-1 text-label text-neutral-7">
             <tr>
               <th className="px-4 py-2.5 font-medium">Figma (Phosphor)</th>
               <th className="px-4 py-2.5 font-medium">Production (Solar Outline)</th>

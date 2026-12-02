@@ -24,13 +24,6 @@ export const neutral: Record<string, Swatch> = {
   "10": { name: "Neutral/10 (Black)", value: "#29282D" },
 };
 
-/** Figma variables `Surface/*`. */
-export const surface: Record<string, Swatch> = {
-  light: { name: "Surface/Light", value: "#FEFCF6" },
-  medium: { name: "Surface/Medium", value: "#F8F7F5" },
-  shade: { name: "Surface/Shade", value: "#F4F3F0" },
-};
-
 const scale = (label: string, hexes: string[]): Record<string, Swatch> =>
   Object.fromEntries(
     hexes.map((value, i) => [
@@ -69,9 +62,9 @@ export const roles = {
   "popover-foreground": neutral["10"]!.value,
   primary: neutral["10"]!.value,
   "primary-foreground": neutral["0"]!.value,
-  secondary: surface.medium!.value,
+  secondary: neutral["1"]!.value,
   "secondary-foreground": neutral["10"]!.value,
-  muted: surface.medium!.value,
+  muted: neutral["1"]!.value,
   "muted-foreground": neutral["7"]!.value,
   accent: "rgb(0 0 0 / 5%)",
   "accent-foreground": neutral["10"]!.value,

@@ -13,10 +13,14 @@ export const foundations: NavItem[] = [
 export const coreComponents: NavItem[] = [
   { title: "Button", href: "/#button", id: "button" },
   { title: "Menu Item", href: "/#menu-item", id: "menu-item" },
+  { title: "Tabs", href: "/#tabs", id: "tabs" },
+  { title: "Pill Tabs", href: "/#pill-tabs", id: "pill-tabs" },
 ];
 
+const core = ["button", "tabs", "pill-tabs"];
+
 export const animatedComponents: NavItem[] = components
-  .filter((c) => !["button"].includes(c.name))
+  .filter((c) => !core.includes(c.name))
   .map((c) => ({ title: c.title ?? c.name, href: `/components/${c.name}` }));
 
 export const nav: NavSection[] = [

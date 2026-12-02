@@ -79,17 +79,3 @@ export function FluidHighlight({ show, className }: { show: boolean; className?:
     </AnimatePresence>
   );
 }
-
-/** Sliding "selected" pill for segmented controls / filter chips. */
-export function FluidSelection({ className }: { className?: string }) {
-  const ctx = useContext(FluidHoverContext);
-  const reduce = useReducedMotion();
-  return (
-    <motion.span
-      aria-hidden
-      layoutId={ctx ? `${ctx.id}-selection` : undefined}
-      className={cn("pointer-events-none absolute inset-0 -z-10 rounded-full bg-neutral-10", className)}
-      transition={reduce ? { duration: 0 } : spring}
-    />
-  );
-}

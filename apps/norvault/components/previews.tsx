@@ -1,8 +1,12 @@
 import { Icon } from "@/components/icon";
 import { Button } from "@/registry/norvault/button/button";
+import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
+import { Tabs } from "@/registry/norvault/tabs/tabs";
 import { ShinyText } from "@/registry/norvault/shiny-text/shiny-text";
 import { SplitText } from "@/registry/norvault/split-text/split-text";
 import { SpotlightCard } from "@/registry/norvault/spotlight-card/spotlight-card";
+
+const demoTabs = ["All", "Text", "Hero", "Gallery", "Button"].map((v) => ({ value: v.toLowerCase(), label: v }));
 
 /** Live demo for each registry component, keyed by registry item name. */
 export const previews: Record<string, React.ReactNode> = {
@@ -11,6 +15,8 @@ export const previews: Record<string, React.ReactNode> = {
       Unlock the vault
     </Button>
   ),
+  tabs: <Tabs items={demoTabs} aria-label="Demo" />,
+  "pill-tabs": <PillTabs items={demoTabs} aria-label="Demo" />,
   "shiny-text": <ShinyText className="text-title-6 font-semibold tracking-tight">Unlock the vault</ShinyText>,
   "split-text": (
     <SplitText

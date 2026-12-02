@@ -14,11 +14,12 @@ import { cn } from "@/lib/utils";
  * then the ellipse is turned by ringRotation around its centre.
  * d = 0 is the back of the ring, 1 the front. Scale, opacity and blur follow d.
  *
- * Stacking follows position along the direction of travel, not depth: the card
- * ahead is always on top. Depth order would swap neighbours abruptly where they
- * pass the front at equal depth (very visible when cards overlap on narrow
- * screens). This order never changes along the ring except at one seam at the
- * very back, where cards are smallest, faded and blurred.
+ * Stacking follows depth (nearer cards on top). Two overlapping neighbours must
+ * swap order where they pass each other at equal depth; done instantly that
+ * swap pops. So the paint order uses depth a few degrees behind in travel
+ * (LAG), and in between, the card that now belongs on top fades in as a ghost
+ * copy above the other one. The ghost is fully opaque exactly when the paint
+ * order catches up, so the swap itself is never seen: it reads as a crossfade.
  * Hover is hit-tested every frame against the moving cards, so a still pointer
  * still catches the card that drifts under it.
  */
@@ -95,8 +96,10 @@ const ASPECT: Record<Exclude<OrbitGalleryAspect, "mixed" | "natural">, number> =
   square: 1,
   landscape: 4 / 3,
 };
-/** Paint order of the headline: above every card except the hovered one. */
-const TEXT_Z = 150_000;
+/** Paint order of the headline: behind the front half of the ring. */
+const TEXT_Z = 50_000;
+/** How far (rad of travel) the paint order trails depth: the crossfade length. */
+const LAG = (8 * Math.PI) / 180;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const smooth = (v: number) => v * v * (3 - 2 * v);
@@ -131,6 +134,7 @@ export function OrbitGallery(props: OrbitGalleryProps) {
 
   const rootRef = useRef<HTMLDivElement>(null);
   const cardEls = useRef<(HTMLDivElement | null)[]>([]);
+  const ghostEls = useRef<(HTMLDivElement | null)[]>([]);
   const wordRef = useRef<HTMLSpanElement>(null);
   const state = useRef({
     t: 0,
@@ -229,7 +233,13 @@ export function OrbitGallery(props: OrbitGalleryProps) {
       const dirSign = direction === "clockwise" ? 1 : -1;
 
       // Layout pass
-      const boxes: { x: number; y: number; hw: number; hh: number; z: number }[] = [];
+      type Card = {
+        x: number; y: number; hw: number; hh: number;
+        /** depth now, and depth LAG behind in travel (paint order) */
+        d: number; dl: number; h: number;
+        z: number; zHit: number; alpha: number; transform: string; filter: string; label: string;
+      };
+      const cards: (Card | undefined)[] = [];
       for (let i = 0; i < count; i++) {
         const el = cardEls.current[i];
         if (!el || items.length === 0) continue;
@@ -243,6 +253,7 @@ export function OrbitGallery(props: OrbitGalleryProps) {
 
         const a = c.rotation + (i / count) * Math.PI * 2;
         const d = (Math.sin(a) + 1) / 2;
+        const dl = (Math.sin(a - dirSign * LAG) + 1) / 2;
         const h = (c.hover[i] ??= 0);
 
         const e = entryDuration > 0 ? smooth(clamp((c.t - i * entryStagger) / entryDuration, 0, 1)) : 1;
@@ -252,41 +263,84 @@ export function OrbitGallery(props: OrbitGalleryProps) {
         const ey = Math.sin(a) * ry;
         const x = cx + ex * cosR - ey * sinR;
         const y = cy + ex * sinR + ey * cosR + (1 - e) * 24;
-
-        // Travel position from the seam at the back (θ = -90°): 0 just past the
-        // seam, 1 just before it. The card ahead always sits on top.
-        const TAU = Math.PI * 2;
-        const u = ((((a + Math.PI / 2) * dirSign) % TAU) + TAU) % TAU / TAU;
-        // Fade cards through the seam, so the one reorder there is never seen.
-        const seam = smooth(clamp(Math.min(u, 1 - u) / 0.05, 0, 1));
-
-        const alpha =
-          (backOpacity + (1 - backOpacity) * d + (1 - d) * (1 - backOpacity) * h) * e * Math.max(seam, h);
+        const alpha = (backOpacity + (1 - backOpacity) * d + (1 - d) * (1 - backOpacity) * h) * e;
         const blur = depthBlur * (1 - d) * (1 - h);
-        const z = Math.round(u * 100_000) + (h > 0.001 ? 200_000 : 0);
+        const boost = h > 0.001 ? 200_000 : 0;
 
-        boxes[i] = { x, y, hw: (cw * s) / 2, hh: (ch * s) / 2, z };
+        cards[i] = {
+          x, y, hw: (cw * s) / 2, hh: (ch * s) / 2, d, dl, h,
+          z: Math.round(dl * 100_000) + boost,
+          zHit: Math.round(d * 100_000) + boost,
+          alpha,
+          transform: `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%) scale(${s.toFixed(4)})`,
+          filter: blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "",
+          // Labels only read on the front half of the ring.
+          label: smooth(clamp((d - 0.6) / 0.25, 0, 1)).toFixed(3),
+        };
 
         const wpx = `${cw.toFixed(1)}px`;
-        if (el.style.width !== wpx) el.style.width = wpx;
-        el.style.height = `${ch.toFixed(1)}px`;
-        el.style.opacity = alpha.toFixed(3);
-        el.style.zIndex = String(z);
-        el.style.transform = `translate3d(${x.toFixed(2)}px, ${y.toFixed(2)}px, 0) translate(-50%, -50%) scale(${s.toFixed(4)})`;
-        el.style.filter = blur > 0.05 ? `blur(${blur.toFixed(2)}px)` : "";
-        const label = el.firstElementChild as HTMLElement | null;
-        if (label?.dataset.label !== undefined) {
-          // Labels only read on the front half of the ring.
-          label.style.opacity = (smooth(clamp((d - 0.6) / 0.25, 0, 1))).toFixed(3);
+        const hpx = `${ch.toFixed(1)}px`;
+        const src = srcOf(item);
+        for (const node of [el, ghostEls.current[i]]) {
+          if (!node) continue;
+          if (node.style.width !== wpx) node.style.width = wpx;
+          if (node.style.height !== hpx) node.style.height = hpx;
+          const img = node.lastElementChild as HTMLImageElement;
+          if (img.dataset.src !== src) {
+            img.dataset.src = src;
+            img.src = src;
+          }
         }
         const img = el.lastElementChild as HTMLImageElement;
-        const src = srcOf(item);
-        if (img.dataset.src !== src) {
-          img.dataset.src = src;
-          img.src = src;
-        }
         if (!c.aspect[i] && img.naturalWidth) c.aspect[i] = img.naturalWidth / img.naturalHeight;
       }
+
+      // Crossfade pass: a card that is nearer than an overlapping neighbour but
+      // still painted under it (paint order lags) shows a ghost above it, fading
+      // in as the pair approaches the point where the paint order swaps.
+      for (let i = 0; i < count; i++) {
+        const B = cards[i];
+        const el = cardEls.current[i];
+        if (!B || !el) continue;
+        let fade = 1;
+        let ghostZ = -1;
+        if (B.h <= 0.001) {
+          for (let j = 0; j < count; j++) {
+            const A = cards[j];
+            if (!A || j === i || A.h > 0.001) continue;
+            const now = B.d - A.d;
+            const painted = B.dl - A.dl;
+            if (!(now > 0 && painted < 0)) continue;
+            if (Math.abs(A.x - B.x) > A.hw + B.hw || Math.abs(A.y - B.y) > A.hh + B.hh) continue;
+            // 0 where depth just swapped, 1 where the paint order swaps
+            fade = Math.min(fade, smooth(clamp(now / (now - painted), 0, 1)));
+            ghostZ = Math.max(ghostZ, A.z + 1);
+          }
+        }
+
+        el.style.opacity = B.alpha.toFixed(3);
+        el.style.zIndex = String(B.z);
+        el.style.transform = B.transform;
+        el.style.filter = B.filter;
+        const label = el.firstElementChild as HTMLElement | null;
+        if (label?.dataset.label !== undefined) label.style.opacity = B.label;
+
+        const ghost = ghostEls.current[i];
+        if (ghost) {
+          if (ghostZ < 0) {
+            if (ghost.style.visibility !== "hidden") ghost.style.visibility = "hidden";
+          } else {
+            ghost.style.visibility = "visible";
+            ghost.style.opacity = (B.alpha * fade).toFixed(3);
+            ghost.style.zIndex = String(ghostZ);
+            ghost.style.transform = B.transform;
+            ghost.style.filter = B.filter;
+            const gl = ghost.firstElementChild as HTMLElement | null;
+            if (gl?.dataset.label !== undefined) gl.style.opacity = B.label;
+          }
+        }
+      }
+      const boxes = cards.map((b) => b && { x: b.x, y: b.y, hw: b.hw, hh: b.hh, z: b.zHit });
 
       // Hit test: topmost card under the pointer (cards are only hoverable once in).
       let hit = -1;
@@ -393,15 +447,18 @@ export function OrbitGallery(props: OrbitGalleryProps) {
       {Array.from({ length: images.length ? count : 0 }, (_, i) => {
         const item = images[i % images.length]!;
         const label = labelOf(item);
-        return (
+        // Each card renders twice: the card, and a ghost copy used to crossfade
+        // stacking swaps (see the model notes above).
+        return [false, true].map((ghost) => (
           <div
-            key={i}
+            key={`${i}${ghost ? "g" : ""}`}
             ref={(el) => {
-              cardEls.current[i] = el;
+              (ghost ? ghostEls : cardEls).current[i] = el;
             }}
             aria-hidden
+            data-ghost={ghost ? "" : undefined}
             className="pointer-events-none absolute top-0 left-0 origin-center will-change-transform"
-            style={{ opacity: 0 }}
+            style={{ opacity: 0, visibility: ghost ? "hidden" : undefined }}
           >
             {showLabels && label ? (
               <span
@@ -418,7 +475,7 @@ export function OrbitGallery(props: OrbitGalleryProps) {
             ) : null}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              alt={typeof item === "string" ? "" : (item.alt ?? "")}
+              alt={ghost || typeof item === "string" ? "" : (item.alt ?? "")}
               draggable={false}
               decoding="async"
               className="block size-full object-cover select-none"
@@ -428,7 +485,7 @@ export function OrbitGallery(props: OrbitGalleryProps) {
               }}
             />
           </div>
-        );
+        ));
       })}
 
       {showText && (

@@ -241,7 +241,7 @@ export function Library() {
             href={`/components/${item.name}`}
             className="group overflow-hidden rounded-lg border border-neutral-3 bg-neutral-0 transition-shadow duration-240 ease-fluid-out hover:shadow-elevation-4"
           >
-            <div className="flex h-44 items-center justify-center overflow-hidden bg-neutral-1 p-6">
+            <div className="relative flex h-44 items-center justify-center overflow-hidden bg-neutral-1 p-6">
               {previews[item.name]}
             </div>
             <div className="flex items-center justify-between gap-3 border-t border-neutral-3 px-4 py-3">

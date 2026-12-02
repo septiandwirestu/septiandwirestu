@@ -3,10 +3,16 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { CopyCommand } from "@/components/copy-command";
+import { DepthFieldPlayground } from "@/components/playground/depth-field-playground";
 import { previews } from "@/components/previews";
 import { components, getComponent, installCommands } from "@/lib/registry";
 
 type Props = { params: Promise<{ name: string }> };
+
+/** Components with a full playground (preview + right-hand controls). */
+const playgrounds: Record<string, React.ReactNode> = {
+  "depth-field": <DepthFieldPlayground />,
+};
 
 export const dynamicParams = false;
 
@@ -35,15 +41,21 @@ export default async function ComponentPage({ params }: Props) {
     })),
   );
 
+  const playground = playgrounds[item.name];
+
   return (
-    <main className="mx-auto max-w-3xl px-5 pt-10 pb-24 sm:px-8 lg:pt-14">
+    <main className={`mx-auto px-5 pt-10 pb-24 sm:px-8 lg:pt-14 ${playground ? "max-w-[1400px]" : "max-w-3xl"}`}>
       <p className="mb-3 text-label font-medium text-neutral-7">Components</p>
       <h1 className="text-title-4 font-semibold tracking-tight text-neutral-10">{item.title}</h1>
       <p className="mt-2 text-body-lg text-neutral-8">{item.description}</p>
 
-      <div className="mt-10 flex min-h-72 items-center justify-center rounded-lg border border-neutral-3 bg-neutral-1 p-8">
-        {previews[item.name]}
-      </div>
+      {playground ? (
+        <div className="mt-10">{playground}</div>
+      ) : (
+        <div className="mt-10 flex min-h-72 items-center justify-center rounded-lg border border-neutral-3 bg-neutral-1 p-8">
+          {previews[item.name]}
+        </div>
+      )}
 
       <section className="mt-12 space-y-3">
         <h2 className="text-subtitle-2 font-semibold text-neutral-10">Install</h2>

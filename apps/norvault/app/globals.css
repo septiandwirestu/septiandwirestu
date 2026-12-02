@@ -13,6 +13,39 @@ html {
   scroll-behavior: smooth;
 }
 
+/* Range slider used in playground controls */
+.nv-range::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--neutral-10) var(--pct), var(--neutral-3) var(--pct));
+}
+.nv-range::-moz-range-track {
+  height: 4px;
+  border-radius: 9999px;
+  background: linear-gradient(to right, var(--neutral-10) var(--pct), var(--neutral-3) var(--pct));
+}
+.nv-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  margin-top: -6px;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-4);
+  box-shadow: 0 1px 2px rgb(0 0 0 / 12%);
+  transition: scale 150ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.nv-range::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: var(--neutral-0);
+  border: 1px solid var(--neutral-4);
+}
+.nv-range:active::-webkit-slider-thumb {
+  scale: 1.15;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;

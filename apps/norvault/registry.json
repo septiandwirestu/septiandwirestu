@@ -118,6 +118,21 @@
       }
     },
     {
+      "name": "depth-field",
+      "type": "registry:component",
+      "title": "Depth Field",
+      "description": "A hero where images stream out of a vanishing point and orbit around the headline.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/depth-field/depth-field.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",

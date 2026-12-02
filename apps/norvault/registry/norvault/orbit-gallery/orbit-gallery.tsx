@@ -11,7 +11,14 @@ import { cn } from "@/lib/utils";
  *
  * Model: card i sits at angle θ = rotation + i · 2π / count on an ellipse.
  *   x = cx + cos θ · rx,  y = cy + sin θ · ry,  depth d = (sin θ + 1) / 2
+ * then the ellipse is turned by ringRotation around its centre.
  * d = 0 is the back of the ring, 1 the front. Scale, opacity and blur follow d.
+ *
+ * Stacking follows position along the direction of travel, not depth: the card
+ * ahead is always on top. Depth order would swap neighbours abruptly where they
+ * pass the front at equal depth (very visible when cards overlap on narrow
+ * screens). This order never changes along the ring except at one seam at the
+ * very back, where cards are smallest, faded and blurred.
  * Hover is hit-tested every frame against the moving cards, so a still pointer
  * still catches the card that drifts under it.
  */
@@ -56,6 +63,8 @@ export type OrbitGalleryProps = {
   ringHeight?: number;
   /** Vertical shift of the ring centre, -0.5–0.5 of the container height. */
   ringOffset?: number;
+  /** Turns the ring around its centre, in degrees (e.g. 20 for a diagonal ring). */
+  ringRotation?: number;
   /** Scale of cards at the back of the ring (front = 1). */
   backScale?: number;
   /** Opacity of cards at the back of the ring (front = 1). */
@@ -86,8 +95,8 @@ const ASPECT: Record<Exclude<OrbitGalleryAspect, "mixed" | "natural">, number> =
   square: 1,
   landscape: 4 / 3,
 };
-/** Paint order of the headline: behind the front half of the ring. */
-const TEXT_Z = 50_000;
+/** Paint order of the headline: above every card except the hovered one. */
+const TEXT_Z = 150_000;
 
 const clamp = (v: number, a: number, b: number) => Math.min(b, Math.max(a, v));
 const smooth = (v: number) => v * v * (3 - 2 * v);
@@ -191,7 +200,7 @@ export function OrbitGallery(props: OrbitGalleryProps) {
       const c = state.current;
       const {
         count = 18, cardSize = 120, cardAspect = "mixed",
-        ringWidth = 0.9, ringHeight = 0.7, ringOffset = 0.02,
+        ringWidth = 0.9, ringHeight = 0.7, ringOffset = 0.02, ringRotation = 0,
         backScale = 0.45, backOpacity = 0.35, depthBlur = 1,
         speed = 4, direction = "clockwise", hoverScale = 1.35, hoverSlowdown = 0.9,
         entryDuration = 1.2, entryStagger = 0.05,
@@ -214,6 +223,10 @@ export function OrbitGallery(props: OrbitGalleryProps) {
       // arc keeps its spacing and the sides drift out of view.
       const rx = (ringWidth * Math.max(c.w, c.h * 0.9)) / 2;
       const ry = (ringHeight * c.h) / 2;
+      const rot = (ringRotation * Math.PI) / 180;
+      const cosR = Math.cos(rot);
+      const sinR = Math.sin(rot);
+      const dirSign = direction === "clockwise" ? 1 : -1;
 
       // Layout pass
       const boxes: { x: number; y: number; hw: number; hh: number; z: number }[] = [];
@@ -235,11 +248,22 @@ export function OrbitGallery(props: OrbitGalleryProps) {
         const e = entryDuration > 0 ? smooth(clamp((c.t - i * entryStagger) / entryDuration, 0, 1)) : 1;
         const depthScale = backScale + (1 - backScale) * d;
         const s = depthScale * (0.85 + 0.15 * e) * (1 + (hoverScale - 1) * h);
-        const x = cx + Math.cos(a) * rx;
-        const y = cy + Math.sin(a) * ry + (1 - e) * 24;
-        const alpha = (backOpacity + (1 - backOpacity) * d + (1 - d) * (1 - backOpacity) * h) * e;
+        const ex = Math.cos(a) * rx;
+        const ey = Math.sin(a) * ry;
+        const x = cx + ex * cosR - ey * sinR;
+        const y = cy + ex * sinR + ey * cosR + (1 - e) * 24;
+
+        // Travel position from the seam at the back (θ = -90°): 0 just past the
+        // seam, 1 just before it. The card ahead always sits on top.
+        const TAU = Math.PI * 2;
+        const u = ((((a + Math.PI / 2) * dirSign) % TAU) + TAU) % TAU / TAU;
+        // Fade cards through the seam, so the one reorder there is never seen.
+        const seam = smooth(clamp(Math.min(u, 1 - u) / 0.05, 0, 1));
+
+        const alpha =
+          (backOpacity + (1 - backOpacity) * d + (1 - d) * (1 - backOpacity) * h) * e * Math.max(seam, h);
         const blur = depthBlur * (1 - d) * (1 - h);
-        const z = Math.round(d * 100_000) + (h > 0.001 ? 200_000 : 0);
+        const z = Math.round(u * 100_000) + (h > 0.001 ? 200_000 : 0);
 
         boxes[i] = { x, y, hw: (cw * s) / 2, hh: (ch * s) / 2, z };
 

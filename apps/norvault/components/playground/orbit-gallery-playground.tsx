@@ -40,6 +40,7 @@ type Settings = {
   ringWidth: number;
   ringHeight: number;
   ringOffset: number;
+  ringRotation: number;
   backScale: number;
   backOpacity: number;
   depthBlur: number;
@@ -74,6 +75,7 @@ const defaults: Settings = {
   ringWidth: 0.9,
   ringHeight: 0.7,
   ringOffset: 0.02,
+  ringRotation: 0,
   backScale: 0.45,
   backOpacity: 0.35,
   depthBlur: 1,
@@ -200,6 +202,7 @@ export function OrbitGalleryPlayground({ source, registryUrl }: { source: string
           <FieldGroup title="Ring">
             <SliderField label="Ring width" value={s.ringWidth} min={0.2} max={1.5} step={0.01} onChange={set("ringWidth")} />
             <SliderField label="Ring height" value={s.ringHeight} min={0.1} max={1.5} step={0.01} onChange={set("ringHeight")} />
+            <SliderField label="Ring rotation" value={s.ringRotation} min={-90} max={90} unit="°" onChange={set("ringRotation")} />
             <SliderField label="Vertical offset" value={s.ringOffset} min={-0.5} max={0.5} step={0.01} onChange={set("ringOffset")} />
             <SliderField label="Back scale" value={s.backScale} min={0.1} max={1} step={0.05} onChange={set("backScale")} />
             <SliderField label="Back opacity" value={s.backOpacity} min={0} max={1} step={0.05} onChange={set("backOpacity")} />
@@ -276,6 +279,7 @@ const properties: PropertyRow[] = [
   { name: "ringWidth", type: "number", def: "0.9", description: "Ring width as a fraction of the container width. On portrait containers it is measured against 0.9 × the height, so the ring runs past the edges." },
   { name: "ringHeight", type: "number", def: "0.7", description: "Ring height as a fraction of the container height. Lower values flatten the tilt." },
   { name: "ringOffset", type: "number", def: "0.02", description: "Vertical shift of the ring centre, as a fraction of the height. Positive moves it down." },
+  { name: "ringRotation", type: "number", def: "0", description: "Turns the ring around its centre in degrees, for a diagonal ring. The front stays the ring's own lower arc." },
   { name: "backScale", type: "number", def: "0.45", description: "Card scale at the back of the ring; the front is 1." },
   { name: "backOpacity", type: "number", def: "0.35", description: "Card opacity at the back of the ring; the front is 1." },
   { name: "depthBlur", type: "number", def: "1", description: "Blur in px at the back of the ring, easing to sharp at the front." },

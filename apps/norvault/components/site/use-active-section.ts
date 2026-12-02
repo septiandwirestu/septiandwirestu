@@ -22,7 +22,7 @@ export function useActiveSection(ids: string[]) {
         const first = ids.find((id) => visible.has(id));
         if (first) setActive(first);
       },
-      { rootMargin: "-80px 0px -60% 0px" },
+      { rootMargin: "-96px 0px -60% 0px" },
     );
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();

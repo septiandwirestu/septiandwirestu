@@ -2,6 +2,7 @@
   "$comment": "Phosphor name \u2192 Solar Outline name (without the -outline suffix). Only needed where the names differ; identical names map automatically. Unmapped icons render the warning icon.",
   "arrow-clockwise": "restart",
   "arrow-square-out": "square-arrow-right-up",
+  "arrow-up-right": "arrow-right-up",
   "arrows-in": "quit-full-screen",
   "arrows-out": "full-screen",
   "bell-simple": "bell",

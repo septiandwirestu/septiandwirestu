@@ -1,10 +1,10 @@
 import { CopyCommand } from "@/components/copy-command";
 import { Icon } from "@/components/icon";
-import { ButtonSection, Library, MenuItemSection, PillTabsSection, TabsSection } from "@/components/styleguide/components";
+import { ButtonSection, MenuItemSection, PillTabsSection, TabsSection } from "@/components/styleguide/components";
 import { FilterChips } from "@/components/styleguide/filter-chips";
 import { Colors, Icons, Motion, Typography } from "@/components/styleguide/foundations";
 import { Code, Section } from "@/components/styleguide/section";
-import { animatedComponents, coreComponents, foundations } from "@/lib/nav";
+import { baseComponents, firstComponentHref, foundations } from "@/lib/nav";
 import { siteUrl } from "@/lib/registry";
 import { Button } from "@/registry/norvault/button/button";
 
@@ -13,7 +13,7 @@ export default function Home() {
     <div className="mx-auto flex max-w-[1240px] gap-10 px-5 sm:px-8 xl:px-12">
       <main id="styleguide" data-filter="all" className="min-w-0 flex-1 pt-10 pb-24 lg:pt-14">
         <header className="pb-12">
-          <p className="mb-3 text-label font-medium text-neutral-7">NoR Vault Library</p>
+          <p className="mb-3 text-label font-medium text-neutral-7">Foundation</p>
           <h1 className="text-title-4 font-semibold tracking-tight text-balance text-neutral-10 sm:text-title-2">
             Styleguide
           </h1>
@@ -24,7 +24,7 @@ export default function Home() {
           <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
             <FilterChips />
             <p className="text-label text-neutral-7">
-              {foundations.length} foundations · {coreComponents.length + animatedComponents.length} components
+              {foundations.length} foundations · {baseComponents.length} base components
             </p>
           </div>
         </header>
@@ -46,7 +46,7 @@ export default function Home() {
             <CopyCommand command="npx shadcn@latest add @norvault/norvault-theme" />
           </div>
           <div className="mt-8 flex flex-wrap gap-3">
-            <Button size="lg" href="#button" rightIcon={<Icon name="ph:arrow-right" />}>
+            <Button size="lg" href={firstComponentHref} rightIcon={<Icon name="ph:arrow-right" />}>
               Browse components
             </Button>
             <Button
@@ -68,7 +68,6 @@ export default function Home() {
         <MenuItemSection />
         <TabsSection />
         <PillTabsSection />
-        <Library />
       </main>
 
       {/* Reserved right column (kept empty on purpose). */}

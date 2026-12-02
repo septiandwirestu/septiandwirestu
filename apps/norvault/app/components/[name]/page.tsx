@@ -3,15 +3,16 @@ import { readFile } from "node:fs/promises";
 import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { CopyCommand } from "@/components/copy-command";
-import { DepthFieldPlayground } from "@/components/playground/depth-field-playground";
+import { DepthGalleryPlayground } from "@/components/playground/depth-gallery-playground";
 import { previews } from "@/components/previews";
+import { categories } from "@/lib/nav";
 import { components, getComponent, installCommands } from "@/lib/registry";
 
 type Props = { params: Promise<{ name: string }> };
 
 /** Components with a full playground (tabs, preview and right-hand controls). */
 const playgrounds: Record<string, (p: { source: string; registryUrl: string }) => React.ReactNode> = {
-  "depth-field": (p) => <DepthFieldPlayground {...p} />,
+  "depth-gallery": (p) => <DepthGalleryPlayground {...p} />,
 };
 
 export const dynamicParams = false;
@@ -30,6 +31,8 @@ export default async function ComponentPage({ params }: Props) {
   if (!item) notFound();
 
   const { url, namespace } = installCommands(item.name);
+  const category =
+    categories.find((c) => (item.categories as string[] | undefined)?.includes(c.key))?.title ?? "Base components";
   const source = await Promise.all(
     (item.files ?? []).map(async (file) => ({
       path: file.path,
@@ -49,7 +52,7 @@ export default async function ComponentPage({ params }: Props) {
 
   return (
     <main className={`mx-auto px-5 pt-10 pb-24 sm:px-8 lg:pt-14 ${playground ? "max-w-[1400px]" : "max-w-3xl"}`}>
-      <p className="mb-3 text-label font-medium text-neutral-7">Components</p>
+      <p className="mb-3 text-label font-medium text-neutral-7">{category}</p>
       <h1 className="text-title-4 font-semibold tracking-tight text-neutral-10">{item.title}</h1>
       <p className="mt-2 text-body-lg text-neutral-8">{item.description}</p>
 

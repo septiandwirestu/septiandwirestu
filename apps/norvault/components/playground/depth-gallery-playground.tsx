@@ -16,11 +16,11 @@ import { sampleImages } from "@/lib/sample-images";
 import { fonts, fontStack, googleFontsHref, loadGoogleFont } from "@/lib/google-fonts";
 import { cn } from "@/lib/utils";
 import {
-  DepthField,
-  type DepthFieldHandle,
-  type DepthFieldOrigin,
-  type DepthFieldProps,
-} from "@/registry/norvault/depth-field/depth-field";
+  DepthGallery,
+  type DepthGalleryHandle,
+  type DepthGalleryOrigin,
+  type DepthGalleryProps,
+} from "@/registry/norvault/depth-gallery/depth-gallery";
 
 /* ------------------------------------------------------------- settings -- */
 
@@ -45,12 +45,12 @@ type Settings = {
   count: number;
   imageSize: number;
   imageRadius: number;
-  imageOrigin: DepthFieldOrigin;
+  imageOrigin: DepthGalleryOrigin;
   paused: boolean;
 };
 
 const defaults: Settings = {
-  title: "Follow your\ncuriosity.",
+  title: "Open the\nvault.",
   textAlign: "center",
   font: "Manrope",
   fontSizePx: 80,
@@ -96,7 +96,7 @@ const fontGroups = (["Sans serif", "Serif", "Grotesk", "Mono"] as const).map((ca
 
 const fontSizeCss = (px: number) => `clamp(${Math.round(px * 0.4)}px, ${(px / 12).toFixed(2)}cqw, ${px}px)`;
 
-function componentProps(s: Settings): Omit<DepthFieldProps, "images"> {
+function componentProps(s: Settings): Omit<DepthGalleryProps, "images"> {
   const font = fonts.find((f) => f.family === s.font)!;
   const { font: _f, fontSizePx, ...rest } = s;
   return { ...rest, fontFamily: fontStack(font), fontSize: fontSizeCss(fontSizePx) };
@@ -106,14 +106,14 @@ function componentProps(s: Settings): Omit<DepthFieldProps, "images"> {
 
 function usageCode(s: Settings) {
   const lines = Object.entries(componentProps(s)).map(([k, v]) => `      ${k}={${JSON.stringify(v)}}`);
-  return `import { DepthField } from "@/components/depth-field";
+  return `import { DepthGallery } from "@/components/depth-gallery";
 
 // Replace with images from your project.
 const images = ["/images/01.webp", "/images/02.webp", "/images/03.webp"];
 
 export function Hero() {
   return (
-    <DepthField
+    <DepthGallery
       images={images}
 ${lines.join("\n")}
       height="100svh"
@@ -124,7 +124,7 @@ ${lines.join("\n")}
 
 function installPrompt(s: Settings, registryUrl: string) {
   const font = fonts.find((f) => f.family === s.font)!;
-  return `Install the existing NoR Vault component "Depth Field" (ID: "depth-field") using:
+  return `Install the existing NoR Vault component "Depth Gallery" (ID: "depth-gallery") using:
 
 npx shadcn@latest add ${registryUrl}
 
@@ -223,7 +223,7 @@ const managers = [
 
 /* ---------------------------------------------------------- playground ---- */
 
-export function DepthFieldPlayground({ source, registryUrl }: { source: string; registryUrl: string }) {
+export function DepthGalleryPlayground({ source, registryUrl }: { source: string; registryUrl: string }) {
   const [s, setS] = useState<Settings>(defaults);
   const live = useDeferredValue(s);
   const [tab, setTab] = useState<"preview" | "code" | "prompt">("preview");
@@ -235,7 +235,7 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
   const [widthText, setWidthText] = useState("");
   const [fullscreen, setFullscreen] = useState(false);
   const [promptCopied, setPromptCopied] = useState(false);
-  const field = useRef<DepthFieldHandle>(null);
+  const field = useRef<DepthGalleryHandle>(null);
   const frame = useRef<HTMLDivElement>(null);
   const controls = useRef<HTMLElement>(null);
   useScrollReveal(controls);
@@ -393,7 +393,7 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
               className="relative w-full overflow-hidden bg-neutral-0 transition-[max-width] duration-500 ease-fluid-out"
               style={{ maxWidth: fullscreen || !deviceWidth ? "none" : `${deviceWidth}px` }}
             >
-              <DepthField ref={field} images={sampleImages} showText={showText} height={fullscreen ? "100vh" : 600} {...props} />
+              <DepthGallery ref={field} images={sampleImages} showText={showText} height={fullscreen ? "100vh" : 600} {...props} />
               <div className="absolute top-3 right-3 z-[3000] flex gap-2">
                 <button
                   type="button"
@@ -470,10 +470,10 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
                   </p>
                   <CodeBlock code="npm install clsx tailwind-merge" />
                   <p className="text-body-sm text-neutral-8">
-                    2. Copy the source into <code className="font-mono">components/depth-field.tsx</code>. It imports{" "}
+                    2. Copy the source into <code className="font-mono">components/depth-gallery.tsx</code>. It imports{" "}
                     <code className="font-mono">cn</code> from <code className="font-mono">@/lib/utils</code>.
                   </p>
-                  <CodeBlock title={<span className="px-2 font-mono text-label text-neutral-7">depth-field.tsx</span>} code={source} />
+                  <CodeBlock title={<span className="px-2 font-mono text-label text-neutral-7">depth-gallery.tsx</span>} code={source} />
                 </div>
               )}
             </section>
@@ -492,13 +492,14 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
                 <span className="font-mono">{googleFontsHref(fonts.find((f) => f.family === live.font)!)}</span>
               </p>
             </section>
+            <Properties />
           </div>
         )}
 
         {/* Prompt */}
         {tab === "prompt" && (
           <section className="space-y-4 pt-2">
-            <h2 className="text-title-6 font-semibold tracking-tight text-neutral-10">Install Depth Field</h2>
+            <h2 className="text-title-6 font-semibold tracking-tight text-neutral-10">Install Depth Gallery</h2>
             <p className="max-w-2xl text-body text-neutral-8">
               Use this prompt to make an AI download and install the existing component through its official registry
               command, with your current settings.
@@ -506,17 +507,16 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
             <CodeBlock code={prompt} />
           </section>
         )}
-        <Properties />
-      </div>
+            </div>
 
       {/* --------------------------------------------------------- right -- */}
       {/* Sticky, full-height controls. No overscroll containment, so the page keeps
           scrolling once the panel reaches its top or bottom. */}
-      <div className="lg:sticky lg:top-6 lg:self-start">
+      <div className="lg:sticky lg:top-[88px] lg:self-start">
         <aside
           ref={controls}
           aria-label="Controls"
-          className="nv-scroll max-h-[80dvh] overflow-y-auto rounded-xl border border-neutral-3 bg-neutral-0 lg:h-[calc(100dvh-3rem)] lg:max-h-none"
+          className="nv-scroll max-h-[80dvh] overflow-y-auto rounded-xl border border-neutral-3 bg-neutral-0 lg:h-[calc(100dvh-112px)] lg:max-h-none"
         >
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-3 bg-neutral-0/95 px-4 py-3 backdrop-blur">
             <p className="text-body-sm font-semibold text-neutral-10">Controls</p>
@@ -601,7 +601,7 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
 
 const properties: { name: string; type: string; def: string; description: string }[] = [
   { name: "images", type: "readonly string[]", def: "Required", description: "Image sources, repeated through the field in random order. An empty list leaves a text-only hero." },
-  { name: "title", type: "string", def: '"Follow your\\ncuriosity."', description: "Headline. Line breaks (\\n) are kept." },
+  { name: "title", type: "string", def: '"Open the\\nvault."', description: "Headline. Line breaks (\\n) are kept." },
   { name: "showText", type: "boolean", def: "true", description: "Show or hide the headline without stopping the image field." },
   { name: "textAlign", type: '"left" | "center" | "right"', def: '"center"', description: "Horizontal alignment of the headline." },
   { name: "fontFamily", type: "string", def: "inherit", description: "Heading font stack. Load the font in your project (e.g. from Google Fonts)." },
@@ -622,15 +622,15 @@ const properties: { name: string; type: string; def: string; description: string
   { name: "count", type: "number", def: "36", description: "Number of image planes. Images repeat when there are fewer sources." },
   { name: "imageSize", type: "number", def: "3.8", description: "Base width of each image, in field units (1/24 of the shorter side)." },
   { name: "imageRadius", type: "number", def: "12", description: "Corner radius in px on the base image; scales with it." },
-  { name: "imageOrigin", type: "DepthFieldOrigin", def: '"center"', description: "Vanishing point: center, edge midpoints or corners." },
+  { name: "imageOrigin", type: "DepthGalleryOrigin", def: '"center"', description: "Vanishing point: center, edge midpoints or corners." },
   { name: "paused", type: "boolean", def: "false", description: "Freeze the field. Reduced-motion preferences always show a static composition." },
-  { name: "ref", type: "Ref<DepthFieldHandle>", def: "—", description: "replay() restarts the entrance while the headline stays visible." },
+  { name: "ref", type: "Ref<DepthGalleryHandle>", def: "—", description: "replay() restarts the entrance while the headline stays visible." },
   { name: "className / style", type: "string / CSSProperties", def: "—", description: "Additional root styling." },
 ];
 
 function Properties() {
   return (
-    <section className="mt-16 space-y-5">
+    <section className="space-y-5">
       <div className="flex items-baseline justify-between gap-4">
         <h2 className="text-title-6 font-semibold tracking-tight text-neutral-10">Properties</h2>
         <p className="text-body-sm text-neutral-7">{properties.length} properties</p>

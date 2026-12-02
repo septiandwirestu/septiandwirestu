@@ -6,7 +6,7 @@ import { Tabs } from "@/registry/norvault/tabs/tabs";
 const filters = [
   { value: "all", label: "All" },
   { value: "foundations", label: "Foundations" },
-  { value: "components", label: "Components" },
+  { value: "components", label: "Base components" },
 ];
 
 /** Filters the styleguide sections via `data-filter` on #styleguide (CSS does the hiding). */

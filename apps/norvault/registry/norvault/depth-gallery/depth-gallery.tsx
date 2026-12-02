@@ -4,7 +4,7 @@ import { useEffect, useImperativeHandle, useRef } from "react";
 import { cn } from "@/lib/utils";
 
 /*
- * Depth Field — a hero where images stream out of a vanishing point toward the
+ * Depth Gallery — a hero where images stream out of a vanishing point toward the
  * viewer, orbiting slowly around the headline.
  *
  * Model: every image is a plane at (angle, radius, z) in a cylinder in front
@@ -22,14 +22,14 @@ import { cn } from "@/lib/utils";
  *                   images fade out before their edge reaches it
  */
 
-export type DepthFieldOrigin =
+export type DepthGalleryOrigin =
   | "top-left" | "top" | "top-right"
   | "left" | "center" | "right"
   | "bottom-left" | "bottom" | "bottom-right";
 
-export type DepthFieldHandle = { replay: () => void };
+export type DepthGalleryHandle = { replay: () => void };
 
-export type DepthFieldProps = {
+export type DepthGalleryProps = {
   images: readonly string[];
   title?: string;
   subtitle?: string;
@@ -59,14 +59,14 @@ export type DepthFieldProps = {
   imageSize?: number;
   /** px, on the base image box (scales with the image). Default 12. */
   imageRadius?: number;
-  imageOrigin?: DepthFieldOrigin;
+  imageOrigin?: DepthGalleryOrigin;
   paused?: boolean;
   className?: string;
   style?: React.CSSProperties;
-  ref?: React.Ref<DepthFieldHandle>;
+  ref?: React.Ref<DepthGalleryHandle>;
 };
 
-const ORIGINS: Record<DepthFieldOrigin, [number, number]> = {
+const ORIGINS: Record<DepthGalleryOrigin, [number, number]> = {
   "top-left": [0.12, 0.12], top: [0.5, 0.12], "top-right": [0.88, 0.12],
   left: [0.12, 0.5], center: [0.5, 0.5], right: [0.88, 0.5],
   "bottom-left": [0.12, 0.88], bottom: [0.5, 0.88], "bottom-right": [0.88, 0.88],
@@ -91,10 +91,10 @@ function entryPulse(t: number, duration: number) {
   return 1 - smooth((p - 0.25) / 0.75);
 }
 
-export function DepthField(props: DepthFieldProps) {
+export function DepthGallery(props: DepthGalleryProps) {
   const {
     images,
-    title = "Follow your\ncuriosity.",
+    title = "Open the\nvault.",
     subtitle,
     showText = true,
     textAlign = "center",

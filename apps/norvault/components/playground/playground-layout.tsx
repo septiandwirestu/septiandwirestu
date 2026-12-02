@@ -389,14 +389,19 @@ export function PlaygroundLayout({
 
       {/* --------------------------------------------------------- right -- */}
       {/* Sticky, full-height controls. No overscroll containment, so the page keeps
-          scrolling once the panel reaches its top or bottom. */}
-      <div className="lg:sticky lg:top-[88px] lg:self-start">
+          scrolling once the panel reaches its top or bottom.
+          The outer box owns the border, radius and clipping; the inner one only
+          scrolls. Firefox doesn't clip a scroll container's own scrollbar (or
+          backdrop-filtered children) to its border radius, which squared the
+          right-hand corners. The 2px of border is taken off the inner height so
+          the panel still ends where it did. */}
+      <div className="overflow-hidden rounded-xl border border-neutral-3 bg-neutral-0 [clip-path:inset(0_round_var(--radius-xl))] lg:sticky lg:top-[88px] lg:self-start">
         <aside
           ref={aside}
           aria-label="Controls"
-          className="nv-scroll max-h-[80dvh] overflow-y-auto rounded-xl border border-neutral-3 bg-neutral-0 lg:h-[calc(100dvh-112px)] lg:max-h-none"
+          className="nv-scroll max-h-[calc(80dvh-2px)] overflow-y-auto lg:h-[calc(100dvh-114px)] lg:max-h-none"
         >
-          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-3 bg-neutral-0/95 px-4 py-3 backdrop-blur">
+          <div className="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-3 bg-neutral-0 px-4 py-3">
             <p className="text-body-sm font-semibold text-neutral-10">Controls</p>
             <button
               type="button"

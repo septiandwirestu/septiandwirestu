@@ -17,7 +17,9 @@ import { cn } from "@/lib/utils";
  *   entryBurst      peak speed of the entrance pulse (field starts empty)
  *   scrollBoost     forward impulse while the page scrolls, fades out after
  *   rotationSpeed   orbit speed (deg / s), scaled by the same speed multiplier
- *   spread          radial spread of the cylinder (larger = images wider out)
+ *   spread          radial spread of the cylinder (larger = images wider out);
+ *                   applied live, so a change moves every image at once
+ *   depthBlur       blur (px) of the farthest images, easing to sharp up close
  *   clearance       keep-out radius around the text, 0–1 of the half viewport;
  *                   images fade out before their edge reaches it
  */
@@ -60,6 +62,8 @@ export type DepthGalleryProps = {
   /** px, on the base image box (scales with the image). Default 12. */
   imageRadius?: number;
   imageOrigin?: DepthGalleryOrigin;
+  /** px of blur at the far end of the field; 0 keeps every image sharp. */
+  depthBlur?: number;
   paused?: boolean;
   className?: string;
   style?: React.CSSProperties;
@@ -78,6 +82,7 @@ const NEAR = 0.5;
 /** World units across the shorter side of the viewport. */
 const UNITS = 24;
 
+/** radius is a 0–1 fraction of `spread`, so spread changes apply to every plane at once. */
 type Plane = { angle: number; radius: number; z: number; image: number };
 
 const clamp01 = (v: number) => Math.min(1, Math.max(0, v));
@@ -118,12 +123,12 @@ export function DepthGallery(props: DepthGalleryProps) {
   const clock = useRef({ t: 0, rotation: 0, impulse: 0, w: 0, h: 0 });
 
   const spawn = (far: boolean, populated = false): Plane => {
-    const { spread = 12, depth = 96 } = live.current;
+    const { depth = 96 } = live.current;
     const n = Math.max(1, live.current.images.length);
     return {
       angle: Math.random() * Math.PI * 2,
       // sqrt → even distribution over the disc instead of crowding the centre
-      radius: (0.35 + Math.sqrt(Math.random()) * 0.65) * spread,
+      radius: 0.35 + Math.sqrt(Math.random()) * 0.65,
       // "far": queue behind the field, evenly spaced over one full depth, so the
       // entrance pulse (which travels roughly one depth) leaves it evenly filled.
       z: populated ? NEAR + Math.random() * depth : far ? depth * (0.85 + Math.random()) : depth,
@@ -192,6 +197,7 @@ export function DepthGallery(props: DepthGalleryProps) {
         speed = 5, entryBurst = 70, entryDuration = 2.8, entryDelay = 0,
         rotationSpeed = 11, rotationDirection = "counterclockwise",
         depth = 96, imageSize = 3.8, clearance = 0.1, imageOrigin = "center",
+        spread = 12, depthBlur = 0,
       } = p;
       const paused = p.paused || reduce;
 
@@ -227,8 +233,9 @@ export function DepthGallery(props: DepthGalleryProps) {
 
         const s = focal / pl.z;
         const a = pl.angle + c.rotation;
-        const x = vx + Math.cos(a) * pl.radius * unit * s;
-        const y = vy + Math.sin(a) * pl.radius * unit * s;
+        const r = pl.radius * spread * unit * s;
+        const x = vx + Math.cos(a) * r;
+        const y = vy + Math.sin(a) * r;
         const size = base * s;
 
         // fade in from the far end, fade out inside the text keep-out zone
@@ -239,6 +246,11 @@ export function DepthGallery(props: DepthGalleryProps) {
         }
 
         el.style.opacity = alpha.toFixed(3);
+        // Far images blur, easing to sharp by the focal plane (scale 1).
+        // Quantised to 0.25px so the filter isn't rewritten every frame.
+        const blur = depthBlur > 0 ? Math.round(depthBlur * clamp01((pl.z - focal) / (depth - focal)) * 4) / 4 : 0;
+        const filter = blur > 0 ? `blur(${blur}px)` : "";
+        if (el.style.filter !== filter) el.style.filter = filter;
         el.style.width = `${base}px`;
         el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${s})`;
         // Fine-grained depth order. Every plane moves at the same speed, so this

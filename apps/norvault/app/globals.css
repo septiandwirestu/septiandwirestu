@@ -1,2 +1,20 @@
 @import "tailwindcss";
-@import "@repo/tokens/tokens.css";
+@import "@repo/tokens/norvault.css";
+
+/* Section filter (see components/styleguide/filter-chips.tsx) */
+#styleguide[data-filter="foundations"] section[data-group="components"],
+#styleguide[data-filter="components"] section[data-group="foundations"],
+#styleguide[data-filter="foundations"] section[data-group="intro"],
+#styleguide[data-filter="components"] section[data-group="intro"] {
+  display: none;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}

@@ -20,6 +20,8 @@ import { cn } from "@/lib/utils";
  * (LAG), and in between, the card that now belongs on top fades in as a ghost
  * copy above the other one. The ghost is fully opaque exactly when the paint
  * order catches up, so the swap itself is never seen: it reads as a crossfade.
+ * The card's shadow hands over to the ghost's at the same rate (--nv-shadow),
+ * so there is always exactly one shadow and nothing jumps when the ghost goes.
  * Hover is hit-tested every frame against the moving cards, so a still pointer
  * still catches the card that drifts under it.
  */
@@ -58,6 +60,8 @@ export type OrbitGalleryProps = {
   /** px */
   cardRadius?: number;
   showLabels?: boolean;
+  /** Soft drop shadow under each card. */
+  cardShadow?: boolean;
   /** Ring width, 0–1.5 of the container width (of 0.9 × height on portrait containers). */
   ringWidth?: number;
   /** Ring height, 0–1.5 of the container height. */
@@ -124,6 +128,7 @@ export function OrbitGallery(props: OrbitGalleryProps) {
     count = 18,
     cardRadius = 10,
     showLabels = true,
+    cardShadow = true,
     className,
     style,
     ref,
@@ -319,6 +324,9 @@ export function OrbitGallery(props: OrbitGalleryProps) {
         }
 
         el.style.opacity = B.alpha.toFixed(3);
+        // Hand the shadow to the ghost while it fades in: never two shadows.
+        const own = ghostZ < 0 ? "1" : (1 - fade).toFixed(3);
+        if (el.style.getPropertyValue("--nv-shadow") !== own) el.style.setProperty("--nv-shadow", own);
         el.style.zIndex = String(B.z);
         el.style.transform = B.transform;
         el.style.filter = B.filter;
@@ -332,6 +340,8 @@ export function OrbitGallery(props: OrbitGalleryProps) {
           } else {
             ghost.style.visibility = "visible";
             ghost.style.opacity = (B.alpha * fade).toFixed(3);
+            // The ghost is drawn at `fade` opacity, so its shadow is already scaled by it.
+            ghost.style.setProperty("--nv-shadow", "1");
             ghost.style.zIndex = String(ghostZ);
             ghost.style.transform = B.transform;
             ghost.style.filter = B.filter;
@@ -481,7 +491,9 @@ export function OrbitGallery(props: OrbitGalleryProps) {
               className="block size-full object-cover select-none"
               style={{
                 borderRadius: cardRadius,
-                boxShadow: "0 1px 2px rgb(0 0 0 / 0.08), 0 12px 28px -12px rgb(0 0 0 / 0.35)",
+                boxShadow: cardShadow
+                  ? "0 1px 2px rgb(0 0 0 / calc(0.08 * var(--nv-shadow, 1))), 0 12px 28px -12px rgb(0 0 0 / calc(0.35 * var(--nv-shadow, 1)))"
+                  : undefined,
               }}
             />
           </div>

@@ -128,7 +128,7 @@ function installPrompt(s: Settings, registryUrl: string) {
 
 npx shadcn@latest add ${registryUrl}
 
-Keep its DOM renderer: image cards placed on an elliptical ring around the headline (front/bottom cards large and sharp, back/top cards smaller, faded and slightly blurred), a slow continuous orbit, per-frame hover hit-testing that slows the ring and enlarges the hovered card without any link, a staggered entrance, the "{word}" placeholder that cycles through words with a scramble-decode effect, the optional dot-grid background, and reduced-motion support.
+Keep its DOM renderer: image cards placed on an elliptical ring around the headline (front/bottom cards large and sharp, back/top cards smaller, faded and slightly blurred), a slow continuous orbit, depth stacking whose swaps crossfade through a ghost copy (no sudden reorders), per-frame hover hit-testing that slows the ring and enlarges the hovered card without any link, a staggered entrance, the "{word}" placeholder that cycles through words with a scramble-decode effect, the optional dot-grid background, and reduced-motion support.
 
 Load the heading font from Google Fonts: ${googleFontsHref(font)}
 

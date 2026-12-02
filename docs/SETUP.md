@@ -98,3 +98,65 @@ ever enable the proxy, set Cloudflare **SSL/TLS → Full (strict)**.
 
 Certificates are issued once the records resolve (usually a few minutes). Check the
 status on the Vercel Domains page.
+
+## Norvault styleguide & icons
+
+Norvault uses its own light-only, black & white tokens from Figma ("NoR-Vault"):
+`packages/tokens/src/norvault.ts` → `@repo/tokens/norvault.css`. The portfolio keeps
+`tokens.css`. Six Neutral steps (1, 2, 5–8) are interpolated because Figma only
+publishes Neutral/0, 3, 4, 9, 10 as variables. They are marked `derived` on the page;
+replace them when the scale is complete.
+
+**Icons: Phosphor in Figma, Solar Outline in production.** Write the Phosphor name
+from the design and the build converts it:
+
+```tsx
+<Icon name="ph:arrow-right" />   // renders solar:arrow-right-outline
+```
+
+- Identical names map automatically. Add differing names to
+  `apps/norvault/lib/icons/overrides.json` (Phosphor → Solar, without `-outline`).
+- Anything without a Solar match renders the **warning** icon (`data-unmapped`), and
+  `pnpm --filter norvault icons` lists it.
+- `lib/icons/phosphor-to-solar.json` is the full table for the 1,248 Phosphor icons
+  in the Figma library. Only icons used in the code are bundled.
+
+## Sample images
+
+All component demos use the shared set in `apps/norvault/public/samples`
+(`sample-01.webp` … `sample-19.webp`, max 900px, WebP), exported from
+`lib/sample-images.ts` as `sampleImages`. Use it for every new component preview or
+playground instead of adding per-component assets. `sampleItems` pairs each image
+with a short caption (`sampleLabels`) for components that show labels. Make sure you have the rights to
+publish anything you add here: the site and its previews are public.
+
+## Site structure
+
+- **Foundation** (`/foundation`): foundations (colors, typography, icons, motion) and base
+  components (Button, Menu Item, Tabs, Pill Tabs) on one page; the sidebar scrolls
+  to sections.
+- **Components** (`/components`, the landing page — `/` redirects here): custom components, one page each, grouped by
+  category in the sidebar. `/components` redirects to the first one.
+
+To add a custom component, give its registry item a category
+(`"categories": ["gallery"]` in `apps/norvault/registry.json`). Categories and their
+order live in `apps/norvault/lib/nav.ts` (`gallery`, `cards`, `text-animation`,
+`section-transition`, `textures`); empty ones are hidden.
+
+Brand logos (which Solar does not have) use `<Icon name="brand:github" />`, taken from
+Simple Icons at build time.
+
+## Playgrounds
+
+A custom component can get a full playground (Preview / Code / Prompt tabs, device
+widths, fullscreen, sticky controls). Build it on
+`components/playground/playground-layout.tsx` — `PlaygroundLayout` takes the preview,
+the controls (fields from `components/playground/fields.tsx`), the generated usage and
+prompt, and the properties table. See `orbit-gallery-playground.tsx` for a compact
+example, then register it in the `playgrounds` map of `app/components/[name]/page.tsx`.
+
+Keep the preview at the default 600px height. `PlaygroundLayout` caps it at the room
+beside the sticky controls, so the preview is never cut off and the tabs never slide
+under the navbar on short screens. Check new playgrounds at viewport heights
+700 / 800 / 900 / 1100. The working rules for contributors (and AI agents) are in
+`CLAUDE.md` at the repo root.

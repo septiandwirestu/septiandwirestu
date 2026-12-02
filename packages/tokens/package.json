@@ -6,7 +6,10 @@
   "exports": {
     ".": "./src/tokens.ts",
     "./tokens.css": "./dist/tokens.css",
-    "./theme.json": "./dist/theme.json"
+    "./theme.json": "./dist/theme.json",
+    "./norvault": "./src/norvault.ts",
+    "./norvault.css": "./dist/norvault.css",
+    "./norvault-theme.json": "./dist/norvault-theme.json"
   },
   "scripts": {
     "build": "node scripts/build.ts",

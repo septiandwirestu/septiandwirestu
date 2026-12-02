@@ -45,6 +45,7 @@ type Settings = {
   imageSize: number;
   imageRadius: number;
   imageOrigin: DepthGalleryOrigin;
+  depthBlur: number;
   paused: boolean;
 };
 
@@ -69,6 +70,7 @@ const defaults: Settings = {
   imageSize: 3.8,
   imageRadius: 12,
   imageOrigin: "center",
+  depthBlur: 0,
   paused: false,
 };
 
@@ -222,6 +224,7 @@ export function DepthGalleryPlayground({ source, registryUrl }: { source: string
             <SliderField label="Image count" value={s.count} min={4} max={80} onChange={set("count")} />
             <SliderField label="Image size" value={s.imageSize} min={1} max={10} step={0.1} onChange={set("imageSize")} />
             <SliderField label="Image radius" value={s.imageRadius} min={0} max={32} unit="px" onChange={set("imageRadius")} />
+            <SliderField label="Depth blur" value={s.depthBlur} min={0} max={12} step={0.5} unit="px" onChange={set("depthBlur")} />
           </FieldGroup>
 
           <FieldGroup title="Appearance">
@@ -266,13 +269,14 @@ const properties: PropertyRow[] = [
   { name: "scrollBoost", type: "number", def: "50", description: "Strength of the forward impulse while the page scrolls. Fades out after scrolling stops." },
   { name: "rotationSpeed", type: "number", def: "11", description: "Orbit speed in degrees per second." },
   { name: "rotationDirection", type: '"clockwise" | "counterclockwise"', def: '"counterclockwise"', description: "Orbit direction." },
-  { name: "spread", type: "number", def: "12", description: "Radial spread of the image cylinder. Larger values push images further out." },
+  { name: "spread", type: "number", def: "12", description: "Radial spread of the image cylinder. Larger values push images further out; changes apply to every image at once." },
   { name: "clearance", type: "number", def: "0.1", description: "Keep-out zone around the headline, 0–1 of half the shorter side. Images fade out before their edge enters it." },
   { name: "depth", type: "number", def: "96", description: "Distance across which images approach and fade in. Also sets the perspective strength." },
   { name: "count", type: "number", def: "36", description: "Number of image planes. Images repeat when there are fewer sources." },
   { name: "imageSize", type: "number", def: "3.8", description: "Base width of each image, in field units (1/24 of the shorter side)." },
   { name: "imageRadius", type: "number", def: "12", description: "Corner radius in px on the base image; scales with it." },
   { name: "imageOrigin", type: "DepthGalleryOrigin", def: '"center"', description: "Vanishing point: center, edge midpoints or corners." },
+  { name: "depthBlur", type: "number", def: "0", description: "Blur in px of the farthest images, easing to sharp as they reach full size. 0 keeps every image sharp." },
   { name: "paused", type: "boolean", def: "false", description: "Freeze the field. Reduced-motion preferences always show a static composition." },
   { name: "ref", type: "Ref<DepthGalleryHandle>", def: "—", description: "replay() restarts the entrance while the headline stays visible." },
   { name: "className / style", type: "string / CSSProperties", def: "—", description: "Additional root styling." },

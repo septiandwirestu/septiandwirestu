@@ -49,6 +49,7 @@ type Settings = {
   cardAspect: OrbitGalleryAspect;
   cardRadius: number;
   showLabels: boolean;
+  cardShadow: boolean;
 };
 
 const defaults: Settings = {
@@ -84,6 +85,7 @@ const defaults: Settings = {
   cardAspect: "mixed",
   cardRadius: 10,
   showLabels: true,
+  cardShadow: true,
 };
 
 const splitWords = (w: string) =>
@@ -225,6 +227,7 @@ export function OrbitGalleryPlayground({ source, registryUrl }: { source: string
               onChange={set("cardAspect")}
             />
             <SliderField label="Card radius" value={s.cardRadius} min={0} max={32} unit="px" onChange={set("cardRadius")} />
+            <ToggleField label="Card shadow" checked={s.cardShadow} onChange={set("cardShadow")} />
             <ToggleField label="Labels" checked={s.showLabels} onChange={set("showLabels")} />
           </FieldGroup>
 
@@ -275,6 +278,7 @@ const properties: PropertyRow[] = [
   { name: "cardSize", type: "number", def: "120", description: "Card size in px at a 1200px-wide container. Scales with the container (0.55–1.4×)." },
   { name: "cardAspect", type: '"mixed" | "natural" | "portrait" | "square" | "landscape"', def: '"mixed"', description: "Card shape. Mixed alternates ratios; natural follows each image. Images are cropped to fit." },
   { name: "cardRadius", type: "number", def: "10", description: "Corner radius in px; scales with the card." },
+  { name: "cardShadow", type: "boolean", def: "true", description: "Soft drop shadow under each card." },
   { name: "showLabels", type: "boolean", def: "true", description: "Show captions above cards on the front half of the ring." },
   { name: "ringWidth", type: "number", def: "0.9", description: "Ring width as a fraction of the container width. On portrait containers it is measured against 0.9 × the height, so the ring runs past the edges." },
   { name: "ringHeight", type: "number", def: "0.7", description: "Ring height as a fraction of the container height. Lower values flatten the tilt." },

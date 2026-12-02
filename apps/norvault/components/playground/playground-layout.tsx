@@ -275,7 +275,15 @@ export function PlaygroundLayout({
               className="relative w-full overflow-hidden bg-neutral-0 transition-[max-width] duration-500 ease-fluid-out"
               style={{ maxWidth: fullscreen || !deviceWidth ? "none" : `${deviceWidth}px` }}
             >
-              {renderPreview({ height: fullscreen ? "100vh" : previewHeight, showText })}
+              {renderPreview({
+                height: fullscreen
+                  ? "100vh"
+                  : // Never taller than the room beside the sticky controls (88px top,
+                    // 61px tabs row, 2px border, 24px bottom gap), so the column never
+                    // scrolls under the navbar on short screens.
+                    `min(${previewHeight}px, max(360px, calc(100dvh - 175px)))`,
+                showText,
+              })}
               <div className="absolute top-3 right-3 z-[3000] flex gap-2">
                 <button type="button" onClick={() => setShowText((v) => !v)} aria-pressed={showText} className={overlayButton}>
                   Text overlay <span className="font-semibold">{showText ? "On" : "Off"}</span>

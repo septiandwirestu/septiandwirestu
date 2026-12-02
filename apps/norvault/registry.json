@@ -4,6 +4,46 @@
   "homepage": "https://norvault.septiandwirestu.com",
   "items": [
     {
+      "name": "button",
+      "type": "registry:component",
+      "title": "Button",
+      "description": "NoR Vault button — Black/White × Fill/Outline/Ghost, five sizes (24–56px).",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/button/button.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "cssVars": {
+        "theme": {
+          "color-neutral-0": "var(--neutral-0)",
+          "color-neutral-3": "var(--neutral-3)",
+          "color-neutral-4": "var(--neutral-4)",
+          "color-neutral-10": "var(--neutral-10)",
+          "text-button": "1rem",
+          "text-button--line-height": "1.5rem",
+          "text-button--letter-spacing": "0.01em",
+          "text-button-sm": "0.875rem",
+          "text-button-sm--line-height": "1.5rem",
+          "text-button-sm--letter-spacing": "0.01em",
+          "text-button-xs": "0.75rem",
+          "text-button-xs--line-height": "1.125rem",
+          "text-button-xs--letter-spacing": "0.01em",
+          "shadow-elevation-4": "0 2px 4px 0 rgb(40 41 61 / 4%), 0 8px 16px 0 rgb(96 97 112 / 16%)",
+          "ease-fluid-out": "cubic-bezier(0.22, 1, 0.36, 1)"
+        },
+        "light": {
+          "neutral-0": "#FFFFFF",
+          "neutral-3": "#D8D7DB",
+          "neutral-4": "#BFBEC4",
+          "neutral-10": "#29282D"
+        }
+      }
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",
@@ -65,49 +105,27 @@
           "color-brand-foreground": "var(--brand-foreground)"
         },
         "light": {
-          "radius": "0.625rem",
-          "background": "oklch(0.985 0.002 250)",
-          "foreground": "oklch(0.18 0.01 260)",
-          "card": "oklch(1 0 0)",
-          "card-foreground": "oklch(0.18 0.01 260)",
-          "popover": "oklch(1 0 0)",
-          "popover-foreground": "oklch(0.18 0.01 260)",
-          "primary": "oklch(0.22 0.012 260)",
-          "primary-foreground": "oklch(0.985 0.002 250)",
-          "secondary": "oklch(0.955 0.004 250)",
-          "secondary-foreground": "oklch(0.22 0.012 260)",
-          "muted": "oklch(0.955 0.004 250)",
-          "muted-foreground": "oklch(0.52 0.014 260)",
-          "accent": "oklch(0.955 0.004 250)",
-          "accent-foreground": "oklch(0.22 0.012 260)",
-          "destructive": "oklch(0.58 0.22 27)",
-          "border": "oklch(0.91 0.005 250)",
-          "input": "oklch(0.91 0.005 250)",
-          "ring": "oklch(0.62 0.15 172)",
-          "brand": "oklch(0.62 0.15 172)",
-          "brand-foreground": "oklch(0.985 0.002 250)"
-        },
-        "dark": {
-          "background": "oklch(0.145 0.006 260)",
-          "foreground": "oklch(0.96 0.004 250)",
-          "card": "oklch(0.18 0.008 260)",
-          "card-foreground": "oklch(0.96 0.004 250)",
-          "popover": "oklch(0.18 0.008 260)",
-          "popover-foreground": "oklch(0.96 0.004 250)",
-          "primary": "oklch(0.96 0.004 250)",
-          "primary-foreground": "oklch(0.18 0.01 260)",
-          "secondary": "oklch(0.24 0.01 260)",
-          "secondary-foreground": "oklch(0.96 0.004 250)",
-          "muted": "oklch(0.24 0.01 260)",
-          "muted-foreground": "oklch(0.68 0.012 260)",
-          "accent": "oklch(0.26 0.01 260)",
-          "accent-foreground": "oklch(0.96 0.004 250)",
-          "destructive": "oklch(0.66 0.2 25)",
-          "border": "oklch(1 0 0 / 10%)",
-          "input": "oklch(1 0 0 / 14%)",
-          "ring": "oklch(0.8 0.14 172)",
-          "brand": "oklch(0.8 0.14 172)",
-          "brand-foreground": "oklch(0.18 0.01 260)"
+          "radius": "12px",
+          "background": "#FFFFFF",
+          "foreground": "#29282D",
+          "card": "#FFFFFF",
+          "card-foreground": "#29282D",
+          "popover": "#FFFFFF",
+          "popover-foreground": "#29282D",
+          "primary": "#29282D",
+          "primary-foreground": "#FFFFFF",
+          "secondary": "#F8F7F5",
+          "secondary-foreground": "#29282D",
+          "muted": "#F8F7F5",
+          "muted-foreground": "#727077",
+          "accent": "rgb(0 0 0 / 5%)",
+          "accent-foreground": "#29282D",
+          "destructive": "#FF4949",
+          "border": "#D8D7DB",
+          "input": "#BFBEC4",
+          "ring": "#29282D",
+          "brand": "#29282D",
+          "brand-foreground": "#FFFFFF"
         }
       }
     }

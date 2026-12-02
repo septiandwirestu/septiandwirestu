@@ -98,3 +98,25 @@ ever enable the proxy, set Cloudflare **SSL/TLS → Full (strict)**.
 
 Certificates are issued once the records resolve (usually a few minutes). Check the
 status on the Vercel Domains page.
+
+## Norvault styleguide & icons
+
+Norvault uses its own light-only, black & white tokens from Figma ("NoR-Vault"):
+`packages/tokens/src/norvault.ts` → `@repo/tokens/norvault.css`. The portfolio keeps
+`tokens.css`. Six Neutral steps (1, 2, 5–8) are interpolated because Figma only
+publishes Neutral/0, 3, 4, 9, 10 as variables. They are marked `derived` on the page;
+replace them when the scale is complete.
+
+**Icons: Phosphor in Figma, Solar Outline in production.** Write the Phosphor name
+from the design and the build converts it:
+
+```tsx
+<Icon name="ph:arrow-right" />   // renders solar:arrow-right-outline
+```
+
+- Identical names map automatically. Add differing names to
+  `apps/norvault/lib/icons/overrides.json` (Phosphor → Solar, without `-outline`).
+- Anything without a Solar match renders the **warning** icon (`data-unmapped`), and
+  `pnpm --filter norvault icons` lists it.
+- `lib/icons/phosphor-to-solar.json` is the full table for the 1,248 Phosphor icons
+  in the Figma library. Only icons used in the code are bundled.

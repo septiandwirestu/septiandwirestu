@@ -1,13 +1,14 @@
 "use client";
 
 import { useState } from "react";
+import { Icon } from "@/components/icon";
 
 export function CopyCommand({ command }: { command: string }) {
   const [copied, setCopied] = useState(false);
 
   return (
-    <div className="flex items-center gap-2 rounded-lg border bg-card px-4 py-3 font-mono text-sm">
-      <span className="select-none text-muted-foreground">$</span>
+    <div className="flex items-center gap-3 rounded-lg border border-neutral-3 bg-neutral-0 py-2 pr-2 pl-4 font-mono text-[13px] text-neutral-9">
+      <span className="select-none text-neutral-6">$</span>
       <code className="flex-1 overflow-x-auto whitespace-nowrap">{command}</code>
       <button
         type="button"
@@ -16,9 +17,10 @@ export function CopyCommand({ command }: { command: string }) {
           setCopied(true);
           setTimeout(() => setCopied(false), 1500);
         }}
-        className="shrink-0 rounded-md px-2 py-1 text-xs text-muted-foreground transition-colors hover:bg-accent hover:text-accent-foreground"
+        className="relative isolate inline-flex size-8 shrink-0 items-center justify-center rounded-full text-neutral-8 transition-colors hover:bg-black/5 hover:text-neutral-10"
+        aria-label={copied ? "Copied" : "Copy command"}
       >
-        {copied ? "Copied" : "Copy"}
+        <Icon name={copied ? "ph:check" : "ph:copy"} size={18} />
       </button>
     </div>
   );

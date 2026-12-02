@@ -22,3 +22,6 @@ apps/norvault/public/r
 # misc
 .DS_Store
 *.log
+
+# generated icon subset (scripts/build-icons.mjs)
+apps/norvault/lib/icons/generated.ts

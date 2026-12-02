@@ -1,55 +1,88 @@
-import Link from "next/link";
 import { CopyCommand } from "@/components/copy-command";
-import { previews } from "@/components/previews";
-import { components, siteUrl } from "@/lib/registry";
+import { Icon } from "@/components/icon";
+import { ButtonSection, Library, MenuItemSection } from "@/components/styleguide/components";
+import { FilterChips } from "@/components/styleguide/filter-chips";
+import { Colors, Icons, Motion, Typography } from "@/components/styleguide/foundations";
+import { Code, Section } from "@/components/styleguide/section";
+import { Toc } from "@/components/styleguide/toc";
+import { siteUrl } from "@/lib/registry";
+import { Button } from "@/registry/norvault/button/button";
+
+const toc = [
+  { id: "introduction", title: "Introduction" },
+  { id: "colors", title: "Colors" },
+  { id: "typography", title: "Typography" },
+  { id: "icons", title: "Icons" },
+  { id: "motion", title: "Motion" },
+  { id: "button", title: "Button" },
+  { id: "menu-item", title: "Menu Item" },
+  { id: "library", title: "Library" },
+];
 
 export default function Home() {
   return (
-    <main className="mx-auto max-w-5xl px-6 py-20">
-      <section className="max-w-2xl space-y-5">
-        <h1 className="text-4xl font-semibold tracking-tight text-balance sm:text-5xl">
-          Animated components, <span className="text-brand">yours to own.</span>
-        </h1>
-        <p className="text-lg text-pretty text-muted-foreground">
-          Norvault is a set of React + Tailwind components distributed as a shadcn registry. The
-          CLI copies the source into your project, so you can edit every line.
-        </p>
-        <div className="space-y-2 pt-2">
-          <p className="text-sm text-muted-foreground">
-            Optional: add the namespace once to your <code className="font-mono">components.json</code>
+    <div className="mx-auto flex max-w-[1240px] gap-10 px-5 sm:px-8 xl:px-12">
+      <main id="styleguide" data-filter="all" className="min-w-0 flex-1 pt-10 pb-24 lg:pt-14">
+        <header className="pb-12">
+          <p className="mb-3 text-label font-medium text-neutral-7">NoR Vault Library</p>
+          <h1 className="text-title-4 font-semibold tracking-tight text-balance text-neutral-10 sm:text-title-2">
+            Styleguide
+          </h1>
+          <p className="mt-3 max-w-2xl text-body-lg text-pretty text-neutral-8">
+            The foundations and components behind NoR Vault — straight from Figma, black &amp; white, ready to copy into
+            your project.
           </p>
-          <pre className="overflow-x-auto rounded-lg border bg-card p-4 font-mono text-sm">
-            {JSON.stringify({ registries: { "@norvault": `${siteUrl}/r/{name}.json` } }, null, 2)}
-          </pre>
+          <div className="mt-6 flex flex-wrap items-center gap-x-4 gap-y-3">
+            <FilterChips />
+            <p className="text-label text-neutral-7">4 foundations · 5 components</p>
+          </div>
+        </header>
+
+        <Section
+          id="introduction"
+          group="intro"
+          eyebrow="Getting started"
+          title="Introduction"
+          description="Every NoR Vault component is distributed as a shadcn registry item: the CLI copies the source into your project and installs its dependencies, so you own every line."
+        >
+          <div className="space-y-4">
+            <p className="text-body-sm text-neutral-8">
+              Add the namespace once to <code className="font-mono">components.json</code>:
+            </p>
+            <Code>{JSON.stringify({ registries: { "@norvault": `${siteUrl}/r/{name}.json` } }, null, 2)}</Code>
+            <p className="text-body-sm text-neutral-8">Then install anything by name — and the theme, to match this page:</p>
+            <CopyCommand command="npx shadcn@latest add @norvault/button" />
+            <CopyCommand command="npx shadcn@latest add @norvault/norvault-theme" />
+          </div>
+          <div className="mt-8 flex flex-wrap gap-3">
+            <Button size="lg" href="#button" rightIcon={<Icon name="ph:arrow-right" />}>
+              Browse components
+            </Button>
+            <Button
+              size="lg"
+              variant="outline"
+              href="https://github.com/septiandwirestu/septiandwirestu"
+              leftIcon={<Icon name="ph:github-logo" />}
+            >
+              Source
+            </Button>
+          </div>
+        </Section>
+
+        <Colors />
+        <Typography />
+        <Icons />
+        <Motion />
+        <ButtonSection />
+        <MenuItemSection />
+        <Library />
+      </main>
+
+      <aside className="hidden w-56 shrink-0 xl:block">
+        <div className="sticky top-10">
+          <Toc items={toc} />
         </div>
-      </section>
-
-      <section className="mt-20 grid gap-6 sm:grid-cols-2">
-        {components.map((item) => (
-          <Link
-            key={item.name}
-            href={`/components/${item.name}`}
-            className="group overflow-hidden rounded-xl border transition-colors hover:border-brand/50"
-          >
-            <div className="flex h-48 items-center justify-center bg-card p-6">
-              {previews[item.name]}
-            </div>
-            <div className="border-t p-4">
-              <p className="font-medium group-hover:text-brand">{item.title}</p>
-              <p className="mt-1 text-sm text-muted-foreground">{item.description}</p>
-            </div>
-          </Link>
-        ))}
-      </section>
-
-      <section className="mt-20 max-w-2xl space-y-3">
-        <h2 className="text-xl font-semibold tracking-tight">Theme</h2>
-        <p className="text-muted-foreground">
-          Components use standard shadcn color variables. To match the Norvault look, install the
-          theme too:
-        </p>
-        <CopyCommand command={`npx shadcn@latest add ${siteUrl}/r/norvault-theme.json`} />
-      </section>
-    </main>
+      </aside>
+    </div>
   );
 }

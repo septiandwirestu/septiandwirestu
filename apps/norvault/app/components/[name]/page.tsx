@@ -36,18 +36,19 @@ export default async function ComponentPage({ params }: Props) {
   );
 
   return (
-    <main className="mx-auto max-w-3xl px-6 py-16">
-      <h1 className="text-3xl font-semibold tracking-tight">{item.title}</h1>
-      <p className="mt-2 text-muted-foreground">{item.description}</p>
+    <main className="mx-auto max-w-3xl px-5 pt-10 pb-24 sm:px-8 lg:pt-14">
+      <p className="mb-3 text-label font-medium text-neutral-7">Components</p>
+      <h1 className="text-title-4 font-semibold tracking-tight text-neutral-10">{item.title}</h1>
+      <p className="mt-2 text-body-lg text-neutral-8">{item.description}</p>
 
-      <div className="mt-10 flex min-h-72 items-center justify-center rounded-xl border bg-card p-8">
+      <div className="mt-10 flex min-h-72 items-center justify-center rounded-lg border border-neutral-3 bg-surface-medium p-8">
         {previews[item.name]}
       </div>
 
       <section className="mt-12 space-y-3">
-        <h2 className="text-lg font-semibold">Install</h2>
+        <h2 className="text-subtitle-2 font-semibold text-neutral-10">Install</h2>
         <CopyCommand command={url} />
-        <p className="text-sm text-muted-foreground">
+        <p className="text-body-sm text-neutral-8">
           Or, with the <code className="font-mono">@norvault</code> namespace configured:
         </p>
         <CopyCommand command={namespace} />
@@ -55,8 +56,8 @@ export default async function ComponentPage({ params }: Props) {
 
       {source.map((file) => (
         <section key={file.path} className="mt-12 space-y-3">
-          <h2 className="text-lg font-semibold">Source</h2>
-          <pre className="max-h-[32rem] overflow-auto rounded-lg border bg-card p-4 font-mono text-[13px] leading-relaxed">
+          <h2 className="text-subtitle-2 font-semibold text-neutral-10">Source</h2>
+          <pre className="max-h-[32rem] overflow-auto rounded-lg border border-neutral-3 bg-neutral-0 p-4 font-mono text-[13px] leading-relaxed text-neutral-9">
             <code>{file.code}</code>
           </pre>
         </section>

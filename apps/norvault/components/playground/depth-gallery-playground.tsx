@@ -282,9 +282,9 @@ export function DepthGalleryPlayground({ source, registryUrl }: { source: string
   const deviceWidth = device === "desktop" ? null : widths[device];
   const defaultWidth = devices.find((d) => d.value === device)?.width ?? null;
   useEffect(() => setWidthText(deviceWidth ? String(deviceWidth) : ""), [deviceWidth]);
-  const commitWidth = () => {
+  const commitWidth = (value: string | number = widthText) => {
     if (device === "desktop") return;
-    const n = Math.round(Number(widthText));
+    const n = Math.round(Number(value));
     const next = Number.isFinite(n) && n > 0 ? Math.min(1920, Math.max(280, n)) : widths[device];
     // A width below the tablet breakpoint is a phone, and vice versa.
     const target: Exclude<Device, "desktop"> = next < TABLET_MIN ? "mobile" : "tablet";
@@ -371,8 +371,15 @@ export function DepthGalleryPlayground({ source, registryUrl }: { source: string
                   inputMode="numeric"
                   value={widthText}
                   onChange={(e) => setWidthText(e.target.value.replace(/[^0-9]/g, ""))}
-                  onBlur={commitWidth}
-                  onKeyDown={(e) => e.key === "Enter" && (e.target as HTMLInputElement).blur()}
+                  onBlur={() => commitWidth()}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+                    if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+                      e.preventDefault();
+                      const delta = (e.shiftKey ? 10 : 1) * (e.key === "ArrowUp" ? 1 : -1);
+                      commitWidth((Number(widthText) || deviceWidth || 0) + delta);
+                    }
+                  }}
                   className="w-11 bg-transparent text-right font-medium text-neutral-10 tabular-nums outline-none"
                 />
                 <span className="text-neutral-7">px</span>

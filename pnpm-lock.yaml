@@ -20,6 +20,9 @@ importers:
       '@fontsource-variable/manrope':
         specifier: ^5.3.0
         version: 5.3.0
+      '@iconify-json/simple-icons':
+        specifier: ^1.2.105
+        version: 1.2.105
       '@iconify-json/solar':
         specifier: ^1.2.18
         version: 1.2.18
@@ -269,6 +272,9 @@ packages:
 
   '@fontsource-variable/manrope@5.3.0':
     resolution: {integrity: sha512-6D5dgokHsWDDMtmXHznKa0hK229NN+1a4BLPmUCLqcO1Pw5EEhWY5RFt0AcXnVRAljFFPfRtLkJePQj6LSsV6g==}
+
+  '@iconify-json/simple-icons@1.2.105':
+    resolution: {integrity: sha512-HREIGvLmk33bCRtvFk4wFScBmiv1SkcQ0ofU3lyGq2NTWgDiT9rkxMd4NtldpgHtvnLPs1Aikzf1gJC2hQeDLA==}
 
   '@iconify-json/solar@1.2.18':
     resolution: {integrity: sha512-eF1s/laFsO8l/5a//vrfaCUfiDsuKPpZ1/rWhO0th2EOu9UvxOlRyMw4Ivik6EJgguz6+/NJuepSbPVOm666rg==}
@@ -1831,6 +1837,10 @@ snapshots:
     optional: true
 
   '@fontsource-variable/manrope@5.3.0': {}
+
+  '@iconify-json/simple-icons@1.2.105':
+    dependencies:
+      '@iconify/types': 2.0.0
 
   '@iconify-json/solar@1.2.18':
     dependencies:

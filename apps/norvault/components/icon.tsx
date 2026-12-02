@@ -1,10 +1,13 @@
 import { cn } from "@/lib/utils";
 import { bodies, FALLBACK, resolved, SIZE, type PhosphorName } from "@/lib/icons/generated";
 
-export type IconName = `ph:${PhosphorName}`;
+export type IconName = `ph:${PhosphorName}` | `brand:${string}`;
 
 export type IconProps = Omit<React.ComponentProps<"svg">, "children"> & {
-  /** Phosphor name as used in Figma, e.g. "ph:arrow-right". Rendered as Solar Outline. */
+  /**
+   * Phosphor name as used in Figma, e.g. "ph:arrow-right" (rendered as Solar
+   * Outline), or a brand logo, e.g. "brand:github" (Simple Icons).
+   */
   name: IconName;
   /** px. Figma sizes: 24 (default), 20, 18, 16. */
   size?: number;
@@ -18,8 +21,9 @@ export type IconProps = Omit<React.ComponentProps<"svg">, "children"> & {
  * (and flagged with data-unmapped) so it is easy to spot and fix.
  */
 export function Icon({ name, size = 24, label, className, ...props }: IconProps) {
-  const ph = name.slice(3);
-  const solar = resolved[ph];
+  const isBrand = name.startsWith("brand:");
+  const ph = isBrand ? name : name.slice(3);
+  const solar = isBrand ? (bodies[name] ? name : null) : resolved[ph];
   const key = solar ?? FALLBACK;
 
   return (

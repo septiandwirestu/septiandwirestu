@@ -7,21 +7,21 @@ export type Area = "foundation" | "components";
 /* ------------------------------------------------------------ foundation -- */
 
 export const foundations: NavItem[] = [
-  { title: "Colors", href: "/#colors", id: "colors" },
-  { title: "Typography", href: "/#typography", id: "typography" },
-  { title: "Icons", href: "/#icons", id: "icons" },
-  { title: "Motion", href: "/#motion", id: "motion" },
+  { title: "Colors", href: "/foundation#colors", id: "colors" },
+  { title: "Typography", href: "/foundation#typography", id: "typography" },
+  { title: "Icons", href: "/foundation#icons", id: "icons" },
+  { title: "Motion", href: "/foundation#motion", id: "motion" },
 ];
 
 export const baseComponents: NavItem[] = [
-  { title: "Button", href: "/#button", id: "button" },
-  { title: "Menu Item", href: "/#menu-item", id: "menu-item" },
-  { title: "Tabs", href: "/#tabs", id: "tabs" },
-  { title: "Pill Tabs", href: "/#pill-tabs", id: "pill-tabs" },
+  { title: "Button", href: "/foundation#button", id: "button" },
+  { title: "Menu Item", href: "/foundation#menu-item", id: "menu-item" },
+  { title: "Tabs", href: "/foundation#tabs", id: "tabs" },
+  { title: "Pill Tabs", href: "/foundation#pill-tabs", id: "pill-tabs" },
 ];
 
 export const foundationNav: NavSection[] = [
-  { title: "Getting started", items: [{ title: "Introduction", href: "/#introduction", id: "introduction" }] },
+  { title: "Getting started", items: [{ title: "Introduction", href: "/foundation#introduction", id: "introduction" }] },
   { title: "Foundations", items: foundations },
   { title: "Base components", items: baseComponents },
 ];
@@ -55,18 +55,18 @@ export const componentsNav: NavSection[] = categories
   .filter((s) => s.items.length > 0);
 
 /** Where "Components" lands: the first custom component in the sidebar. */
-export const firstComponentHref = componentsNav[0]?.items[0]?.href ?? "/";
+export const firstComponentHref = componentsNav[0]?.items[0]?.href ?? "/foundation";
 
 export const customComponentNames = new Set(customComponents.map((c) => c.name));
 
 /** Which top-level area a path belongs to (base component pages count as Foundation). */
 export function areaFor(pathname: string): Area {
-  const m = pathname.match(/^\/components(?:\/([^/]+))?/);
-  if (!m) return "foundation";
-  return !m[1] || customComponentNames.has(m[1]) ? "components" : "foundation";
+  if (pathname.startsWith("/foundation")) return "foundation";
+  const m = pathname.match(/^\/components\/([^/]+)/);
+  return m && !customComponentNames.has(m[1]!) ? "foundation" : "components";
 }
 
 export const topNav: { title: string; href: string; area: Area }[] = [
-  { title: "Foundation", href: "/", area: "foundation" },
   { title: "Components", href: "/components", area: "components" },
+  { title: "Foundation", href: "/foundation", area: "foundation" },
 ];

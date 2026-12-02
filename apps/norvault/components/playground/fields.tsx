@@ -137,6 +137,13 @@ export function SliderField({
               setText(String(local));
               (e.target as HTMLInputElement).blur();
             }
+            if (e.key === "ArrowUp" || e.key === "ArrowDown") {
+              // step by the field's own increment (integer or decimal); Shift = ×10
+              e.preventDefault();
+              const base = Number.isFinite(Number(text)) ? Number(text) : local;
+              const delta = step * (e.shiftKey ? 10 : 1) * (e.key === "ArrowUp" ? 1 : -1);
+              commit(base + delta);
+            }
           }}
           className="w-14 cursor-text rounded bg-transparent text-right text-neutral-10 tabular-nums outline-none focus:bg-neutral-0 focus:ring-1 focus:ring-neutral-4"
         />

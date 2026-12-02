@@ -131,13 +131,16 @@ publish anything you add here: the site and its previews are public.
 
 ## Site structure
 
-- **Foundation** (`/`): foundations (colors, typography, icons, motion) and base
+- **Foundation** (`/foundation`): foundations (colors, typography, icons, motion) and base
   components (Button, Menu Item, Tabs, Pill Tabs) on one page; the sidebar scrolls
   to sections.
-- **Components** (`/components`): custom components, one page each, grouped by
+- **Components** (`/components`, the landing page — `/` redirects here): custom components, one page each, grouped by
   category in the sidebar. `/components` redirects to the first one.
 
 To add a custom component, give its registry item a category
 (`"categories": ["gallery"]` in `apps/norvault/registry.json`). Categories and their
 order live in `apps/norvault/lib/nav.ts` (`gallery`, `cards`, `text-animation`,
 `section-transition`, `textures`); empty ones are hidden.
+
+Brand logos (which Solar does not have) use `<Icon name="brand:github" />`, taken from
+Simple Icons at build time.

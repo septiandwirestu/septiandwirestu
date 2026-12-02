@@ -15,6 +15,8 @@ import { fileURLToPath } from "node:url";
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const require = createRequire(import.meta.url);
 const solar = require("@iconify-json/solar/icons.json");
+// Brand logos (Solar has none): `"brand:<name>"` → Simple Icons.
+const brands = require("@iconify-json/simple-icons/icons.json");
 
 const VARIANT = "-outline";
 const FALLBACK = "danger-triangle";
@@ -36,13 +38,16 @@ for (const ph of phosphorNames) {
 
 // ---- collect icons referenced in source -----------------------------------
 const used = new Set();
+const usedBrands = new Set();
 const walk = (dir) => {
   for (const entry of readdirSync(dir)) {
     if (["node_modules", ".next", "public", "generated.ts"].includes(entry)) continue;
     const path = join(dir, entry);
     if (statSync(path).isDirectory()) walk(path);
     else if ([".ts", ".tsx", ".mdx"].includes(extname(path))) {
-      for (const m of readFileSync(path, "utf8").matchAll(/["'`]ph:([a-z0-9-]+)["'`]/g)) used.add(m[1]);
+      const text = readFileSync(path, "utf8");
+      for (const m of text.matchAll(/["'`]ph:([a-z0-9-]+)["'`]/g)) used.add(m[1]);
+      for (const m of text.matchAll(/["'`]brand:([a-z0-9-]+)["'`]/g)) usedBrands.add(m[1]);
     }
   }
 };
@@ -59,6 +64,11 @@ for (const ph of [...used].sort()) {
   bodies[key] = solar.icons[key + VARIANT].body;
 }
 bodies[FALLBACK] = solar.icons[FALLBACK + VARIANT].body;
+for (const name of [...usedBrands].sort()) {
+  const icon = brands.icons[name];
+  if (!icon) throw new Error(`brand:${name} is not in Simple Icons`);
+  bodies[`brand:${name}`] = icon.body;
+}
 
 const mappedCount = Object.values(table).filter(Boolean).length;
 

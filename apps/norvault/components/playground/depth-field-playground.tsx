@@ -5,13 +5,14 @@ import { Icon, type IconName } from "@/components/icon";
 import {
   ColorField,
   FieldGroup,
+  OriginField,
   SelectField,
   SliderField,
   TextAreaField,
   ToggleField,
-  type Option,
 } from "@/components/playground/fields";
-import { demoImages } from "@/lib/depth-field-images";
+import { useScrollReveal } from "@/components/playground/use-scroll-reveal";
+import { sampleImages } from "@/lib/sample-images";
 import { fonts, fontStack, googleFontsHref, loadGoogleFont } from "@/lib/google-fonts";
 import { cn } from "@/lib/utils";
 import {
@@ -85,10 +86,6 @@ function currentPreset(s: Settings) {
     (Object.keys(presets[k]) as MotionKeys[]).every((m) => presets[k][m] === s[m]),
   );
 }
-
-const origins: Option<DepthFieldOrigin>[] = (
-  ["center", "top", "bottom", "left", "right", "top-left", "top-right", "bottom-left", "bottom-right"] as const
-).map((v) => ({ value: v, label: v.replace("-", " ").replace(/^\w/, (c) => c.toUpperCase()) }));
 
 const fontGroups = (["Sans serif", "Serif", "Grotesk", "Mono"] as const).map((category) => ({
   label: category,
@@ -214,6 +211,9 @@ const devices: { value: Device; label: string; icon: IconName; width: number | n
   { value: "mobile", label: "Mobile", icon: "ph:device-mobile", width: 390 },
 ];
 
+/** Widths below this count as mobile. */
+const TABLET_MIN = 768;
+
 const managers = [
   { value: "pnpm", label: "pnpm", cmd: (u: string) => `pnpm dlx shadcn@latest add ${u}` },
   { value: "npm", label: "npm", cmd: (u: string) => `npx shadcn@latest add ${u}` },
@@ -237,6 +237,8 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
   const [promptCopied, setPromptCopied] = useState(false);
   const field = useRef<DepthFieldHandle>(null);
   const frame = useRef<HTMLDivElement>(null);
+  const controls = useRef<HTMLElement>(null);
+  useScrollReveal(controls);
 
   // Slider drags stay responsive: the preview re-renders as a transition.
   const set =
@@ -284,11 +286,20 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
     if (device === "desktop") return;
     const n = Math.round(Number(widthText));
     const next = Number.isFinite(n) && n > 0 ? Math.min(1920, Math.max(280, n)) : widths[device];
-    setWidths((w) => ({ ...w, [device]: next }));
+    // A width below the tablet breakpoint is a phone, and vice versa.
+    const target: Exclude<Device, "desktop"> = next < TABLET_MIN ? "mobile" : "tablet";
+    setWidths((w) => ({
+      ...w,
+      [target]: next,
+      // the device we left keeps its default
+      ...(target !== device ? { [device]: devices.find((d) => d.value === device)!.width! } : {}),
+    }));
+    setDevice(target);
     setWidthText(String(next));
   };
 
   return (
+    <>
     <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
       {/* ---------------------------------------------------------- left -- */}
       <div className="min-w-0">
@@ -382,7 +393,7 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
               className="relative w-full overflow-hidden transition-[max-width] duration-500 ease-fluid-out"
               style={{ maxWidth: fullscreen || !deviceWidth ? "none" : `${deviceWidth}px` }}
             >
-              <DepthField ref={field} images={demoImages} showText={showText} height={fullscreen ? "100vh" : 600} {...props} />
+              <DepthField ref={field} images={sampleImages} showText={showText} height={fullscreen ? "100vh" : 600} {...props} />
               <div className="absolute top-3 right-3 z-[3000] flex gap-2">
                 <button
                   type="button"
@@ -495,14 +506,17 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
             <CodeBlock code={prompt} />
           </section>
         )}
+        <Properties />
       </div>
 
       {/* --------------------------------------------------------- right -- */}
-      {/* The controls take the height of the left column and scroll inside it. */}
-      <div className="relative min-h-[520px]">
+      {/* Sticky, full-height controls. No overscroll containment, so the page keeps
+          scrolling once the panel reaches its top or bottom. */}
+      <div className="lg:sticky lg:top-6 lg:self-start">
         <aside
+          ref={controls}
           aria-label="Controls"
-          className="max-h-[80dvh] overflow-y-auto overscroll-contain rounded-xl border border-neutral-3 bg-neutral-0 lg:absolute lg:inset-0 lg:max-h-none"
+          className="nv-scroll max-h-[80dvh] overflow-y-auto rounded-xl border border-neutral-3 bg-neutral-0 lg:h-[calc(100dvh-3rem)] lg:max-h-none"
         >
           <div className="sticky top-0 z-10 flex items-center justify-between border-b border-neutral-3 bg-neutral-0/95 px-4 py-3 backdrop-blur">
             <p className="text-body-sm font-semibold text-neutral-10">Controls</p>
@@ -530,7 +544,7 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
                 if (v !== "custom") startTransition(() => setS((prev) => ({ ...prev, ...presets[v] })));
               }}
             />
-            <SelectField label="Image origin" value={s.imageOrigin} options={origins} onChange={set("imageOrigin")} />
+            <OriginField label="Image origin" value={s.imageOrigin} onChange={set("imageOrigin")} />
             <SliderField label="Drift speed" value={s.speed} min={0} max={30} step={0.5} onChange={set("speed")} />
             <SliderField label="Entry speed" value={s.entryBurst} min={0} max={200} onChange={set("entryBurst")} />
             <SliderField label="Entry duration" value={s.entryDuration} min={0} max={8} step={0.1} unit="s" onChange={set("entryDuration")} />
@@ -579,5 +593,70 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
         </aside>
       </div>
     </div>
+    </>
+  );
+}
+
+/* ----------------------------------------------------------- properties -- */
+
+const properties: { name: string; type: string; def: string; description: string }[] = [
+  { name: "images", type: "readonly string[]", def: "Required", description: "Image sources, repeated through the field in random order. An empty list leaves a text-only hero." },
+  { name: "title", type: "string", def: '"Follow your\\ncuriosity."', description: "Headline. Line breaks (\\n) are kept." },
+  { name: "showText", type: "boolean", def: "true", description: "Show or hide the headline without stopping the image field." },
+  { name: "textAlign", type: '"left" | "center" | "right"', def: '"center"', description: "Horizontal alignment of the headline." },
+  { name: "fontFamily", type: "string", def: "inherit", description: "Heading font stack. Load the font in your project (e.g. from Google Fonts)." },
+  { name: "fontSize", type: "string", def: '"clamp(2rem, 5.5cqw, 5rem)"', description: "Heading size. Container units (cqw) scale with the hero, not the viewport." },
+  { name: "color", type: "string", def: '"#29282D"', description: "Text color." },
+  { name: "background", type: "string", def: '"#FFFFFF"', description: "Background behind the field." },
+  { name: "height", type: "number | string", def: "600", description: "Section height in px or any CSS length, such as 100svh." },
+  { name: "speed", type: "number", def: "5", description: "Continuous forward drift through the field, in depth units per second." },
+  { name: "entryBurst", type: "number", def: "70", description: "Peak forward speed of the entrance pulse. Rotation shares the same multiplier; both ease back to normal." },
+  { name: "entryDuration", type: "number", def: "2.8", description: "Length of the entrance pulse in seconds. The first quarter accelerates, the rest eases back into drift. 0 skips the entrance." },
+  { name: "entryDelay", type: "number", def: "0", description: "Seconds before the entrance starts; the headline is visible meanwhile." },
+  { name: "scrollBoost", type: "number", def: "50", description: "Strength of the forward impulse while the page scrolls. Fades out after scrolling stops." },
+  { name: "rotationSpeed", type: "number", def: "11", description: "Orbit speed in degrees per second." },
+  { name: "rotationDirection", type: '"clockwise" | "counterclockwise"', def: '"counterclockwise"', description: "Orbit direction." },
+  { name: "spread", type: "number", def: "12", description: "Radial spread of the image cylinder. Larger values push images further out." },
+  { name: "clearance", type: "number", def: "0.1", description: "Keep-out zone around the headline, 0–1 of half the shorter side. Images fade out before their edge enters it." },
+  { name: "depth", type: "number", def: "96", description: "Distance across which images approach and fade in. Also sets the perspective strength." },
+  { name: "count", type: "number", def: "36", description: "Number of image planes. Images repeat when there are fewer sources." },
+  { name: "imageSize", type: "number", def: "3.8", description: "Base width of each image, in field units (1/24 of the shorter side)." },
+  { name: "imageRadius", type: "number", def: "0", description: "Corner radius in px on the base image; scales with it." },
+  { name: "imageOrigin", type: "DepthFieldOrigin", def: '"center"', description: "Vanishing point: center, edge midpoints or corners." },
+  { name: "paused", type: "boolean", def: "false", description: "Freeze the field. Reduced-motion preferences always show a static composition." },
+  { name: "ref", type: "Ref<DepthFieldHandle>", def: "—", description: "replay() restarts the entrance while the headline stays visible." },
+  { name: "className / style", type: "string / CSSProperties", def: "—", description: "Additional root styling." },
+];
+
+function Properties() {
+  return (
+    <section className="mt-16 space-y-5">
+      <div className="flex items-baseline justify-between gap-4">
+        <h2 className="text-title-6 font-semibold tracking-tight text-neutral-10">Properties</h2>
+        <p className="text-body-sm text-neutral-7">{properties.length} properties</p>
+      </div>
+      <div className="overflow-x-auto rounded-2xl border border-neutral-3">
+        <table className="w-full min-w-[720px] text-left text-body-sm">
+          <thead className="text-neutral-7">
+            <tr className="border-b border-neutral-3">
+              <th className="px-5 py-3.5 font-medium">Property</th>
+              <th className="px-5 py-3.5 font-medium">Type</th>
+              <th className="px-5 py-3.5 font-medium">Default</th>
+              <th className="px-5 py-3.5 font-medium">Description</th>
+            </tr>
+          </thead>
+          <tbody className="divide-y divide-neutral-3">
+            {properties.map((p) => (
+              <tr key={p.name} className="align-top">
+                <td className="px-5 py-4 font-mono text-[13px] whitespace-nowrap text-neutral-10">{p.name}</td>
+                <td className="px-5 py-4 font-mono text-[13px] text-neutral-9">{p.type}</td>
+                <td className="px-5 py-4 font-mono text-[13px] text-neutral-9">{p.def}</td>
+                <td className="px-5 py-4 text-pretty text-neutral-8">{p.description}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </section>
   );
 }

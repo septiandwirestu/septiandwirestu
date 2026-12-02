@@ -120,3 +120,11 @@ from the design and the build converts it:
   `pnpm --filter norvault icons` lists it.
 - `lib/icons/phosphor-to-solar.json` is the full table for the 1,248 Phosphor icons
   in the Figma library. Only icons used in the code are bundled.
+
+## Sample images
+
+All component demos use the shared set in `apps/norvault/public/samples`
+(`sample-01.webp` … `sample-19.webp`, max 900px, WebP), exported from
+`lib/sample-images.ts` as `sampleImages`. Use it for every new component preview or
+playground instead of adding per-component assets. Make sure you have the rights to
+publish anything you add here: the site and its previews are public.

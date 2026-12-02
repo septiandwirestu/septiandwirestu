@@ -402,7 +402,7 @@ export function ColorField({ label, value, onChange }: { label: string; value: s
         </span>
       </button>
 
-      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)} match={false} className="w-[280px] p-4">
+      <Popover anchor={anchor} open={open} onClose={() => setOpen(false)} match={false} className="w-[320px] p-4">
         <div role="dialog" aria-label={label} className="space-y-3">
           <div className="flex items-center justify-between">
             <p className="text-body-sm font-semibold text-neutral-10">{label}</p>
@@ -478,7 +478,7 @@ export function ColorField({ label, value, onChange }: { label: string; value: s
                 type="button"
                 onClick={() => onChange(k)}
                 className={cn(
-                  "h-8 rounded-md border text-label text-neutral-9 transition-colors hover:border-neutral-4",
+                  "h-8 truncate rounded-md border px-1 text-label text-neutral-9 transition-colors hover:border-neutral-4",
                   value === k ? "border-neutral-10" : "border-neutral-3",
                 )}
               >
@@ -496,7 +496,56 @@ function Thumb({ x, color }: { x: number; color: string }) {
   return (
     <span
       className="pointer-events-none absolute top-1/2 size-4 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-white shadow-[0_0_0_1px_rgb(0_0_0/0.35)]"
-      style={{ left: `${x * 100}%`, background: color }}
+      style={{ left: `calc(8px + ${x} * (100% - 16px))`, background: color }}
     />
+  );
+}
+
+/* ---------------------------------------------------------------- origin -- */
+
+const ORIGIN_GRID = [
+  "top-left", "top", "top-right",
+  "left", "center", "right",
+  "bottom-left", "bottom", "bottom-right",
+] as const;
+export type OriginValue = (typeof ORIGIN_GRID)[number];
+
+export function OriginField<T extends OriginValue>({
+  label,
+  value,
+  onChange,
+}: {
+  label: string;
+  value: T;
+  onChange: (v: T) => void;
+}) {
+  const name = value.replace("-", " ").replace(/^\w/, (c) => c.toUpperCase());
+  return (
+    <div className="flex w-full items-center gap-3 rounded-lg border border-neutral-3 bg-neutral-0 py-2 pr-2 pl-3 text-body-sm">
+      <div className="flex-1">
+        <p className="text-neutral-7">{label}</p>
+        <p className="text-neutral-10">{name}</p>
+      </div>
+      <div role="radiogroup" aria-label={label} className="grid size-[72px] grid-cols-3 rounded-md bg-neutral-1 p-1">
+        {ORIGIN_GRID.map((o) => (
+          <button
+            key={o}
+            type="button"
+            role="radio"
+            aria-checked={value === o}
+            aria-label={o.replace("-", " ")}
+            onClick={() => onChange(o as T)}
+            className="group/o flex items-center justify-center rounded-sm transition-colors hover:bg-black/5"
+          >
+            <span
+              className={cn(
+                "rounded-full transition-all duration-200 ease-fluid-out",
+                value === o ? "size-2.5 bg-neutral-10" : "size-1.5 bg-neutral-4 group-hover/o:bg-neutral-7",
+              )}
+            />
+          </button>
+        ))}
+      </div>
+    </div>
   );
 }

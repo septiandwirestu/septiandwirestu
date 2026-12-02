@@ -169,7 +169,6 @@ export function OrbitGalleryPlayground({ source, registryUrl }: { source: string
       }
       prompt={prompt}
       properties={properties}
-      previewHeight={640}
       renderPreview={({ height, showText }) => (
         <OrbitGallery ref={gallery} images={sampleItems} showText={showText} height={height} {...props} />
       )}

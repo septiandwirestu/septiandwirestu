@@ -9,9 +9,9 @@ import { components, getComponent, installCommands } from "@/lib/registry";
 
 type Props = { params: Promise<{ name: string }> };
 
-/** Components with a full playground (preview + right-hand controls). */
-const playgrounds: Record<string, React.ReactNode> = {
-  "depth-field": <DepthFieldPlayground />,
+/** Components with a full playground (tabs, preview and right-hand controls). */
+const playgrounds: Record<string, (p: { source: string; registryUrl: string }) => React.ReactNode> = {
+  "depth-field": (p) => <DepthFieldPlayground {...p} />,
 };
 
 export const dynamicParams = false;
@@ -41,7 +41,11 @@ export default async function ComponentPage({ params }: Props) {
     })),
   );
 
-  const playground = playgrounds[item.name];
+  const renderPlayground = playgrounds[item.name];
+  const playground = renderPlayground?.({
+    source: source[0]?.code ?? "",
+    registryUrl: url.replace("npx shadcn@latest add ", ""),
+  });
 
   return (
     <main className={`mx-auto px-5 pt-10 pb-24 sm:px-8 lg:pt-14 ${playground ? "max-w-[1400px]" : "max-w-3xl"}`}>
@@ -57,6 +61,7 @@ export default async function ComponentPage({ params }: Props) {
         </div>
       )}
 
+      {!playground && (
       <section className="mt-12 space-y-3">
         <h2 className="text-subtitle-2 font-semibold text-neutral-10">Install</h2>
         <CopyCommand command={url} />
@@ -65,8 +70,9 @@ export default async function ComponentPage({ params }: Props) {
         </p>
         <CopyCommand command={namespace} />
       </section>
+      )}
 
-      {source.map((file) => (
+      {!playground && source.map((file) => (
         <section key={file.path} className="mt-12 space-y-3">
           <h2 className="text-subtitle-2 font-semibold text-neutral-10">Source</h2>
           <pre className="max-h-[32rem] overflow-auto rounded-lg border border-neutral-3 bg-neutral-0 p-4 font-mono text-[13px] leading-relaxed text-neutral-9">

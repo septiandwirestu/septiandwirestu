@@ -1,5 +1,5 @@
 import { Icon } from "@/components/icon";
-import { demoImages } from "@/lib/depth-field-images";
+import { sampleImages } from "@/lib/sample-images";
 import { Button } from "@/registry/norvault/button/button";
 import { DepthField } from "@/registry/norvault/depth-field/depth-field";
 import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
@@ -21,7 +21,7 @@ export const previews: Record<string, React.ReactNode> = {
   "pill-tabs": <PillTabs items={demoTabs} aria-label="Demo" />,
   "depth-field": (
     <DepthField
-      images={demoImages}
+      images={sampleImages}
       title="Depth Field"
       fontSize="1.5rem"
       height="100%"

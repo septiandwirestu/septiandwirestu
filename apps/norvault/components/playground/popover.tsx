@@ -2,6 +2,7 @@
 
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
+import { useScrollReveal } from "@/components/playground/use-scroll-reveal";
 import { cn } from "@/lib/utils";
 
 /**
@@ -25,6 +26,7 @@ export function Popover({
   match?: boolean;
 }) {
   const ref = useRef<HTMLDivElement>(null);
+  useScrollReveal(ref, open);
   const [pos, setPos] = useState<{ top: number; left: number; width: number; flip: boolean } | null>(null);
 
   useLayoutEffect(() => {
@@ -82,7 +84,7 @@ export function Popover({
         visibility: pos ? "visible" : "hidden",
       }}
       className={cn(
-        "z-[100] rounded-xl border border-neutral-3 bg-neutral-0 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_rgb(0_0_0/0.06)]",
+        "nv-scroll z-[100] rounded-xl border border-neutral-3 bg-neutral-0 shadow-[0_12px_32px_-8px_rgb(0_0_0/0.18),0_2px_6px_rgb(0_0_0/0.06)]",
         className,
       )}
     >

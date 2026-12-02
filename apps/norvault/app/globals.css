@@ -51,3 +51,13 @@ html {
     scroll-behavior: auto;
   }
 }
+
+/* Quiet scrollbars: invisible until the element is scrolled (see useScrollReveal). */
+.nv-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.nv-scroll[data-scrolling],
+.nv-scroll:active {
+  scrollbar-color: rgb(0 0 0 / 22%) transparent;
+}

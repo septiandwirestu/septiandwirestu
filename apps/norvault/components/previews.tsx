@@ -1,5 +1,7 @@
 import { Icon } from "@/components/icon";
+import { demoImages } from "@/lib/depth-field-images";
 import { Button } from "@/registry/norvault/button/button";
+import { DepthField } from "@/registry/norvault/depth-field/depth-field";
 import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
 import { Tabs } from "@/registry/norvault/tabs/tabs";
 import { ShinyText } from "@/registry/norvault/shiny-text/shiny-text";
@@ -17,6 +19,19 @@ export const previews: Record<string, React.ReactNode> = {
   ),
   tabs: <Tabs items={demoTabs} aria-label="Demo" />,
   "pill-tabs": <PillTabs items={demoTabs} aria-label="Demo" />,
+  "depth-field": (
+    <DepthField
+      images={demoImages}
+      title="Depth Field"
+      fontSize="1.5rem"
+      height="100%"
+      count={20}
+      imageSize={4.5}
+      clearance={0.3}
+      background="transparent"
+      className="absolute inset-0"
+    />
+  ),
   "shiny-text": <ShinyText className="text-title-6 font-semibold tracking-tight">Unlock the vault</ShinyText>,
   "split-text": (
     <SplitText

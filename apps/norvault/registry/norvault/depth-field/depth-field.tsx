@@ -57,7 +57,7 @@ export type DepthFieldProps = {
   depth?: number;
   count?: number;
   imageSize?: number;
-  /** px, on the base image box (scales with the image). */
+  /** px, on the base image box (scales with the image). Default 12. */
   imageRadius?: number;
   imageOrigin?: DepthFieldOrigin;
   paused?: boolean;
@@ -101,7 +101,7 @@ export function DepthField(props: DepthFieldProps) {
     fontFamily,
     fontSize = "clamp(2rem, 5.5cqw, 5rem)",
     color = "#29282D",
-    background = "#FFFFFF",
+    background = "inherit",
     height = 600,
     count = 36,
     className,
@@ -241,7 +241,10 @@ export function DepthField(props: DepthFieldProps) {
         el.style.opacity = alpha.toFixed(3);
         el.style.width = `${base}px`;
         el.style.transform = `translate3d(${x}px, ${y}px, 0) translate(-50%, -50%) scale(${s})`;
-        el.style.zIndex = String(Math.round(1000 - pl.z));
+        // Fine-grained depth order. Every plane moves at the same speed, so this
+        // order never changes between neighbours (no flicker from ties); it
+        // only changes when a plane is recycled to the far end.
+        el.style.zIndex = String(Math.round((depth * 2 - pl.z) * 1000));
         const img = live.current.images[pl.image % Math.max(1, live.current.images.length)];
         if (img && el.dataset.src !== img) {
           el.dataset.src = img;
@@ -265,7 +268,8 @@ export function DepthField(props: DepthFieldProps) {
       className={cn("relative isolate w-full overflow-hidden [container-type:inline-size]", className)}
       style={{ height, background, color, ...style }}
     >
-      <div aria-hidden className="pointer-events-none absolute inset-0">
+      {/* own stacking context: plane z-indices never reach the headline */}
+      <div aria-hidden className="pointer-events-none absolute inset-0 isolate z-0">
         {Array.from({ length: count }, (_, i) => (
           <div
             key={i}
@@ -281,14 +285,14 @@ export function DepthField(props: DepthFieldProps) {
               draggable={false}
               decoding="async"
               className="block h-auto w-full select-none"
-              style={{ borderRadius: props.imageRadius ?? 0 }}
+              style={{ borderRadius: props.imageRadius ?? 12 }}
             />
           </div>
         ))}
       </div>
 
       {showText && (
-        <div className={cn("relative z-[2000] flex h-full flex-col justify-center gap-4 px-[6cqw]", align)}>
+        <div className={cn("relative z-10 flex h-full flex-col justify-center gap-4 px-[6cqw]", align)}>
           <h1
             className="max-w-[16ch] font-semibold tracking-[-0.04em] whitespace-pre-line"
             style={{ fontFamily, fontSize, lineHeight: 1.02 }}

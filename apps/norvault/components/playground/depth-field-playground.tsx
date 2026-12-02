@@ -55,7 +55,7 @@ const defaults: Settings = {
   font: "Manrope",
   fontSizePx: 80,
   color: "#29282D",
-  background: "#FFFFFF",
+  background: "inherit",
   speed: 5,
   entryBurst: 70,
   entryDuration: 2.8,
@@ -68,7 +68,7 @@ const defaults: Settings = {
   depth: 96,
   count: 36,
   imageSize: 3.8,
-  imageRadius: 0,
+  imageRadius: 12,
   imageOrigin: "center",
   paused: false,
 };
@@ -390,7 +390,7 @@ export function DepthFieldPlayground({ source, registryUrl }: { source: string; 
             )}
             <div
               ref={frame}
-              className="relative w-full overflow-hidden transition-[max-width] duration-500 ease-fluid-out"
+              className="relative w-full overflow-hidden bg-neutral-0 transition-[max-width] duration-500 ease-fluid-out"
               style={{ maxWidth: fullscreen || !deviceWidth ? "none" : `${deviceWidth}px` }}
             >
               <DepthField ref={field} images={sampleImages} showText={showText} height={fullscreen ? "100vh" : 600} {...props} />
@@ -607,7 +607,7 @@ const properties: { name: string; type: string; def: string; description: string
   { name: "fontFamily", type: "string", def: "inherit", description: "Heading font stack. Load the font in your project (e.g. from Google Fonts)." },
   { name: "fontSize", type: "string", def: '"clamp(2rem, 5.5cqw, 5rem)"', description: "Heading size. Container units (cqw) scale with the hero, not the viewport." },
   { name: "color", type: "string", def: '"#29282D"', description: "Text color." },
-  { name: "background", type: "string", def: '"#FFFFFF"', description: "Background behind the field." },
+  { name: "background", type: "string", def: '"inherit"', description: "Background behind the field. Inherits from the parent by default." },
   { name: "height", type: "number | string", def: "600", description: "Section height in px or any CSS length, such as 100svh." },
   { name: "speed", type: "number", def: "5", description: "Continuous forward drift through the field, in depth units per second." },
   { name: "entryBurst", type: "number", def: "70", description: "Peak forward speed of the entrance pulse. Rotation shares the same multiplier; both ease back to normal." },
@@ -621,7 +621,7 @@ const properties: { name: string; type: string; def: string; description: string
   { name: "depth", type: "number", def: "96", description: "Distance across which images approach and fade in. Also sets the perspective strength." },
   { name: "count", type: "number", def: "36", description: "Number of image planes. Images repeat when there are fewer sources." },
   { name: "imageSize", type: "number", def: "3.8", description: "Base width of each image, in field units (1/24 of the shorter side)." },
-  { name: "imageRadius", type: "number", def: "0", description: "Corner radius in px on the base image; scales with it." },
+  { name: "imageRadius", type: "number", def: "12", description: "Corner radius in px on the base image; scales with it." },
   { name: "imageOrigin", type: "DepthFieldOrigin", def: '"center"', description: "Vanishing point: center, edge midpoints or corners." },
   { name: "paused", type: "boolean", def: "false", description: "Freeze the field. Reduced-motion preferences always show a static composition." },
   { name: "ref", type: "Ref<DepthFieldHandle>", def: "—", description: "replay() restarts the entrance while the headline stays visible." },

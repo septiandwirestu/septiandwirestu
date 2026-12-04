@@ -4,6 +4,7 @@ import { join } from "node:path";
 import { notFound } from "next/navigation";
 import { CopyCommand } from "@/components/copy-command";
 import { DepthGalleryPlayground } from "@/components/playground/depth-gallery-playground";
+import { HoverRevealPlayground } from "@/components/playground/hover-reveal-playground";
 import { OrbitGalleryPlayground } from "@/components/playground/orbit-gallery-playground";
 import { previews } from "@/components/previews";
 import { categories } from "@/lib/nav";
@@ -15,6 +16,7 @@ type Props = { params: Promise<{ name: string }> };
 const playgrounds: Record<string, (p: { source: string; registryUrl: string }) => React.ReactNode> = {
   "depth-gallery": (p) => <DepthGalleryPlayground {...p} />,
   "orbit-gallery": (p) => <OrbitGalleryPlayground {...p} />,
+  "hover-reveal": (p) => <HoverRevealPlayground {...p} />,
 };
 
 export const dynamicParams = false;

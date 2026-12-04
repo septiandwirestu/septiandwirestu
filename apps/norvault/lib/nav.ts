@@ -37,6 +37,7 @@ export const categories = [
   { key: "gallery", title: "Gallery" },
   { key: "cards", title: "Cards" },
   { key: "text-animation", title: "Text animation" },
+  { key: "animation", title: "Animation" },
   { key: "section-transition", title: "Section transition" },
   { key: "textures", title: "Textures" },
 ] as const;

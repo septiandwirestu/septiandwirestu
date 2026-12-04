@@ -17,3 +17,16 @@ export const sampleLabels = [
 
 /** Sample images with captions, for components that show labels. */
 export const sampleItems = sampleImages.map((src, i) => ({ src, label: sampleLabels[i] ?? "Reference" }));
+
+/**
+ * Cut-out product shots (transparent WebP, public/samples/product-*.webp) for
+ * components that layer an object over text or swap one object for another.
+ * Kept apart from `sampleImages` so gallery demos stay unchanged.
+ */
+export const sampleProducts = Array.from(
+  { length: 3 },
+  (_, i) => `/samples/product-${String(i + 1).padStart(2, "0")}.webp`,
+);
+
+/** Captions for `sampleProducts`, in the same order. */
+export const sampleProductLabels = ["Stone grey", "Moss olive", "Earth black"] as const;

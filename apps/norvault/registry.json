@@ -223,6 +223,27 @@
       ]
     },
     {
+      "name": "hover-reveal",
+      "type": "registry:component",
+      "title": "Hover Reveal",
+      "description": "A product hero where cut-out images morph into one another and the pointer paints a mask that reveals the next one.",
+      "dependencies": [
+        "gsap"
+      ],
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/hover-reveal/hover-reveal.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "animation"
+      ]
+    },
+    {
       "name": "norvault-theme",
       "type": "registry:theme",
       "title": "Norvault Theme",

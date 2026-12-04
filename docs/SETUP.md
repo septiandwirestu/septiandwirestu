@@ -127,7 +127,10 @@ All component demos use the shared set in `apps/norvault/public/samples`
 (`sample-01.webp` … `sample-19.webp`, max 900px, WebP), exported from
 `lib/sample-images.ts` as `sampleImages`. Use it for every new component preview or
 playground instead of adding per-component assets. `sampleItems` pairs each image
-with a short caption (`sampleLabels`) for components that show labels. Make sure you have the rights to
+with a short caption (`sampleLabels`) for components that show labels.
+Components that need cut-out objects (transparent background, e.g. Hover Reveal) use
+`sampleProducts` (`product-01.webp` … `product-03.webp`, same folder), kept apart so
+gallery demos don't change. Make sure you have the rights to
 publish anything you add here: the site and its previews are public.
 
 ## Site structure
@@ -141,7 +144,7 @@ publish anything you add here: the site and its previews are public.
 To add a custom component, give its registry item a category
 (`"categories": ["gallery"]` in `apps/norvault/registry.json`). Categories and their
 order live in `apps/norvault/lib/nav.ts` (`gallery`, `cards`, `text-animation`,
-`section-transition`, `textures`); empty ones are hidden.
+`animation`, `section-transition`, `textures`); empty ones are hidden.
 
 Brand logos (which Solar does not have) use `<Icon name="brand:github" />`, taken from
 Simple Icons at build time.

@@ -1,7 +1,8 @@
 import { Icon } from "@/components/icon";
-import { sampleImages, sampleItems } from "@/lib/sample-images";
+import { sampleImages, sampleItems, sampleProducts } from "@/lib/sample-images";
 import { Button } from "@/registry/norvault/button/button";
 import { DepthGallery } from "@/registry/norvault/depth-gallery/depth-gallery";
+import { HoverReveal } from "@/registry/norvault/hover-reveal/hover-reveal";
 import { OrbitGallery } from "@/registry/norvault/orbit-gallery/orbit-gallery";
 import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
 import { Tabs } from "@/registry/norvault/tabs/tabs";
@@ -48,6 +49,7 @@ export const previews: Record<string, React.ReactNode> = {
       className="absolute inset-0"
     />
   ),
+  "hover-reveal": <HoverReveal images={sampleProducts} height="100%" className="absolute inset-0" />,
   "shiny-text": <ShinyText className="text-title-6 font-semibold tracking-tight">Unlock the vault</ShinyText>,
   "split-text": (
     <SplitText

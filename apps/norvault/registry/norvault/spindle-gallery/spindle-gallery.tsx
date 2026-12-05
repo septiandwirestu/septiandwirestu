@@ -284,9 +284,12 @@ export function SpindleGallery(props: SpindleGalleryProps) {
       for (let i = 0; i < count; i++) {
         const el = cardEls.current[i];
         if (!el) continue;
-        if (el.style.width !== `${cw.toFixed(1)}px`) {
-          el.style.width = `${cw.toFixed(1)}px`;
-          el.style.height = `${ch.toFixed(1)}px`;
+        // Width and height are checked separately: an aspect change keeps the width.
+        const wpx = `${cw.toFixed(1)}px`;
+        const hpx = `${ch.toFixed(1)}px`;
+        if (el.style.width !== wpx || el.style.height !== hpx) {
+          el.style.width = wpx;
+          el.style.height = hpx;
           el.style.margin = `${(-ch / 2).toFixed(1)}px 0 0 ${(-cw / 2).toFixed(1)}px`;
         }
 

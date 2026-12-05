@@ -163,6 +163,24 @@
       ]
     },
     {
+      "name": "spindle-gallery",
+      "type": "registry:component",
+      "title": "Spindle Gallery",
+      "description": "Image cards fanned around one vertical axis like a rolodex; hover lifts a card, click flies it out into a modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/spindle-gallery/spindle-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",

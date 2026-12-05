@@ -116,6 +116,7 @@ export function PlaygroundLayout({
   onReplay,
   onReset,
   controls,
+  textToggle = true,
 }: {
   /** Component title, e.g. "Depth Gallery". */
   title: string;
@@ -132,6 +133,8 @@ export function PlaygroundLayout({
   onReplay: () => void;
   onReset: () => void;
   controls: React.ReactNode;
+  /** Show the "Text overlay" toggle (for components with a headline). */
+  textToggle?: boolean;
 }) {
   const [tab, setTab] = useState<"preview" | "code" | "prompt">("preview");
   const [installTab, setInstallTab] = useState<"command" | "manual">("command");
@@ -285,9 +288,11 @@ export function PlaygroundLayout({
                 showText,
               })}
               <div className="absolute top-3 right-3 z-[3000] flex gap-2">
-                <button type="button" onClick={() => setShowText((v) => !v)} aria-pressed={showText} className={overlayButton}>
-                  Text overlay <span className="font-semibold">{showText ? "On" : "Off"}</span>
-                </button>
+                {textToggle && (
+                  <button type="button" onClick={() => setShowText((v) => !v)} aria-pressed={showText} className={overlayButton}>
+                    Text overlay <span className="font-semibold">{showText ? "On" : "Off"}</span>
+                  </button>
+                )}
                 <button type="button" onClick={onReplay} className={overlayButton}>
                   <Icon name="ph:arrow-clockwise" size={16} /> Replay
                 </button>

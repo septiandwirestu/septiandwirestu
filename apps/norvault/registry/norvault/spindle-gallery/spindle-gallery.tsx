@@ -281,6 +281,10 @@ export function SpindleGallery(props: SpindleGalleryProps) {
 
       const e = entryDuration > 0 ? smooth(clamp(c.t / entryDuration, 0, 1)) : 1;
 
+      // While a card is open the others fade towards the backdrop (a 2D layer
+      // under the 3D scene: a plane inside it gets cut up by Chrome's 3D sorting).
+      const dim = 1 - clamp(backdropOpacity, 0, 1) * po;
+
       for (let i = 0; i < count; i++) {
         const el = cardEls.current[i];
         if (!el) continue;
@@ -296,6 +300,7 @@ export function SpindleGallery(props: SpindleGalleryProps) {
         const h = (c.hover[i] ??= 0);
         const isOpen = i === c.open;
         const q = isOpen ? po : 0;
+        el.style.pointerEvents = busy && !isOpen ? "none" : "";
 
         const phi = ((i / count) * 360 * e + c.angle) % 360;
         // nearest angle at which the card faces the viewer (0° front, 180° back)
@@ -312,7 +317,16 @@ export function SpindleGallery(props: SpindleGalleryProps) {
           `translate3d(0, 0, ${tz.toFixed(2)}px) rotateX(${rx.toFixed(3)}deg) rotateY(${ry.toFixed(3)}deg) ` +
           `translateX(${tr.toFixed(2)}px) rotateY(${(turn * (1 - q)).toFixed(3)}deg) ` +
           `translateY(${(-lift).toFixed(2)}px) scale(${sc.toFixed(4)})`;
-        el.style.opacity = Math.sqrt(e).toFixed(3);
+        // Opacity goes on the faces: on the preserve-3d card it would flatten it
+        // and draw both faces on top of each other.
+        const a = Math.sqrt(e) * (isOpen ? 1 : dim);
+        // Leave opacity unset when opaque: any opacity value takes the face out of
+        // 3D sorting in Chrome, and the modal backdrop stops covering it.
+        const alpha = a >= 0.999 ? "" : a.toFixed(3);
+        for (const sh of [shadeEls.current[i * 2], shadeEls.current[i * 2 + 1]]) {
+          const f = sh?.parentElement;
+          if (f && f.style.opacity !== alpha) f.style.opacity = alpha;
+        }
         // Keep the corner radius the same on screen while the card grows.
         if (isOpen) {
           const r = `${((p.cardRadius ?? 16) / (1 + (fit - 1) * q)).toFixed(2)}px`;
@@ -333,7 +347,6 @@ export function SpindleGallery(props: SpindleGalleryProps) {
       // Backdrop between the ring and the opened card.
       const bd = backdropRef.current;
       if (bd) {
-        bd.style.transform = `translate(-50%, -50%) translateZ(${(zOpen - 20 * k).toFixed(2)}px)`;
         bd.style.opacity = (clamp(backdropOpacity, 0, 1) * po).toFixed(3);
         bd.style.pointerEvents = c.target > 0 ? "auto" : "none";
       }
@@ -372,6 +385,17 @@ export function SpindleGallery(props: SpindleGalleryProps) {
       className={cn("relative isolate w-full touch-pan-y overflow-hidden select-none", draggable && "cursor-grab active:cursor-grabbing", className)}
       style={{ height, background, perspectiveOrigin: "50% 50%", ...style }}
     >
+      {/* Modal backdrop: a 2D layer under the 3D scene; clicking it closes. */}
+      <div
+        ref={backdropRef}
+        aria-hidden
+        className="absolute inset-0"
+        style={{ background: props.backdropColor ?? "#FFFFFF", opacity: 0, pointerEvents: "none" }}
+        onClick={(ev) => {
+          ev.stopPropagation();
+          close();
+        }}
+      />
       <div className="absolute top-1/2 left-1/2 [transform-style:preserve-3d]">
         {Array.from({ length: n }, (_, i) => {
           const item = images[i % images.length]!;
@@ -389,7 +413,6 @@ export function SpindleGallery(props: SpindleGalleryProps) {
               tabIndex={openIndex === null ? 0 : -1}
               aria-label={altOf(item) ? `Open ${altOf(item)}` : `Open image ${i + 1}`}
               className="absolute top-0 left-0 cursor-pointer outline-none [transform-style:preserve-3d] focus-visible:[&>div]:ring-2 focus-visible:[&>div]:ring-neutral-10"
-              style={{ opacity: 0 }}
               onPointerEnter={() => {
                 if (state.current.target === 0 && !state.current.drag) state.current.hovered = i;
               }}
@@ -414,7 +437,7 @@ export function SpindleGallery(props: SpindleGalleryProps) {
               }}
             >
               {[false, true].map((back) => (
-                <div key={String(back)} data-face className={face} style={{ ...faceStyle, transform: back ? "rotateY(180deg)" : undefined }}>
+                <div key={String(back)} data-face className={face} style={{ ...faceStyle, opacity: 0, transform: back ? "rotateY(180deg)" : undefined }}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={srcOf(item)}
@@ -437,24 +460,6 @@ export function SpindleGallery(props: SpindleGalleryProps) {
             </div>
           );
         })}
-
-        {/* Modal backdrop: a plane between the ring and the opened card. */}
-        <div
-          ref={backdropRef}
-          aria-hidden
-          className="absolute top-0 left-0"
-          style={{
-            width: "300vmax",
-            height: "300vmax",
-            background: props.backdropColor ?? "#FFFFFF",
-            opacity: 0,
-            pointerEvents: "none",
-          }}
-          onClick={(ev) => {
-            ev.stopPropagation();
-            close();
-          }}
-        />
       </div>
 
       <button

@@ -7,6 +7,7 @@ import { DepthGalleryPlayground } from "@/components/playground/depth-gallery-pl
 import { HoverRevealPlayground } from "@/components/playground/hover-reveal-playground";
 import { OrbitGalleryPlayground } from "@/components/playground/orbit-gallery-playground";
 import { SpindleGalleryPlayground } from "@/components/playground/spindle-gallery-playground";
+import { CoverflowGalleryPlayground } from "@/components/playground/coverflow-gallery-playground";
 import { TunnelGalleryPlayground } from "@/components/playground/tunnel-gallery-playground";
 import { HelixGalleryPlayground } from "@/components/playground/helix-gallery-playground";
 import { previews } from "@/components/previews";
@@ -20,6 +21,7 @@ const playgrounds: Record<string, (p: { source: string; registryUrl: string }) =
   "depth-gallery": (p) => <DepthGalleryPlayground {...p} />,
   "orbit-gallery": (p) => <OrbitGalleryPlayground {...p} />,
   "spindle-gallery": (p) => <SpindleGalleryPlayground {...p} />,
+  "coverflow-gallery": (p) => <CoverflowGalleryPlayground {...p} />,
   "tunnel-gallery": (p) => <TunnelGalleryPlayground {...p} />,
   "helix-gallery": (p) => <HelixGalleryPlayground {...p} />,
   "hover-reveal": (p) => <HoverRevealPlayground {...p} />,

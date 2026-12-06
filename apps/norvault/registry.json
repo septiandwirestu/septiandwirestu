@@ -217,6 +217,24 @@
       ]
     },
     {
+      "name": "coverflow-gallery",
+      "type": "registry:component",
+      "title": "Coverflow Gallery",
+      "description": "One row of cards, the centre one facing you and the rest stacked to each side; drag, keys or clicks move it, the centre card opens as a modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/coverflow-gallery/coverflow-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",

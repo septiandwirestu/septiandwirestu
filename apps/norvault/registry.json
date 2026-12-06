@@ -235,6 +235,24 @@
       ]
     },
     {
+      "name": "stack-gallery",
+      "type": "registry:component",
+      "title": "Stack Gallery",
+      "description": "A loose pile of photos: drag and throw the top one and it slides back in at the bottom.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/stack-gallery/stack-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",

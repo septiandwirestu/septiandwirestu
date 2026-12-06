@@ -181,6 +181,24 @@
       ]
     },
     {
+      "name": "helix-gallery",
+      "type": "registry:component",
+      "title": "Helix Gallery",
+      "description": "Image cards wind up a spiral that turns like a screw; scroll and drag drive it, click flies a card into a modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/helix-gallery/helix-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",

@@ -181,6 +181,78 @@
       ]
     },
     {
+      "name": "helix-gallery",
+      "type": "registry:component",
+      "title": "Helix Gallery",
+      "description": "Image cards wind up a spiral that turns like a screw; scroll and drag drive it, click flies a card into a modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/helix-gallery/helix-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
+      "name": "tunnel-gallery",
+      "type": "registry:component",
+      "title": "Tunnel Gallery",
+      "description": "Fly through a tunnel lined with images; scroll speeds it up, click flies a card into a modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/tunnel-gallery/tunnel-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
+      "name": "coverflow-gallery",
+      "type": "registry:component",
+      "title": "Coverflow Gallery",
+      "description": "One row of cards, the centre one facing you and the rest stacked to each side; drag, keys or clicks move it, the centre card opens as a modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/coverflow-gallery/coverflow-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
+      "name": "stack-gallery",
+      "type": "registry:component",
+      "title": "Stack Gallery",
+      "description": "A loose pile of photos: drag and throw the top one and it slides back in at the bottom.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/stack-gallery/stack-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",

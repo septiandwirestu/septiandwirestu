@@ -5,6 +5,7 @@ import { DepthGallery } from "@/registry/norvault/depth-gallery/depth-gallery";
 import { HoverReveal } from "@/registry/norvault/hover-reveal/hover-reveal";
 import { OrbitGallery } from "@/registry/norvault/orbit-gallery/orbit-gallery";
 import { SpindleGallery } from "@/registry/norvault/spindle-gallery/spindle-gallery";
+import { HelixGallery } from "@/registry/norvault/helix-gallery/helix-gallery";
 import { PillTabs } from "@/registry/norvault/pill-tabs/pill-tabs";
 import { Tabs } from "@/registry/norvault/tabs/tabs";
 import { ShinyText } from "@/registry/norvault/shiny-text/shiny-text";
@@ -34,6 +35,9 @@ export const previews: Record<string, React.ReactNode> = {
       background="transparent"
       className="absolute inset-0"
     />
+  ),
+  "helix-gallery": (
+    <HelixGallery images={sampleImages} height="100%" background="transparent" className="absolute inset-0" />
   ),
   "spindle-gallery": (
     <SpindleGallery images={sampleImages} count={10} cardSize={150} height="100%" background="transparent" className="absolute inset-0" />

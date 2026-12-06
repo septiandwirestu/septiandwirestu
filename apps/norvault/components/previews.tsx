@@ -5,6 +5,7 @@ import { DepthGallery } from "@/registry/norvault/depth-gallery/depth-gallery";
 import { HoverReveal } from "@/registry/norvault/hover-reveal/hover-reveal";
 import { OrbitGallery } from "@/registry/norvault/orbit-gallery/orbit-gallery";
 import { SpindleGallery } from "@/registry/norvault/spindle-gallery/spindle-gallery";
+import { StackGallery } from "@/registry/norvault/stack-gallery/stack-gallery";
 import { CoverflowGallery } from "@/registry/norvault/coverflow-gallery/coverflow-gallery";
 import { TunnelGallery } from "@/registry/norvault/tunnel-gallery/tunnel-gallery";
 import { HelixGallery } from "@/registry/norvault/helix-gallery/helix-gallery";
@@ -46,6 +47,9 @@ export const previews: Record<string, React.ReactNode> = {
   ),
   "coverflow-gallery": (
     <CoverflowGallery images={sampleImages} height="100%" background="transparent" className="absolute inset-0" />
+  ),
+  "stack-gallery": (
+    <StackGallery images={sampleImages} height="100%" background="transparent" className="absolute inset-0" />
   ),
   "spindle-gallery": (
     <SpindleGallery images={sampleImages} count={10} cardSize={150} height="100%" background="transparent" className="absolute inset-0" />

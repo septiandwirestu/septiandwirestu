@@ -22,6 +22,10 @@ Standing rules from the project owner. Follow them for every change; details liv
 - Rounded scroll areas: put the border, radius and `overflow-hidden` on an outer box
   and scroll an inner one. Firefox doesn't clip a scroll container's own scrollbar
   (or `backdrop-blur` children) to its radius, which squares the corners.
+- CSS 3D scenes: keep overlays (modal backdrops, dimming) as 2D layers outside the
+  `preserve-3d` scene; a big plane inside it gets cut up by Chrome's 3D sorting.
+  Put opacity on a card's faces, never on a `preserve-3d` card (that flattens it
+  and draws both faces), and leave it unset when fully opaque.
 - No flicker: when elements overlap and move, give them a stable, fine-grained
   z-order and check for order flips.
 

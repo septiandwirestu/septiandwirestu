@@ -199,6 +199,24 @@
       ]
     },
     {
+      "name": "tunnel-gallery",
+      "type": "registry:component",
+      "title": "Tunnel Gallery",
+      "description": "Fly through a tunnel lined with images; scroll speeds it up, click flies a card into a modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/tunnel-gallery/tunnel-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",

@@ -38,6 +38,24 @@ async function authed(req, env) {
   // Tanpa kode akses: hanya lolos kalau Cloudflare Access sudah memverifikasi email.
   return !!req.headers.get("cf-access-authenticated-user-email");
 }
+// SVG dari role dianggap tidak tepercaya: dibuang semua yang bisa menjalankan kode atau memuat sumber luar.
+function cleanSvg(raw) {
+  let s = String(raw || "").trim();
+  if (s.length > 30000 || !/^<svg[\s>]/i.test(s)) return null;
+  const tags = "script|foreignObject|iframe|object|embed|image|audio|video|use|a|animate|animateTransform|animateMotion|set|style|link|meta|base";
+  for (let i = 0; i < 4; i++) {
+    s = s
+      .replace(/<\?[\s\S]*?\?>/g, "").replace(/<!DOCTYPE[\s\S]*?>/gi, "").replace(/<!--[\s\S]*?-->/g, "").replace(/<!\[CDATA\[[\s\S]*?\]\]>/g, "")
+      .replace(new RegExp("<(" + tags + ")\\b[\\s\\S]*?(?:</\\1\\s*>|/>)", "gi"), "")
+      .replace(new RegExp("</?(?:" + tags + ")\\b[^>]*>", "gi"), "")
+      .replace(/\s(?:on[a-z]+|href|xlink:href|src|srcset|action|formaction)\s*=\s*(?:"[^"]*"|'[^']*'|[^\s>]+)/gi, "")
+      .replace(/url\(\s*(?!['"]?\s*#)[^)]*\)/gi, "none")
+      .replace(/javascript:|data:text|vbscript:/gi, "");
+  }
+  if (!/^<svg[\s>]/i.test(s)) return null;
+  if (!/<svg[^>]*\sxmlns\s*=/i.test(s)) s = s.replace(/^<svg/i, '<svg xmlns="http://www.w3.org/2000/svg"');
+  return s;
+}
 async function agentOk(req, env) {
   const h = req.headers.get("authorization") || "";
   return !!env.AGENT_TOKEN && h.startsWith("Bearer ") && same(h.slice(7), env.AGENT_TOKEN);
@@ -53,12 +71,13 @@ async function setSetting(env, key, value) {
 }
 async function state(env) {
   const permission = await getSetting(env, "permission", { until: 0, roles: [] });
-  const [src, act, notes, ap, lv] = await Promise.all([
+  const [src, act, notes, ap, lv, gal] = await Promise.all([
     env.DB.prepare("SELECT id,title,url,roles,kind FROM sources ORDER BY created_at, title").all(),
     env.DB.prepare("SELECT role,ts,text FROM activity ORDER BY ts DESC LIMIT 60").all(),
     env.DB.prepare("SELECT role,ts,title,body FROM notes ORDER BY ts DESC LIMIT 60").all(),
     env.DB.prepare("SELECT id,role,ts,text,why,status FROM approvals ORDER BY ts DESC LIMIT 20").all(),
     env.DB.prepare("SELECT role,state,text,tabs,ts FROM live").all(),
+    env.DB.prepare("SELECT id,role,ts,title,note FROM gallery ORDER BY ts DESC LIMIT 60").all(),
   ]);
   return {
     permission,
@@ -66,6 +85,7 @@ async function state(env) {
     activity: act.results,
     notes: notes.results,
     approvals: ap.results,
+    gallery: gal.results,
     live: lv.results.map((r) => {
       let tabs = [];
       try { tabs = JSON.parse(r.tabs); } catch {}
@@ -132,6 +152,22 @@ async function api(req, env, path) {
   }
 
   if (!(await authed(req, env))) return json({ error: "Belum masuk." }, 401);
+
+  const gm = path.match(/^gallery\/(\d+)\/svg$/);
+  if (gm && method === "GET") {
+    const row = await env.DB.prepare("SELECT title,svg FROM gallery WHERE id=?").bind(Number(gm[1])).first();
+    const svg = row && cleanSvg(row.svg);
+    if (!svg) return new Response("Tidak ditemukan.", { status: 404 });
+    const name = (row.title.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60) || "gambar") + ".svg";
+    const h = {
+      "content-type": "image/svg+xml; charset=utf-8",
+      "cache-control": "private, max-age=3600",
+      "content-security-policy": "default-src 'none'; style-src 'unsafe-inline'; sandbox",
+      "x-content-type-options": "nosniff",
+    };
+    if (new URL(req.url).searchParams.get("dl") === "1") h["content-disposition"] = 'attachment; filename="' + name + '"';
+    return new Response(svg, { headers: h });
+  }
 
   if (path === "state" && method === "GET") return json(await state(env));
 

@@ -158,6 +158,11 @@ input::placeholder{color:var(--n5)}
 .url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;color:inherit}.url:hover{text-decoration:underline}
 .ld{position:absolute;left:0;top:0;height:2px;width:40%;background:var(--n10);animation:load 1.4s var(--fluid-io) infinite}
 @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+a.btn{text-decoration:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gi{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:16px}
+.gp{display:block;border:1px solid var(--n2);border-radius:12px;overflow:hidden;background:var(--n0);aspect-ratio:1}
+.gp img{display:block;width:100%;height:100%;object-fit:contain}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0ms!important;animation:none!important}}
 @media (max-width:720px){main{padding:28px 20px 56px}.t-title{font-size:32px;line-height:44px}aside{position:static;height:auto;max-width:none;border-right:0;border-bottom:1px solid var(--n2)}}
 </style>
@@ -188,6 +193,8 @@ if(!l)return `<section class="card"><div class="head" style="align-items:center"
 const tabs=l.tabs||[],cur=tabs.find(t=>t.active)||tabs[0];
 const br=tabs.length?`<div class="bw">${l.state==='browsing'||l.state==='reading'?'<i class="ld"></i>':''}<div class="bt">${tabs.map(t=>`<a class="tab ${t===cur?'on':''}" href="${esc(t.url)}" target="_blank" rel="noopener noreferrer" title="${esc(t.url)}"><span class="fav">${esc((host(t.url)[0]||'•').toUpperCase())}</span><span class="tl">${esc(t.title||host(t.url))}</span></a>`).join('')}</div><div class="ba">${ic('lock')}<a class="url" href="${esc(cur.url)}" target="_blank" rel="noopener noreferrer">${esc(cur.url)}</a></div></div><p class="host">Daftar halaman yang sedang dibuka role. Ini bukan rekaman layar.</p>`:'';
 return `<section class="card"><div class="head" style="align-items:center"><h2 class="t-sub">Live</h2><span class="status on"><span class="dot on live"></span>${esc(LS[l.state])}</span></div><div class="think"><span class="spark"><svg viewBox="0 0 24 24" aria-hidden="true">${P.spin}</svg></span><span class="shim">${esc(LS[l.state])}</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>${l.text?`<p class="t-sm muted">${esc(l.text)}</p>`:''}${br}</section>`}
+function galCard(k){const g=(S.gallery||[]).filter(x=>x.role===k);
+return `<section class="card"><div><h2 class="t-sub">Galeri</h2><p class="t-sm muted" style="margin-top:4px">Gambar latihan buatan role, dibuat dalam kode (SVG). Hanya untuk dilihat dan diunduh.</p></div>${g.length?`<div class="fg cards gal" data-fg="gal">${g.slice(0,12).map(x=>`<div class="gi"><a class="gp" href="/api/gallery/${x.id}/svg" target="_blank" rel="noopener noreferrer" aria-label="Buka ${esc(x.title)}"><img src="/api/gallery/${x.id}/svg" alt="${esc(x.title)}" loading="lazy"></a><div style="display:grid;gap:4px"><div style="font-weight:700;font-size:14px;line-height:24px">${esc(x.title)}</div>${x.note?`<div class="t-sm muted">${esc(x.note)}</div>`:''}<div class="row" style="justify-content:space-between;margin-top:4px"><span class="host">${hm(x.ts)}</span><a class="btn outline xs" href="/api/gallery/${x.id}/svg?dl=1" download>Unduh</a></div></div></div>`).join('')}</div>`:'<div class="empty">Belum ada gambar. Gambar latihan muncul di sini setelah putaran belajar berikutnya.</div>'}</section>`}
 function srcRow(s,del){return `<div class="src"><div class="grow"><a class="lnk" href="${esc(s.url)}" target="_blank" rel="noopener noreferrer">${esc(s.title)}${ic('ext',14)}</a><div class="host">${esc(host(s.url))}</div></div><div class="row" style="gap:6px">${s.roles.map(r=>`<span class="tag">${esc(rname(r))}</span>`).join('')}</div>${del?`<button class="btn ghost sm" data-del="${esc(s.id)}">Hapus</button>`:''}</div>`}
 function side(){const pend=S.approvals.filter(a=>a.status==='pending').length;return `<aside><div class="brand"><div class="logo"><svg class="ic" viewBox="0 0 24 24" style="stroke:#fff;width:18px;height:18px" aria-hidden="true">${P.logo}</svg></div>Norstudio</div>
 <div class="grp"><div class="t-label">KONTROL</div><div class="fg" data-fg="nav1"><button class="mi ${view==='perm'?'on':''}" data-v="perm">${ic('shield')}${ticker('Learning Permission')}${pend?`<span class="badge">${pend}</span>`:''}</button></div></div>
@@ -212,6 +219,7 @@ ${pend.map(x=>`<section class="warn"><div class="grow" style="display:grid;gap:4
 function role(k){const r=ROLES.find(x=>x.k===k),act=S.activity.filter(x=>x.role===k),nts=S.notes.filter(x=>x.role===k),srcs=S.sources.filter(s=>s.roles.includes(k));
 return `<div class="head"><div style="display:grid;gap:8px"><div class="crumb">Ruang kerja / ${esc(r.n)}</div><h1 class="t-title">${esc(r.n)}</h1><p class="t-body muted" style="max-width:640px">${esc(r.d)}</p></div><button class="btn outline md" data-v="perm">Atur di Learning Permission</button></div>
 ${liveCard(k)}
+${galCard(k)}
 <section class="card"><div class="head" style="align-items:center"><h2 class="t-sub">Sedang dikerjakan</h2><span class="status ${inSession(k)?'on':''}"><span class="dot ${inSession(k)?'on':''}"></span>${inSession(k)?'Aktif sampai '+hm(S.permission.until):'Idle'}</span></div>
 ${act.length?`<div>${act.slice(0,12).map(x=>`<div class="log"><time>${hm(x.ts)}</time><span>${esc(x.text)}</span></div>`).join('')}</div>`:'<div class="empty">Belum ada aktivitas. Aktivitas muncul di sini setelah sesi belajar berjalan.</div>'}</section>
 <section class="card"><h2 class="t-sub">Catatan belajar</h2>${nts.length?nts.slice(0,10).map(n=>`<div style="display:grid;gap:4px;padding-bottom:16px;border-bottom:1px solid var(--n2)"><div style="font-weight:700">${esc(n.title)}</div><div class="t-sm muted">${esc(n.body)}</div><div class="host">${hm(n.ts)}</div></div>`).join(''):'<div class="empty">Belum ada catatan.</div>'}</section>
@@ -230,7 +238,7 @@ c.addEventListener('pointerleave',hide);c.addEventListener('focusout',e=>{if(!c.
 function motion(){
 document.querySelectorAll('.fg').forEach(c=>{const k=c.dataset.fg;
 if(k==='nav1'||k==='nav2'||k==='nav3'){fluidGroup(c,'.mi:not(.soon)');}
-else fluidGroup(c,'.src,.ov')});
+else fluidGroup(c,'.src,.ov,.gi')});
 /* pill aktif di sidebar meluncur antar menu */
 const nav=document.querySelector('aside');if(nav){let on=nav.querySelector('.mi.on');
 let a=nav.querySelector('.fa');if(!a){a=document.createElement('span');a.className='fa';a.setAttribute('aria-hidden','true')}

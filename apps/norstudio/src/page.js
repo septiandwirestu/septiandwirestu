@@ -160,6 +160,11 @@ input::placeholder{color:var(--n5)}
 .url{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-decoration:none;color:inherit}.url:hover{text-decoration:underline}
 .ld{position:absolute;left:0;top:0;height:2px;width:40%;background:var(--n10);animation:load 1.4s var(--fluid-io) infinite}
 @keyframes load{from{transform:translateX(-100%)}to{transform:translateX(260%)}}
+a.btn{text-decoration:none}
+.gal{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.gi{position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;padding:12px;border-radius:16px}
+.gp{display:block;border:1px solid var(--n2);border-radius:12px;overflow:hidden;background:var(--n0);aspect-ratio:1}
+.gp img{display:block;width:100%;height:100%;object-fit:contain}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0ms!important;animation:none!important}}
 @media (max-width:720px){main{padding:28px 20px 56px}.t-title{font-size:32px;line-height:44px}aside{position:static;height:auto;max-width:none;border-right:0;border-bottom:1px solid var(--n2)}}
 </style>
@@ -190,6 +195,8 @@ if(!l)return §B§<section class="card"><div class="head" style="align-items:cen
 const tabs=l.tabs||[],cur=tabs.find(t=>t.active)||tabs[0];
 const br=tabs.length?§B§<div class="bw">§D§l.state==='browsing'||l.state==='reading'?'<i class="ld"></i>':''}<div class="bt">§D§tabs.map(t=>§B§<a class="tab §D§t===cur?'on':''}" href="§D§esc(t.url)}" target="_blank" rel="noopener noreferrer" title="§D§esc(t.url)}"><span class="fav">§D§esc((host(t.url)[0]||'•').toUpperCase())}</span><span class="tl">§D§esc(t.title||host(t.url))}</span></a>§B§).join('')}</div><div class="ba">§D§ic('lock')}<a class="url" href="§D§esc(cur.url)}" target="_blank" rel="noopener noreferrer">§D§esc(cur.url)}</a></div></div><p class="host">Daftar halaman yang sedang dibuka role. Ini bukan rekaman layar.</p>§B§:'';
 return §B§<section class="card"><div class="head" style="align-items:center"><h2 class="t-sub">Live</h2><span class="status on"><span class="dot on live"></span>§D§esc(LS[l.state])}</span></div><div class="think"><span class="spark"><svg viewBox="0 0 24 24" aria-hidden="true">§D§P.spin}</svg></span><span class="shim">§D§esc(LS[l.state])}</span><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span></div>§D§l.text?§B§<p class="t-sm muted">§D§esc(l.text)}</p>§B§:''}§D§br}</section>§B§}
+function galCard(k){const g=(S.gallery||[]).filter(x=>x.role===k);
+return §B§<section class="card"><div><h2 class="t-sub">Galeri</h2><p class="t-sm muted" style="margin-top:4px">Gambar latihan buatan role, dibuat dalam kode (SVG). Hanya untuk dilihat dan diunduh.</p></div>§D§g.length?§B§<div class="fg cards gal" data-fg="gal">§D§g.slice(0,12).map(x=>§B§<div class="gi"><a class="gp" href="/api/gallery/§D§x.id}/svg" target="_blank" rel="noopener noreferrer" aria-label="Buka §D§esc(x.title)}"><img src="/api/gallery/§D§x.id}/svg" alt="§D§esc(x.title)}" loading="lazy"></a><div style="display:grid;gap:4px"><div style="font-weight:700;font-size:14px;line-height:24px">§D§esc(x.title)}</div>§D§x.note?§B§<div class="t-sm muted">§D§esc(x.note)}</div>§B§:''}<div class="row" style="justify-content:space-between;margin-top:4px"><span class="host">§D§hm(x.ts)}</span><a class="btn outline xs" href="/api/gallery/§D§x.id}/svg?dl=1" download>Unduh</a></div></div></div>§B§).join('')}</div>§B§:'<div class="empty">Belum ada gambar. Gambar latihan muncul di sini setelah putaran belajar berikutnya.</div>'}</section>§B§}
 function srcRow(s,del){return §B§<div class="src"><div class="grow"><a class="lnk" href="§D§esc(s.url)}" target="_blank" rel="noopener noreferrer">§D§esc(s.title)}§D§ic('ext',14)}</a><div class="host">§D§esc(host(s.url))}</div></div><div class="row" style="gap:6px">§D§s.roles.map(r=>§B§<span class="tag">§D§esc(rname(r))}</span>§B§).join('')}</div>§D§del?§B§<button class="btn ghost sm" data-del="§D§esc(s.id)}">Hapus</button>§B§:''}</div>§B§}
 function side(){const pend=S.approvals.filter(a=>a.status==='pending').length;return §B§<aside><div class="brand"><div class="logo"><svg class="ic" viewBox="0 0 24 24" style="stroke:#fff;width:18px;height:18px" aria-hidden="true">§D§P.logo}</svg></div>Norstudio</div>
 <div class="grp"><div class="t-label">KONTROL</div><div class="fg" data-fg="nav1"><button class="mi §D§view==='perm'?'on':''}" data-v="perm">§D§ic('shield')}§D§ticker('Learning Permission')}§D§pend?§B§<span class="badge">§D§pend}</span>§B§:''}</button></div></div>
@@ -214,6 +221,7 @@ return §B§<div class="head"><div style="display:grid;gap:8px"><div class="crum
 function role(k){const r=ROLES.find(x=>x.k===k),act=S.activity.filter(x=>x.role===k),nts=S.notes.filter(x=>x.role===k),srcs=S.sources.filter(s=>s.roles.includes(k));
 return §B§<div class="head"><div style="display:grid;gap:8px"><div class="crumb">Ruang kerja / §D§esc(r.n)}</div><h1 class="t-title">§D§esc(r.n)}</h1><p class="t-body muted" style="max-width:640px">§D§esc(r.d)}</p></div><button class="btn outline md" data-v="perm">Atur di Learning Permission</button></div>
 §D§liveCard(k)}
+§D§galCard(k)}
 <section class="card"><div class="head" style="align-items:center"><h2 class="t-sub">Sedang dikerjakan</h2><span class="status §D§inSession(k)?'on':''}"><span class="dot §D§inSession(k)?'on':''}"></span>§D§inSession(k)?'Aktif sampai '+hm(S.permission.until):'Idle'}</span></div>
 §D§act.length?§B§<div>§D§act.slice(0,12).map(x=>§B§<div class="log"><time>§D§hm(x.ts)}</time><span>§D§esc(x.text)}</span></div>§B§).join('')}</div>§B§:'<div class="empty">Belum ada aktivitas. Aktivitas muncul di sini setelah sesi belajar berjalan.</div>'}</section>
 <section class="card"><h2 class="t-sub">Catatan belajar</h2>§D§nts.length?nts.slice(0,10).map(n=>§B§<div style="display:grid;gap:4px;padding-bottom:16px;border-bottom:1px solid var(--n2)"><div style="font-weight:700">§D§esc(n.title)}</div><div class="t-sm muted">§D§esc(n.body)}</div><div class="host">§D§hm(n.ts)}</div></div>§B§).join(''):'<div class="empty">Belum ada catatan.</div>'}</section>
@@ -232,7 +240,7 @@ c.addEventListener('pointerleave',hide);c.addEventListener('focusout',e=>{if(!c.
 function motion(){
 document.querySelectorAll('.fg').forEach(c=>{const k=c.dataset.fg;
 if(k==='nav1'||k==='nav2'||k==='nav3'){fluidGroup(c,'.mi:not(.soon)');}
-else fluidGroup(c,'.src,.ov')});
+else fluidGroup(c,'.src,.ov,.gi')});
 /* pill aktif di sidebar meluncur antar menu */
 const nav=document.querySelector('aside');if(nav){let on=nav.querySelector('.mi.on');
 let a=nav.querySelector('.fa');if(!a){a=document.createElement('span');a.className='fa';a.setAttribute('aria-hidden','true')}

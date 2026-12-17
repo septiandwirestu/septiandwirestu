@@ -37,7 +37,7 @@ a{color:inherit}
 .muted{color:var(--n7)}
 
 .app{display:flex;flex-wrap:wrap;min-height:100vh}
-aside{position:relative;flex:1 1 272px;max-width:304px;min-width:260px;padding:24px 16px;display:flex;flex-direction:column;gap:24px;border-right:1px solid var(--n2)}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;align-self:flex-start;flex:1 1 272px;max-width:304px;min-width:260px;padding:24px 16px;display:flex;flex-direction:column;gap:24px;border-right:1px solid var(--n2)}
 main{flex:999 1 560px;min-width:0;padding:40px 40px 72px;display:flex;flex-direction:column;gap:28px}
 main.rise>*{animation:rise var(--base) var(--fluid) both}
 main.rise>*:nth-child(2){animation-delay:40ms}main.rise>*:nth-child(3){animation-delay:80ms}main.rise>*:nth-child(n+4){animation-delay:120ms}
@@ -138,7 +138,7 @@ input::placeholder{color:var(--n5)}
 .log time{width:56px;flex:none;color:var(--n7)}
 .err{color:var(--e8);font-size:14px;line-height:24px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0ms!important;animation:none!important}}
-@media (max-width:720px){main{padding:28px 20px 56px}.t-title{font-size:32px;line-height:44px}aside{max-width:none;border-right:0;border-bottom:1px solid var(--n2)}}
+@media (max-width:720px){main{padding:28px 20px 56px}.t-title{font-size:32px;line-height:44px}aside{position:static;height:auto;max-width:none;border-right:0;border-bottom:1px solid var(--n2)}}
 </style>
 </head>
 <body>
@@ -152,7 +152,7 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const hm=ts=>new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.');
 const host=u=>{try{return new URL(u).host.replace(/^www\./,'')}catch{return u}};
 const rname=k=>(ROLES.find(r=>r.k===k)||{n:k}).n;
-async function api(path,method='GET',body){const r=await fetch('/api/'+path,{method,headers:{'content-type':'application/json','x-ns':'1'},body:body?JSON.stringify(body):undefined});if(r.status===401){location.href='/login';return}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Gagal');return j}
+async function api(path,method='GET',body){const r=await fetch('/api/'+path,{method,headers:{'content-type':'application/json','x-ns':'1'},body:body?JSON.stringify(body):undefined});if(r.status===401){location.replace('/login');return}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Gagal');return j}
 async function load(){S=await api('state');draw()}
 const active=()=>S&&S.permission.until>Date.now();
 const inSession=k=>active()&&S.permission.roles.includes(k);
@@ -219,8 +219,8 @@ const sp=$('#stop');if(sp)sp.onclick=async()=>{S=await api('permission/stop','PO
 document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{const[i,a]=b.dataset.ap.split(':');S=await api('approvals/'+i+'/'+a,'POST',{});draw()});
 document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus sumber ini?'))return;S=await api('sources/'+encodeURIComponent(b.dataset.del),'DELETE');draw()});
 const f=$('#addsrc');if(f)f.onsubmit=async e=>{e.preventDefault();try{msg='';S=await api('sources','POST',{url:$('#surl').value.trim(),title:$('#stitle').value.trim(),roles:[...(addRoles.size?addRoles:ROLES.map(r=>r.k))]});addRoles=new Set();draw()}catch(er){msg=er.message;draw()}};
-const o=$('#out');if(o)o.onclick=async()=>{await api('logout','POST',{});location.href='/login'}}
-load();setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement?.matches('input'))load().catch(()=>{})},30000);
+const o=$('#out');if(o)o.onclick=async()=>{await api('logout','POST',{});location.replace('/login')}}
+addEventListener('pageshow',e=>{if(e.persisted)load().catch(()=>{})});load();setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement?.matches('input'))load().catch(()=>{})},30000);
 </script>
 </body>
 </html>

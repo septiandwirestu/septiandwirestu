@@ -164,7 +164,10 @@ export default {
     const url = new URL(req.url);
     try {
       if (url.pathname.startsWith("/api/")) return await api(req, env, url.pathname.slice(5));
-      if (url.pathname === "/login") return html(LOGIN);
+      if (url.pathname === "/login") {
+        if (await authed(req, env)) return Response.redirect(url.origin + "/", 302);
+        return html(LOGIN);
+      }
       if (url.pathname === "/robots.txt") return new Response("User-agent: *\nDisallow: /\n");
       if (url.pathname === "/") {
         if (!(await authed(req, env))) return Response.redirect(url.origin + "/login", 302);

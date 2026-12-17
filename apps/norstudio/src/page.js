@@ -39,7 +39,7 @@ a{color:inherit}
 .muted{color:var(--n7)}
 
 .app{display:flex;flex-wrap:wrap;min-height:100vh}
-aside{position:relative;flex:1 1 272px;max-width:304px;min-width:260px;padding:24px 16px;display:flex;flex-direction:column;gap:24px;border-right:1px solid var(--n2)}
+aside{position:sticky;top:0;height:100vh;overflow-y:auto;align-self:flex-start;flex:1 1 272px;max-width:304px;min-width:260px;padding:24px 16px;display:flex;flex-direction:column;gap:24px;border-right:1px solid var(--n2)}
 main{flex:999 1 560px;min-width:0;padding:40px 40px 72px;display:flex;flex-direction:column;gap:28px}
 main.rise>*{animation:rise var(--base) var(--fluid) both}
 main.rise>*:nth-child(2){animation-delay:40ms}main.rise>*:nth-child(3){animation-delay:80ms}main.rise>*:nth-child(n+4){animation-delay:120ms}
@@ -140,7 +140,7 @@ input::placeholder{color:var(--n5)}
 .log time{width:56px;flex:none;color:var(--n7)}
 .err{color:var(--e8);font-size:14px;line-height:24px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:0ms!important;animation:none!important}}
-@media (max-width:720px){main{padding:28px 20px 56px}.t-title{font-size:32px;line-height:44px}aside{max-width:none;border-right:0;border-bottom:1px solid var(--n2)}}
+@media (max-width:720px){main{padding:28px 20px 56px}.t-title{font-size:32px;line-height:44px}aside{position:static;height:auto;max-width:none;border-right:0;border-bottom:1px solid var(--n2)}}
 </style>
 </head>
 <body>
@@ -154,7 +154,7 @@ const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&
 const hm=ts=>new Date(ts).toLocaleTimeString('id-ID',{hour:'2-digit',minute:'2-digit'}).replace(':','.');
 const host=u=>{try{return new URL(u).host.replace(/^www\./,'')}catch{return u}};
 const rname=k=>(ROLES.find(r=>r.k===k)||{n:k}).n;
-async function api(path,method='GET',body){const r=await fetch('/api/'+path,{method,headers:{'content-type':'application/json','x-ns':'1'},body:body?JSON.stringify(body):undefined});if(r.status===401){location.href='/login';return}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Gagal');return j}
+async function api(path,method='GET',body){const r=await fetch('/api/'+path,{method,headers:{'content-type':'application/json','x-ns':'1'},body:body?JSON.stringify(body):undefined});if(r.status===401){location.replace('/login');return}const j=await r.json().catch(()=>({}));if(!r.ok)throw new Error(j.error||'Gagal');return j}
 async function load(){S=await api('state');draw()}
 const active=()=>S&&S.permission.until>Date.now();
 const inSession=k=>active()&&S.permission.roles.includes(k);
@@ -221,8 +221,8 @@ const sp=$('#stop');if(sp)sp.onclick=async()=>{S=await api('permission/stop','PO
 document.querySelectorAll('[data-ap]').forEach(b=>b.onclick=async()=>{const[i,a]=b.dataset.ap.split(':');S=await api('approvals/'+i+'/'+a,'POST',{});draw()});
 document.querySelectorAll('[data-del]').forEach(b=>b.onclick=async()=>{if(!confirm('Hapus sumber ini?'))return;S=await api('sources/'+encodeURIComponent(b.dataset.del),'DELETE');draw()});
 const f=$('#addsrc');if(f)f.onsubmit=async e=>{e.preventDefault();try{msg='';S=await api('sources','POST',{url:$('#surl').value.trim(),title:$('#stitle').value.trim(),roles:[...(addRoles.size?addRoles:ROLES.map(r=>r.k))]});addRoles=new Set();draw()}catch(er){msg=er.message;draw()}};
-const o=$('#out');if(o)o.onclick=async()=>{await api('logout','POST',{});location.href='/login'}}
-load();setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement?.matches('input'))load().catch(()=>{})},30000);
+const o=$('#out');if(o)o.onclick=async()=>{await api('logout','POST',{});location.replace('/login')}}
+addEventListener('pageshow',e=>{if(e.persisted)load().catch(()=>{})});load();setInterval(()=>{if(document.visibilityState==='visible'&&!document.activeElement?.matches('input'))load().catch(()=>{})},30000);
 </script>
 </body>
 </html>
@@ -233,14 +233,22 @@ export const LOGIN = fix(String.raw`<!doctype html>
 <style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#29282D;font:400 16px/24px Manrope,system-ui,sans-serif}
 form{width:min(400px,92vw);padding:28px;border:1px solid #E5E4E7;border-radius:16px;display:grid;gap:16px}
 h1{margin:0;font-size:28px;line-height:38px;font-weight:700;letter-spacing:-.01em}p{margin:0;color:#727077;font-size:14px;line-height:24px}
-input{height:48px;padding:0 20px;border:1px solid #BFBEC4;border-radius:9999px;font:inherit;width:100%;transition:border-color 150ms cubic-bezier(.22,1,.36,1)}input:hover{border-color:#727077}
-button{position:relative;isolation:isolate;overflow:clip;height:48px;border:0;border-radius:9999px;background:#29282D;color:#fff;font:600 16px/24px Manrope,sans-serif;letter-spacing:.01em;cursor:pointer;transition:box-shadow 150ms cubic-bezier(.22,1,.36,1),transform 150ms cubic-bezier(.22,1,.36,1)}
-button::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;opacity:0;transition:opacity 150ms cubic-bezier(.22,1,.36,1)}
-button:hover::before{opacity:.4}button:hover{box-shadow:0 2px 4px 0 rgb(40 41 61/4%),0 8px 16px 0 rgb(96 97 112/16%)}button:active{transform:scale(.98)}button:active::before{opacity:.55}button:active{box-shadow:none}
+.pw{position:relative}
+input{height:48px;padding:0 52px 0 20px;border:1px solid #BFBEC4;border-radius:9999px;font:inherit;width:100%;transition:border-color 150ms cubic-bezier(.22,1,.36,1)}input:hover{border-color:#727077}
+.eye{position:absolute;right:6px;top:6px;width:36px;height:36px;padding:0;border:0;border-radius:9999px;background:transparent;color:#58565E;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;transition:background 150ms cubic-bezier(.22,1,.36,1),color 150ms cubic-bezier(.22,1,.36,1)}
+.eye:hover{background:rgb(0 0 0/5%);color:#29282D}.eye:active{background:rgb(0 0 0/10%)}
+.eye svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.eye .off{display:none}.eye[aria-pressed=true] .on{display:none}.eye[aria-pressed=true] .off{display:block}
+.go{position:relative;isolation:isolate;overflow:clip;height:48px;border:0;border-radius:9999px;background:#29282D;color:#fff;font:600 16px/24px Manrope,sans-serif;letter-spacing:.01em;cursor:pointer;transition:box-shadow 150ms cubic-bezier(.22,1,.36,1),transform 150ms cubic-bezier(.22,1,.36,1)}
+.go::before{content:"";position:absolute;inset:0;z-index:-1;background:#000;opacity:0;transition:opacity 150ms cubic-bezier(.22,1,.36,1)}
+.go:hover::before{opacity:.4}.go:hover{box-shadow:0 2px 4px 0 rgb(40 41 61/4%),0 8px 16px 0 rgb(96 97 112/16%)}.go:active{transform:scale(.98);box-shadow:none}.go:active::before{opacity:.55}
 :focus-visible{outline:2px solid #29282D;outline-offset:2px}.e{color:#B53434;font-size:14px;line-height:24px;min-height:24px}
 @media (prefers-reduced-motion:reduce){*,*::before{transition-duration:0ms!important}}</style></head>
 <body><form id="f"><h1>Norstudio</h1><p>Halaman ini hanya untuk pemilik. Masukkan kode akses.</p>
-<input type="password" id="p" placeholder="Kode akses" autocomplete="current-password" required aria-label="Kode akses" autofocus>
-<div class="e" id="e" role="alert"></div><button type="submit">Masuk</button></form>
-<script>f.onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json','x-ns':'1'},body:JSON.stringify({passcode:p.value})});if(r.ok)location.href='/';else{document.getElementById('e').textContent=r.status===429?'Terlalu banyak percobaan. Coba lagi nanti.':'Kode akses salah.'}}</script></body></html>
+<div class="pw"><input type="password" id="p" placeholder="Kode akses" autocomplete="current-password" required aria-label="Kode akses" autofocus>
+<button type="button" class="eye" id="t" aria-pressed="false" aria-label="Tampilkan kode akses"><svg class="on" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg><svg class="off" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path d="M4 4l16 16"/></svg></button></div>
+<div class="e" id="e" role="alert"></div><button class="go" type="submit">Masuk</button></form>
+<script>t.onclick=()=>{const s=p.type==='password';p.type=s?'text':'password';t.setAttribute('aria-pressed',s);t.setAttribute('aria-label',s?'Sembunyikan kode akses':'Tampilkan kode akses');p.focus()};
+f.onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json','x-ns':'1'},body:JSON.stringify({passcode:p.value})});if(r.ok)location.replace('/');else{document.getElementById('e').textContent=r.status===429?'Terlalu banyak percobaan. Coba lagi nanti.':'Kode akses salah.'}};
+addEventListener('pageshow',()=>{fetch('/api/state').then(r=>{if(r.ok)location.replace('/')}).catch(()=>{})});</script></body></html>
 `);

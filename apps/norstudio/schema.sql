@@ -28,3 +28,10 @@ CREATE TABLE IF NOT EXISTS approvals (
   why TEXT NOT NULL,
   status TEXT NOT NULL DEFAULT 'pending'
 );
+CREATE TABLE IF NOT EXISTS live (
+  role TEXT PRIMARY KEY,
+  state TEXT NOT NULL,
+  text TEXT NOT NULL,
+  tabs TEXT NOT NULL,
+  ts INTEGER NOT NULL
+);

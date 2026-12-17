@@ -53,11 +53,12 @@ async function setSetting(env, key, value) {
 }
 async function state(env) {
   const permission = await getSetting(env, "permission", { until: 0, roles: [] });
-  const [src, act, notes, ap] = await Promise.all([
+  const [src, act, notes, ap, lv] = await Promise.all([
     env.DB.prepare("SELECT id,title,url,roles,kind FROM sources ORDER BY created_at, title").all(),
     env.DB.prepare("SELECT role,ts,text FROM activity ORDER BY ts DESC LIMIT 60").all(),
     env.DB.prepare("SELECT role,ts,title,body FROM notes ORDER BY ts DESC LIMIT 60").all(),
     env.DB.prepare("SELECT id,role,ts,text,why,status FROM approvals ORDER BY ts DESC LIMIT 20").all(),
+    env.DB.prepare("SELECT role,state,text,tabs,ts FROM live").all(),
   ]);
   return {
     permission,
@@ -65,6 +66,11 @@ async function state(env) {
     activity: act.results,
     notes: notes.results,
     approvals: ap.results,
+    live: lv.results.map((r) => {
+      let tabs = [];
+      try { tabs = JSON.parse(r.tabs); } catch {}
+      return { role: r.role, state: r.state, text: r.text, ts: r.ts, tabs };
+    }),
   };
 }
 function cleanRoles(list) {
@@ -111,6 +117,16 @@ async function api(req, env, path) {
     if (path === "agent/activity") await env.DB.prepare("INSERT INTO activity (role,ts,text) VALUES (?,?,?)").bind(role, now, t(body.text, 400)).run();
     else if (path === "agent/note") await env.DB.prepare("INSERT INTO notes (role,ts,title,body) VALUES (?,?,?,?)").bind(role, now, t(body.title, 120), t(body.body, 1500)).run();
     else if (path === "agent/approval") await env.DB.prepare("INSERT INTO approvals (role,ts,text,why) VALUES (?,?,?,?)").bind(role, now, t(body.text, 200), t(body.why, 400)).run();
+    else if (path === "agent/status") {
+      const st = ["thinking", "browsing", "reading", "analyzing", "writing", "idle"].includes(body.state) ? body.state : "thinking";
+      const tabs = (Array.isArray(body.tabs) ? body.tabs : []).slice(0, 6).map((x) => {
+        let u = "";
+        try { const p = new URL(String((x && x.url) || "")); if (p.protocol === "https:" || p.protocol === "http:") u = p.toString().slice(0, 500); } catch {}
+        return { title: t(x && x.title, 120), url: u, active: !!(x && x.active) };
+      }).filter((x) => x.url);
+      await env.DB.prepare("INSERT INTO live (role,state,text,tabs,ts) VALUES (?,?,?,?,?) ON CONFLICT(role) DO UPDATE SET state=excluded.state,text=excluded.text,tabs=excluded.tabs,ts=excluded.ts")
+        .bind(role, st, t(body.text, 300), JSON.stringify(tabs), now).run();
+    }
     else return json({ error: "Tidak ditemukan." }, 404);
     return json({ ok: true });
   }
@@ -122,14 +138,15 @@ async function api(req, env, path) {
   if (path === "permission/start" && method === "POST") {
     const b = await req.json().catch(() => ({}));
     const roles = cleanRoles(b.roles);
-    const hours = [1, 2, 3, 5].includes(b.hours) ? b.hours : 0;
+    const mins = [10, 15, 30, 60, 120, 180, 300].includes(b.minutes) ? b.minutes : 0;
     if (!roles.length) return json({ error: "Pilih minimal satu role." }, 400);
-    if (!hours) return json({ error: "Durasi tidak valid." }, 400);
-    await setSetting(env, "permission", { until: Date.now() + hours * 3600000, roles, hours });
+    if (!mins) return json({ error: "Durasi tidak valid." }, 400);
+    await setSetting(env, "permission", { until: Date.now() + mins * 60000, roles, minutes: mins });
     return json(await state(env));
   }
   if (path === "permission/stop" && method === "POST") {
     await setSetting(env, "permission", { until: 0, roles: [] });
+    await env.DB.prepare("DELETE FROM live").run();
     return json(await state(env));
   }
 

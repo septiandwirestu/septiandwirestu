@@ -1,0 +1,7 @@
+{
+  "name": "norstudio",
+  "private": true,
+  "type": "module",
+  "version": "0.1.0",
+  "description": "Dashboard kontrol Learning Permission untuk role Creative Skills. Berjalan di Cloudflare Workers + D1."
+}

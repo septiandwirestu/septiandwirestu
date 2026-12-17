@@ -1,0 +1,14 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>Masuk, Norstudio</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;700;800&display=swap">
+<style>*{box-sizing:border-box}body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:#29282D;font:400 16px/24px Manrope,system-ui,sans-serif}
+form{width:min(380px,92vw);padding:28px;border:1px solid #E5E4E7;border-radius:12px;display:grid;gap:16px}
+h1{margin:0;font-size:24px;line-height:32px}p{margin:0;color:#727077;font-size:14px}
+input{height:48px;padding:0 14px;border:1px solid #BFBEC4;border-radius:12px;font:inherit;width:100%}
+button{height:48px;border:0;border-radius:12px;background:#29282D;color:#fff;font:600 16px Manrope,sans-serif;cursor:pointer;transition:box-shadow 240ms cubic-bezier(.22,1,.36,1)}
+button:hover{box-shadow:0 2px 4px 0 rgb(40 41 61/4%),0 8px 16px 0 rgb(96 97 112/16%)}
+:focus-visible{outline:2px solid #29282D;outline-offset:2px}.e{color:#C22;font-size:14px;min-height:20px}</style></head>
+<body><form id="f"><h1>Norstudio</h1><p>Halaman ini hanya untuk pemilik. Masukkan kode akses.</p>
+<input type="password" id="p" placeholder="Kode akses" autocomplete="current-password" required aria-label="Kode akses" autofocus>
+<div class="e" id="e" role="alert"></div><button type="submit">Masuk</button></form>
+<script>f.onsubmit=async e=>{e.preventDefault();const r=await fetch('/api/login',{method:'POST',headers:{'content-type':'application/json','x-ns':'1'},body:JSON.stringify({passcode:p.value})});if(r.ok)location.href='/';else{document.getElementById('e').textContent=r.status===429?'Terlalu banyak percobaan. Coba lagi nanti.':'Kode akses salah.'}}</script></body></html>

@@ -1,0 +1,8 @@
+name = "norstudio"
+main = "src/worker.js"
+compatibility_date = "2026-01-01"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "norstudio"
+database_id = "2745934a-e3dc-41f7-b172-5913e27a778f"

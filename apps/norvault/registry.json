@@ -253,6 +253,24 @@
       ]
     },
     {
+      "name": "columns-gallery",
+      "type": "registry:component",
+      "title": "Columns Gallery",
+      "description": "A tilted plane of image columns drifting up and down in alternating directions; hover holds a column, click flies a card into a modal.",
+      "registryDependencies": [
+        "utils"
+      ],
+      "files": [
+        {
+          "path": "registry/norvault/columns-gallery/columns-gallery.tsx",
+          "type": "registry:component"
+        }
+      ],
+      "categories": [
+        "gallery"
+      ]
+    },
+    {
       "name": "shiny-text",
       "type": "registry:component",
       "title": "Shiny Text",

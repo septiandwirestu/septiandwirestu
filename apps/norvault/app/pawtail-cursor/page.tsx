@@ -31,6 +31,7 @@ const glass: React.CSSProperties = {
 };
 
 const features = [
+  "Four cats to pick from: Genduy, Pink, Kuro and Mochi",
   "Runs after your pointer, naps in a corner, or hides",
   "A ball of yarn and a snack to play with",
   "Two languages, sounds you can mute any time",
@@ -45,16 +46,8 @@ export default function PawtailCursorPage() {
       <section className="mx-auto grid max-w-[1360px] items-center gap-14 px-6 pt-14 pb-20 sm:px-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14 lg:pt-20">
         {/* ------------------------------------------------------ copy -- */}
         <div className="max-w-[560px]">
-          <span
-            className="inline-flex h-8 items-center gap-2 rounded-full px-3.5 text-[13px] font-medium"
-            style={{ background: "rgba(84,89,190,.12)", color: "#3b41d0" }}
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src="/pawtail/icon.webp" alt="" width={20} height={20} className="size-5" />
-            Desktop pet for Mac and Windows
-          </span>
 
-          <h1 className="mt-6 text-[clamp(2.5rem,5.2vw,3.75rem)] leading-[1.04] font-medium tracking-[-0.035em] text-balance">
+          <h1 className="text-[clamp(2.5rem,5.2vw,3.75rem)] leading-[1.04] font-medium tracking-[-0.035em] text-balance">
             A tiny cat that follows your cursor.
           </h1>
           <p className="mt-5 max-w-[500px] text-[17px] leading-[28px] text-pretty" style={{ color: "#565874" }}>
@@ -88,22 +81,12 @@ export default function PawtailCursorPage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/pawtail/app-mockup.webp"
-              alt="Pawtail Cursor settings: Genduy the orange tabby on a turntable, with modes, cats, size, outline and shadow settings"
+              alt="Pawtail Cursor settings: Genduy the orange tabby on a turntable, the four cats (Genduy, Pink, Kuro and Mochi), modes, size, outline and shadow settings"
               width={2240}
               height={1520}
               className="block h-auto w-full"
             />
           </div>
-          {/* the cat naps on top of the window (characters may leave their frame) */}
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src="/pawtail/cat-sleep.webp"
-            alt=""
-            aria-hidden
-            width={668}
-            height={469}
-            className="pointer-events-none absolute top-0 right-[9%] w-[20%] max-w-[170px] -translate-y-[82%] select-none"
-          />
         </div>
       </section>
     </main>

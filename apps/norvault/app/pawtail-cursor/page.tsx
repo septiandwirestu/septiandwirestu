@@ -49,7 +49,7 @@ export default function PawtailCursorPage() {
       className="relative isolate min-h-[calc(100dvh-4rem)] overflow-hidden"
       style={{ background, color: "#14152a", fontFamily: font, fontSize: 14, lineHeight: "20px" }}
     >
-      <section className="mx-auto grid max-w-[1360px] items-center gap-14 px-6 pt-14 pb-20 sm:px-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14 lg:pt-20">
+      <section className="mx-auto grid max-w-[1360px] items-center gap-14 px-6 pt-8 pb-16 sm:px-10 lg:grid-cols-[minmax(0,0.82fr)_minmax(0,1.18fr)] lg:gap-14 lg:pt-10">
         {/* ------------------------------------------------------ copy -- */}
         <div className="max-w-[560px]">
 
@@ -62,7 +62,7 @@ export default function PawtailCursorPage() {
           </p>
 
           <div className="mt-9 rounded-[20px] p-5 sm:p-6" style={glass}>
-            <p className="mb-4 text-[14px] font-medium">Download the trial version</p>
+            <p className="mb-4 text-[14px] font-medium">Try it for free</p>
             <DownloadButtons />
           </div>
         </div>

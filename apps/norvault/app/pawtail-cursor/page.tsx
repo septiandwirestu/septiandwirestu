@@ -54,11 +54,11 @@ export default function PawtailCursorPage() {
         <div className="max-w-[560px]">
 
           <h1 className="max-w-[560px] text-[clamp(1.875rem,2.85vw,2.5rem)] leading-[1.15] font-medium tracking-[-0.035em] text-pretty">
-            Your pet, keeping you company on every screen.
+            Miss your cat at work, but not the keyboard sitting?
           </h1>
           <p className="mt-5 max-w-[520px] text-[17px] leading-[28px] text-pretty" style={{ color: "#565874" }}>
-            Pawtail Cursor puts a little 3D cat on your desktop. It follows your pointer, plays when you take a
-            break, and naps when you stop. Pick one of four cats today, or have one made that looks like your own.
+            Pawtail Cursor gives you a 3D cat that follows your cursor, then quietly gets out of the way when you&apos;re
+            busy. Pick one of four cats, or get one made that looks like yours.
           </p>
 
           <div className="mt-9 rounded-[20px] p-5 sm:p-6" style={glass}>

@@ -1,5 +1,5 @@
 {
-  "$comment": "Phosphor name \u2192 Solar Outline name (without the -outline suffix). Only needed where the names differ; identical names map automatically. Unmapped icons render the warning icon.",
+  "$comment": "Phosphor name → Solar Outline name (without the -outline suffix). Only needed where the names differ; identical names map automatically. Unmapped icons render the warning icon.",
   "arrow-clockwise": "restart",
   "arrow-square-out": "square-arrow-right-up",
   "arrow-up-right": "arrow-right-up",
@@ -62,5 +62,9 @@
   "warning": "danger-triangle",
   "warning-circle": "danger-circle",
   "x": "close",
-  "x-circle": "close-circle"
+  "x-circle": "close-circle",
+  "speaker-high": "volume-loud",
+  "tennis-ball": "tennis",
+  "drop": "waterdrop",
+  "sun-dim": "sun-2"
 }

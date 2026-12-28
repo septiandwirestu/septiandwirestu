@@ -9,7 +9,7 @@ import { MenuItem } from "@/components/menu-item";
 import { useScrollReveal } from "@/components/playground/use-scroll-reveal";
 import { Logo } from "@/components/site/logo";
 import { useActiveSection } from "@/components/site/use-active-section";
-import { areaFor, componentsNav, firstComponentHref, foundationNav, topNav, type NavSection } from "@/lib/nav";
+import { areaFor, componentsNav, firstComponentHref, foundationNav, sidebarless, topNav, type NavSection } from "@/lib/nav";
 import { cn } from "@/lib/utils";
 
 const GITHUB = "https://github.com/septiandwirestu/septiandwirestu";
@@ -27,14 +27,15 @@ export function Shell({ children }: { children: React.ReactNode }) {
     <>
       <Navbar area={area} open={open} onToggle={() => setOpen((v) => !v)} />
       <Sidebar
-        nav={area === "components" ? componentsNav : foundationNav}
+        nav={area === "foundation" ? foundationNav : componentsNav}
         pathname={pathname}
         query={query}
         onQuery={setQuery}
         open={open}
         onNavigate={() => setOpen(false)}
+        desktop={!sidebarless.has(area)}
       />
-      <div className="lg:pl-72">{children}</div>
+      <div className={sidebarless.has(area) ? undefined : "lg:pl-72"}>{children}</div>
     </>
   );
 }
@@ -91,7 +92,14 @@ function Navbar({
 
         <FluidHoverGroup className="hidden items-center gap-1 md:flex" aria-label="Primary">
           {topNav.map((item) => (
-            <MenuItem key={item.href} label={item.title} href={item.href} value={item.href} active={area === item.area} />
+            <MenuItem
+              key={item.href}
+              label={item.title}
+              href={item.href}
+              value={item.href}
+              active={area === item.area}
+              leading={item.icon ? <NavIcon src={item.icon} /> : undefined}
+            />
           ))}
         </FluidHoverGroup>
 
@@ -119,6 +127,11 @@ function Navbar({
   );
 }
 
+function NavIcon({ src }: { src: string }) {
+  // eslint-disable-next-line @next/next/no-img-element
+  return <img src={src} alt="" width={20} height={20} className="size-5 object-contain" />;
+}
+
 /* --------------------------------------------------------------- sidebar -- */
 
 function Sidebar({
@@ -128,7 +141,10 @@ function Sidebar({
   onQuery,
   open,
   onNavigate,
+  desktop = true,
 }: {
+  /** false: only the mobile drawer, no desktop sidebar (single-page areas). */
+  desktop?: boolean;
   nav: NavSection[];
   pathname: string;
   query: string;
@@ -160,14 +176,22 @@ function Sidebar({
     <aside
       id="site-nav"
       className={cn(
-        "fixed top-16 bottom-0 left-0 z-20 w-72 flex-col border-r border-neutral-3 bg-neutral-0 lg:flex",
+        "fixed top-16 bottom-0 left-0 z-20 w-72 flex-col border-r border-neutral-3 bg-neutral-0",
+        desktop && "lg:flex",
         open ? "flex" : "hidden",
       )}
     >
       <div className="px-4 pt-4">
-        <FluidHoverGroup className="mb-3 flex gap-1 border-b border-neutral-3 pb-3 md:hidden">
+        <FluidHoverGroup className="mb-3 flex flex-wrap gap-1 border-b border-neutral-3 pb-3 md:hidden">
           {topNav.map((item) => (
-            <MenuItem key={item.href} label={item.title} href={item.href} value={item.href} active={areaFor(pathname) === item.area} />
+            <MenuItem
+              key={item.href}
+              label={item.title}
+              href={item.href}
+              value={item.href}
+              active={areaFor(pathname) === item.area}
+              leading={item.icon ? <NavIcon src={item.icon} /> : undefined}
+            />
           ))}
         </FluidHoverGroup>
         <SearchBox value={query} onChange={onQuery} />

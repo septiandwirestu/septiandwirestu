@@ -16,6 +16,8 @@ export type MenuItemProps = {
   value?: string;
   active?: boolean;
   trailing?: React.ReactNode;
+  /** Shown before the label, e.g. a small app icon. */
+  leading?: React.ReactNode;
   /** Documentation only: render the hover state statically. */
   forceHover?: boolean;
   /** Label rolls up to a copy of itself on hover (Figma "Item Ticker"). */
@@ -30,6 +32,7 @@ export function MenuItem({
   value,
   active,
   trailing,
+  leading,
   forceHover,
   ticker = true,
   className,
@@ -41,6 +44,7 @@ export function MenuItem({
   const inner = (
     <>
       <FluidHighlight show={Boolean(lit)} />
+      {leading != null && <span className="relative inline-flex shrink-0 items-center">{leading}</span>}
       <span
         className={cn(
           "relative block h-6 overflow-hidden text-body-sm text-neutral-9",

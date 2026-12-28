@@ -2,7 +2,7 @@ import { components } from "@/lib/registry";
 
 export type NavItem = { title: string; href: string; id?: string };
 export type NavSection = { title: string; items: NavItem[] };
-export type Area = "foundation" | "components";
+export type Area = "foundation" | "components" | "pawtail";
 
 /* ------------------------------------------------------------ foundation -- */
 
@@ -63,11 +63,16 @@ export const customComponentNames = new Set(customComponents.map((c) => c.name))
 /** Which top-level area a path belongs to (base component pages count as Foundation). */
 export function areaFor(pathname: string): Area {
   if (pathname.startsWith("/foundation")) return "foundation";
+  if (pathname.startsWith("/pawtail-cursor")) return "pawtail";
   const m = pathname.match(/^\/components\/([^/]+)/);
   return m && !customComponentNames.has(m[1]!) ? "foundation" : "components";
 }
 
-export const topNav: { title: string; href: string; area: Area }[] = [
+export const topNav: { title: string; href: string; area: Area; icon?: string }[] = [
   { title: "Components", href: "/components", area: "components" },
   { title: "Foundation", href: "/foundation", area: "foundation" },
+  { title: "Pawtail Cursor", href: "/pawtail-cursor", area: "pawtail", icon: "/pawtail/icon.webp" },
 ];
+
+/** Areas that are a single page with no sidebar on desktop. */
+export const sidebarless = new Set<Area>(["pawtail"]);

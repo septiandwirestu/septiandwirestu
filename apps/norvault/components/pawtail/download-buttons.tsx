@@ -9,13 +9,13 @@ function detect(): PawtailDownload["id"] {
   if (typeof navigator === "undefined") return "mac";
   const ua = navigator.userAgent;
   if (/Mac/i.test(ua)) return "mac";
-  if (/Win/i.test(ua)) return /WOW64|Win64|x64|amd64/i.test(ua) ? "win-x64" : "win-x86";
+  if (/Win/i.test(ua)) return "windows";
   return "mac";
 }
 
 /*
- * Pawtail UI: buttons are fully round. The one for the visitor's platform is
- * the primary (accent gradient); the others use the secondary style.
+ * Fully round black buttons; the one for the visitor's platform gets a lift
+ * shadow. They wrap onto a new line instead of shrinking.
  */
 export function DownloadButtons() {
   const [primary, setPrimary] = useState<PawtailDownload["id"]>("mac");

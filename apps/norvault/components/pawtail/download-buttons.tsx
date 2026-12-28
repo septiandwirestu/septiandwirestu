@@ -22,17 +22,17 @@ export function DownloadButtons() {
   useEffect(() => setPrimary(detect()), []);
 
   return (
-    <div className="grid gap-2.5 sm:grid-cols-3">
+    <div className="flex flex-wrap gap-2.5">
       {pawtailDownloads.map((d) => {
         const lead = d.id === primary;
         const ready = Boolean(d.href);
-        const style = lead
-          ? {
-              background: "linear-gradient(100deg, #4c52ea, #686ef7)",
-              color: "#fff",
-              boxShadow: "inset 0 1px 0 rgba(255,255,255,.28), 0 14px 28px -16px rgba(76,82,234,.8)",
-            }
-          : { background: "rgba(220,221,252,.8)", color: "#3b41d0" };
+        const style = {
+          background: "#14152a",
+          color: "#fff",
+          boxShadow: lead
+            ? "inset 0 1px 0 rgba(255,255,255,.14), 0 14px 28px -16px rgba(20,21,42,.7)"
+            : "inset 0 1px 0 rgba(255,255,255,.1)",
+        };
         const content = (
           <>
             <Icon name={d.icon} size={18} className="shrink-0" />
@@ -43,13 +43,13 @@ export function DownloadButtons() {
           </>
         );
         const cls =
-          "inline-flex h-14 min-w-0 items-center justify-center gap-2 rounded-full px-4 whitespace-nowrap transition-[transform,filter] duration-300 ease-fluid-out outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#5c62f4]";
+          "inline-flex h-14 flex-[1_1_auto] items-center justify-center gap-2 rounded-full px-4 whitespace-nowrap transition-[transform,filter] duration-300 ease-fluid-out outline-offset-2 focus-visible:outline-2 focus-visible:outline-[#5c62f4]";
         return ready ? (
           <a key={d.id} href={d.href} download className={`${cls} hover:-translate-y-0.5 hover:brightness-105 active:translate-y-0`} style={style}>
             {content}
           </a>
         ) : (
-          <span key={d.id} role="link" aria-disabled="true" title="Download link coming soon" className={`${cls} cursor-not-allowed opacity-80`} style={style}>
+          <span key={d.id} role="link" aria-disabled="true" title="Download link coming soon" className={`${cls} cursor-not-allowed opacity-60`} style={style}>
             {content}
           </span>
         );

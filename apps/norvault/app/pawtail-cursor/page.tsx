@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "@fontsource-variable/plus-jakarta-sans";
+import { Icon, type IconName } from "@/components/icon";
 import { DownloadButtons } from "@/components/pawtail/download-buttons";
 
 export const metadata: Metadata = {
@@ -30,11 +31,16 @@ const glass: React.CSSProperties = {
     "inset 0 1.5px 0 #fff, inset 0 0 0 1px rgba(255,255,255,.72), inset 0 0 30px rgba(255,255,255,.3), 0 26px 50px -30px rgba(62,67,160,.5)",
 };
 
-const features = [
-  "Four cats to pick from: Genduy, Pink, Kuro and Mochi",
-  "Runs after your pointer, naps in a corner, or hides",
-  "A ball of yarn and a snack to play with",
-  "Two languages, sounds you can mute any time",
+/** Same as the app's About window. */
+const features: { icon: IconName; title: string; text: string }[] = [
+  { icon: "ph:cursor", title: "Follows your pointer", text: "Runs wherever the pointer goes, then sleeps when you stop." },
+  { icon: "ph:tennis-ball", title: "Plays with you", text: "Give it yarn and snacks, or pick it up." },
+  { icon: "ph:cat", title: "4 characters", text: "Genduy, Pink, Kuro, and Mochi, in the size you like." },
+  { icon: "ph:moon", title: "Corner and Hidden modes", text: "Sleeps in a corner, or hides while you focus." },
+  { icon: "ph:sun-dim", title: "Quick menu", text: "Press and hold the cat for yarn, snacks, corner, and more." },
+  { icon: "ph:keyboard", title: "Steps aside while you type", text: "Leaves the field you are filling in, then comes back." },
+  { icon: "ph:speaker-high", title: "Cat sounds", text: "Meows, purrs, and more, each with its own volume." },
+  { icon: "ph:drop", title: "Click marker", text: "A dot or a paw print, in 6 colours." },
 ];
 
 export default function PawtailCursorPage() {
@@ -47,25 +53,17 @@ export default function PawtailCursorPage() {
         {/* ------------------------------------------------------ copy -- */}
         <div className="max-w-[560px]">
 
-          <h1 className="text-[clamp(2.5rem,5.2vw,3.75rem)] leading-[1.04] font-medium tracking-[-0.035em] text-balance">
-            A tiny cat that follows your cursor.
+          <h1 className="max-w-[560px] text-[clamp(1.875rem,2.85vw,2.5rem)] leading-[1.15] font-medium tracking-[-0.035em] text-pretty">
+            Your pet, keeping you company on every screen.
           </h1>
-          <p className="mt-5 max-w-[500px] text-[17px] leading-[28px] text-pretty" style={{ color: "#565874" }}>
-            Pawtail Cursor puts a small 3D cat on your desktop. It runs where you point, naps in a corner when you
-            stop, and hides when you need the screen to yourself.
+          <p className="mt-5 max-w-[520px] text-[17px] leading-[28px] text-pretty" style={{ color: "#565874" }}>
+            Pawtail Cursor puts a little 3D cat on your desktop. It follows your pointer, plays when you take a
+            break, and naps when you stop. Pick one of four cats today, or have one made that looks like your own.
           </p>
 
           <div className="mt-9 rounded-[20px] p-5 sm:p-6" style={glass}>
             <p className="mb-4 text-[14px] font-medium">Download the trial version</p>
             <DownloadButtons />
-            <ul className="mt-5 flex flex-col gap-2.5 border-t pt-5" style={{ borderColor: "rgba(84,89,190,.15)" }}>
-              {features.map((f) => (
-                <li key={f} className="flex items-center gap-2.5 text-[14px]" style={{ color: "#565874" }}>
-                  <span aria-hidden className="size-1.5 shrink-0 rounded-full" style={{ background: "#5c62f4" }} />
-                  {f}
-                </li>
-              ))}
-            </ul>
           </div>
         </div>
 
@@ -87,6 +85,40 @@ export default function PawtailCursorPage() {
               className="block h-auto w-full"
             />
           </div>
+        </div>
+      </section>
+
+      {/* ---------------------------------------------------- features -- */}
+      <section className="mx-auto max-w-[1360px] px-6 pb-24 sm:px-10">
+        <div className="rounded-[20px] p-6 sm:p-8" style={glass}>
+          <div className="flex items-center gap-4">
+            <span
+              className="inline-flex size-14 shrink-0 items-center justify-center rounded-[16px]"
+              style={{ background: "linear-gradient(135deg, #8c91ff, #5c62f4)", boxShadow: "0 14px 28px -16px rgba(76,82,234,.8)" }}
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/pawtail/icon.webp" alt="" width={40} height={40} className="size-10" />
+            </span>
+            <div>
+              <h2 className="text-[20px] leading-[28px] font-medium tracking-[-0.03em]">Pawtail Cursor</h2>
+              <p className="text-[14px]" style={{ color: "#565874" }}>
+                A 3D cat keeps your cursor company.
+              </p>
+            </div>
+          </div>
+          <ul className="mt-6 grid gap-x-10 sm:grid-cols-2 xl:grid-cols-4">
+            {features.map((f) => (
+              <li key={f.title} className="flex gap-3.5 border-t py-5" style={{ borderColor: "rgba(84,89,190,.15)" }}>
+                <Icon name={f.icon} size={22} className="mt-px shrink-0" style={{ color: "#555cee" }} />
+                <div>
+                  <h3 className="text-[15px] leading-[22px] font-medium">{f.title}</h3>
+                  <p className="mt-1 text-[14px] leading-[20px] text-pretty" style={{ color: "#565874" }}>
+                    {f.text}
+                  </p>
+                </div>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
     </main>

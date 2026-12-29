@@ -12,7 +12,7 @@ export type PawtailDownload = {
 };
 
 export const pawtailDownloads: PawtailDownload[] = [
-  { id: "mac", label: "Mac", detail: "macOS 13+", icon: "brand:apple", href: "/downloads/Pawtail-Cursor-Mac.dmg" },
+  { id: "mac", label: "Mac", detail: "macOS 13+", icon: "brand:apple", href: undefined },
   // One zip with the installer (64-bit and 32-bit) and the install guide.
-  { id: "windows", label: "Windows", detail: "Windows 10 & 11", icon: "brand:windows", href: "/downloads/Pawtail-Cursor-Windows.zip" },
+  { id: "windows", label: "Windows", detail: "Windows 10 & 11", icon: "brand:windows", href: undefined },
 ];
